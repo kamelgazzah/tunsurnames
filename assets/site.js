@@ -112,3 +112,20 @@
     e.preventDefault();
   });
 })();
+
+/* 1.5 the friezes: each one gets a motif of the zellige drawn at random (all different on a page), a new arrangement at
+   every visit; without JavaScript, the eight-pointed star of assets/site.css */
+(function () {
+  "use strict";
+  function friezes() {
+    var list = document.querySelectorAll(".frieze");
+    if (!list.length) return;
+    var m = ["m1", "m2", "m3", "m4", "m5", "m6"];
+    for (var i = m.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = m[i]; m[i] = m[j]; m[j] = t; }
+    for (var k = 0; k < list.length; k++) {
+      list[k].classList.add("fz-" + m[k % m.length]);
+      list[k].style.backgroundPositionX = Math.floor(Math.random() * 48) + "px";
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", friezes); else friezes();
+})();

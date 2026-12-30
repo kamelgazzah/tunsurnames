@@ -2,7 +2,7 @@
 // the language), 404.html, sitemap.xml. Run: node tools/build.mjs   (then commit the pages written)
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { SITE, LANGS, T } from "./texts.mjs";
-import { door, logo, nameHtml } from "./brand.mjs";
+import { door, logo, nameHtml, friezeCss } from "./brand.mjs";
 
 const root = new URL("../", import.meta.url);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -40,6 +40,7 @@ ${alt}
 <meta name="theme-color" content="#14213d">
 <link rel="icon" href="../assets/favicon.svg?v=${V}" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css?v=${V}">
+<link rel="stylesheet" href="../assets/friezes.css?v=${V}">
 <link rel="stylesheet" href="../assets/social.css?v=${V}">
 <script src="../assets/site.js?v=${V}" defer></script>
 <script src="../assets/social.js?v=${V}" defer></script>
@@ -70,6 +71,8 @@ function footer(L, lang) {
 `;
 }
 const frieze = `<div class="frieze" aria-hidden="true"></div>`;
+// 1.5 the six motifs of the friezes (one drawn at random for each frieze by assets/site.js)
+writeFileSync(new URL("assets/friezes.css", root), friezeCss());
 
 function home(lang) {
   const L = T[lang];

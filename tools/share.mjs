@@ -3,7 +3,7 @@
 import { pathToFileURL } from "node:url";
 import { T, LANGS } from "./texts.mjs";
 import { MAP } from "./share-map.mjs";
-import { door, logo, nameHtml, COLORS } from "./brand.mjs";
+import { door, logo, nameHtml, COLORS, friezeUrl, FRIEZES } from "./brand.mjs";
 
 const [pp, chrome = "C:/Program Files/Google/Chrome/Application/chrome.exe"] = process.argv.slice(2);
 if (!pp) { console.error("Usage : node tools/share.mjs <puppeteer-core.js> [chrome.exe]"); process.exit(1); }
@@ -19,8 +19,9 @@ const page = lang => {
   * { box-sizing: border-box; margin: 0; }
   body { width: 1200px; height: 630px; overflow: hidden; background: ${ZELLIGE} repeat, #f7f3ec; font-family: ${rtl ? '"Noto Naskh Arabic", "Segoe UI", Tahoma' : '"Iowan Old Style", "Palatino Linotype", Georgia'}, serif; color: #14213d; position: relative; }
   .glow { position: absolute; inset: 0; background: radial-gradient(700px 420px at ${rtl ? "12%" : "88%"} 0%, rgba(192,96,58,.16), transparent 60%), radial-gradient(640px 420px at ${rtl ? "100%" : "0%"} 100%, rgba(29,90,158,.12), transparent 60%); }
-  .frieze { position: absolute; left: 0; right: 0; height: 30px; background: #fbf9f4 ${FRIEZE} repeat-x center / 48px 28px; border-block: 1px solid rgba(20,33,61,.12); }
-  .frieze.top { top: 0; } .frieze.bot { bottom: 0; }
+  .frieze { position: absolute; left: 0; right: 0; height: 30px; background-color: #fbf9f4; background-repeat: repeat-x; background-position: center; border-block: 1px solid rgba(20,33,61,.12); }
+  .frieze.top { top: 0; background-image: ${friezeUrl("m1")}; background-size: ${FRIEZES.m1.w}px 28px; }
+  .frieze.bot { bottom: 0; background-image: ${friezeUrl("m2")}; background-size: ${FRIEZES.m2.w}px 28px; }
   .map { position: absolute; top: 58px; ${S}: 60px; height: 514px; opacity: .95; }
   .door { position: absolute; bottom: 30px; ${S}: 300px; width: 150px; height: auto; filter: drop-shadow(0 10px 18px rgba(20,33,61,.22)); }
   .txt { position: absolute; top: 30px; bottom: 30px; ${E}: 70px; width: 620px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }

@@ -3,6 +3,11 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.5.0 — 31/12/2026
+- Frises de zellige variées : six motifs dessinés à la main d'après le zellige et la céramique tunisienne (khatem, étoile à huit branches ; rosace des carreaux Qallaline ; entrelacs ; arcs outrepassés de Kairouan ; étoile et croix ; chevrons des bordures de Nabeul). Chaque frise reçoit un motif tiré au hasard, tous différents sur une page : une nouvelle disposition à chaque visite (sans JavaScript, l'étoile à huit branches).
+- Motifs réunis dans `tools/brand.mjs` ; `assets/friezes.css` écrit par `tools/build.mjs`.
+- Images de partage : khatem en haut, rosace Qallaline en bas ; adresse de l'image en `?v=1.5.0`.
+
 ## 1.4.0 — 31/12/2026
 - Le nom dans l'adresse : `…/fr/?nom=Trabelsi` ouvre la recherche sur ce nom ; le résultat affiché est réécrit dans l'adresse (lettres latines sur les pages française et anglaise, arabe sur la page arabe) ; les boutons de partage prennent l'adresse au moment du clic (SmartDNA V0.9.58). Nom vérifié avant d'être transmis ; `robots.txt` interdit `?nom=` aux robots.
 - Copie signée : le texte copié sur le site est suivi de la source, de « tous droits réservés » et de l'adresse de la page (3 langues).
