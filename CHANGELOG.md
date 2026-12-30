@@ -3,6 +3,12 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.4.0 — 31/12/2026
+- Le nom dans l'adresse : `…/fr/?nom=Trabelsi` ouvre la recherche sur ce nom ; le résultat affiché est réécrit dans l'adresse (lettres latines sur les pages française et anglaise, arabe sur la page arabe) ; les boutons de partage prennent l'adresse au moment du clic (SmartDNA V0.9.58). Nom vérifié avant d'être transmis ; `robots.txt` interdit `?nom=` aux robots.
+- Copie signée : le texte copié sur le site est suivi de la source, de « tous droits réservés » et de l'adresse de la page (3 langues).
+- Confidentialité : le nom dans l'adresse et la copie signée expliqués.
+- Sous le résultat de la recherche (servi par SmartDNA) : « Aussi écrit », fiche du nom sur le même écran ou invitation à contribuer.
+
 ## 1.3.0 — 30/12/2026
 - Nom du site écrit **TunSurnames**, en deux couleurs : « Tun » en rouge du drapeau, « Surnames » en bleu de Sidi Bou Saïd (teintes plus claires dans le pied de page sombre) ; partout dans les pages, titres et textes.
 - Images de partage (Facebook, X, WhatsApp) refaites dans la nouvelle identité : logo drapeau tunisien, nom en deux couleurs, fond de zellige, frises d'étoiles bleues et de losanges terracotta, porte de Sidi Bou Saïd, carte en bleu ; adresse de l'image suivie de la version (`?v=`) pour que les réseaux rechargent la nouvelle image.

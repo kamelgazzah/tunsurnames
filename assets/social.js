@@ -110,10 +110,16 @@
     }
     function shareButtons(url, text, withNative) {
         const box = el("div", "sd-share-btns");
+        // 1.4 the share row of the page reads its address at the click: the name searched is in it (?nom=)
+        const now = () => (withNative ? location.href.split("#")[0] : url);
+        if (withNative) {
+            const fresh = () => { for (const [k, , href] of targets(now(), text)) { const a = box.querySelector(".sd-sh-" + k); if (a) a.href = href; } };
+            box.addEventListener("pointerdown", fresh, true); box.addEventListener("focusin", fresh);
+        }
         if (withNative && navigator.share) {
             const b = el("button", "sd-sh sd-sh-native");
             b.type = "button"; b.innerHTML = ICONS.share; b.appendChild(el("span", null, T.share));
-            b.addEventListener("click", () => navigator.share({ title: text, url }).catch(() => { }));
+            b.addEventListener("click", () => navigator.share({ title: text, url: now() }).catch(() => { }));
             box.appendChild(b);
         }
         for (const [k, label, href] of targets(url, text)) {
@@ -125,7 +131,7 @@
         }
         const c = el("button", "sd-sh sd-sh-copy");
         c.type = "button"; c.title = T.copy; c.setAttribute("aria-label", T.copy); c.innerHTML = ICONS.copy;
-        c.addEventListener("click", () => copy(url));
+        c.addEventListener("click", () => copy(now()));
         box.appendChild(c);
         return box;
     }

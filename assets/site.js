@@ -15,12 +15,30 @@
   window.sitePageKey = function () { return "ts-" + (document.body.dataset.page || "index") + "_" + lang + ".html"; };
 
   var KEEP = "tunsurnames-noms";
+  // 1.4 the name in the address (?nom=Trabelsi): given to the search, which shows its result; the result shown is written
+  // back into the address (shared links, the page opened again). Letters, spaces, apostrophe, dot and hyphen only.
+  var NAME_RE = null;
+  try { NAME_RE = new RegExp("^[\\p{Script=Arabic}\\p{Script=Latin}\\p{M}\\s'’.\\-]{2,80}$", "u"); } catch (x) { NAME_RE = null; }
+  function nameOk(n) { return !!(NAME_RE && typeof n === "string" && NAME_RE.test(n)); }
+  function nomOfAddress() {
+    var n = "";
+    try { n = (new URLSearchParams(location.search).get("nom") || "").trim().replace(/\s+/g, " "); } catch (x) { n = ""; }
+    return nameOk(n) ? n : "";
+  }
+  function setNom(n) {
+    try {
+      var u = new URL(location.href);
+      if (n) u.searchParams.set("nom", n); else u.searchParams.delete("nom");
+      if (u.href !== location.href) history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    } catch (x) { /* old browser: the address stays as it is */ }
+  }
   function frame() {
     var box = document.getElementById("nw-box");
     if (!box) return;
     var d = box.dataset, wait = document.getElementById("nw-wait");
     window.siteConfig.then(function (c) {
-      var url = c.api + "/p/noms?lang=" + encodeURIComponent(d.lang || "en"), origin = new URL(c.api).origin, loaded = false;
+      var nom = nomOfAddress();
+      var url = c.api + "/p/noms?lang=" + encodeURIComponent(d.lang || "en") + (nom ? "&q=" + encodeURIComponent(nom) : ""), origin = new URL(c.api).origin, loaded = false;
       var f = document.createElement("iframe");
       f.title = d.title || "Search";
       f.src = url;
@@ -45,12 +63,14 @@
         } else if (t === "smartdna-noms-state") {
           try {
             if (!e.data.state) sessionStorage.removeItem(KEEP);
-            else { var j = JSON.stringify({ at: Date.now(), state: e.data.state }); if (j.length < 300000) sessionStorage.setItem(KEEP, j); }
+            else { var j = JSON.stringify({ at: Date.now(), state: e.data.state, nom: nameOk(e.data.nom) ? e.data.nom : "" }); if (j.length < 300000) sessionStorage.setItem(KEEP, j); }
           } catch (x) { /* storage refused: nothing kept */ }
+          if (e.data.state) { if (nameOk(e.data.nom)) setNom(e.data.nom); } else setNom("");
         } else if (t === "smartdna-noms-ready") {
           var kept = null;
           try { kept = JSON.parse(sessionStorage.getItem(KEEP) || "null"); } catch (x) { kept = null; }
-          if (kept && kept.state && Date.now() - kept.at < 30 * 60 * 1000) f.contentWindow.postMessage({ type: "smartdna-noms-restore", state: kept.state }, origin);
+          // the result kept is given back unless the address asks for another name
+          if (kept && kept.state && Date.now() - kept.at < 30 * 60 * 1000 && (!nom || kept.nom === nom)) f.contentWindow.postMessage({ type: "smartdna-noms-restore", state: kept.state }, origin);
         }
       });
       box.appendChild(f);
@@ -73,4 +93,22 @@
     show();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", stories); else stories();
+})();
+
+/* 1.4 a copy of the text signed with the source and the address of the page (the figures of the search cannot be selected) */
+(function () {
+  "use strict";
+  var lang = (document.documentElement.lang || "en").slice(0, 2);
+  var SIGN = {
+    fr: "Source : TunSurnames · ألقاب تونس — © Kamel El Gazzah, tous droits réservés —",
+    en: "Source: TunSurnames · ألقاب تونس — © Kamel El Gazzah, all rights reserved —",
+    ar: "المصدر: ألقاب تونس · TunSurnames — © كمال القزّاح، جميع الحقوق محفوظة —"
+  }[lang] || "Source: TunSurnames —";
+  document.addEventListener("copy", function (e) {
+    if (e.target && e.target.closest && e.target.closest("input, textarea")) return;
+    var sel = String(window.getSelection ? getSelection() : "");
+    if (sel.replace(/\s+/g, "").length < 2 || !e.clipboardData) return;
+    e.clipboardData.setData("text/plain", sel + "\n\n" + SIGN + " " + location.href.split("#")[0]);
+    e.preventDefault();
+  });
 })();

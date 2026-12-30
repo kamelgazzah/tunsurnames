@@ -38,6 +38,9 @@ Allow: /ar/
 Allow: /index.html
 Allow: /sitemap.xml
 Disallow: /tools/
+# 1.4 the addresses of a name searched (?nom=) are not crawled: each one is a search
+Disallow: /*?nom=
+Disallow: /*&nom=
 Disallow: /site-config.json
 Disallow: /version.json
 
