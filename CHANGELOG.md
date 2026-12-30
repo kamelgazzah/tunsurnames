@@ -3,6 +3,11 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.6.0 — 31/12/2026
+- Scènes de zellige à la place de la porte, dans le héros de l'accueil : un coin de patio en perspective isométrique (deux murs, un sol de bejmat, l'épaisseur des murs et du sol), avec une niche en arc outrepassé, une banquette (dukkana) et ses coussins, une fontaine, ou une fenêtre bleue à grille et une bougainvillée. Le zellige est projeté sur chaque face, avec son propre éclairage et l'ombre de l'angle.
+- Tirage au hasard à chaque visite : la scène (la porte de Sidi Bou Saïd reste l'une d'elles, jamais deux fois de suite), le motif des carreaux (khatem, rosace Qallaline, losanges, croisillons) et la palette (bleu et terre cuite ; vert et jaune de Kairouan ; turquoise de Nabeul). Dessinées à la main dans `assets/scenes.js` ; sans JavaScript, la porte.
+- Confidentialité : le navigateur garde seulement le dernier résultat de recherche (30 min) et le nom de la dernière scène, rien n'est envoyé.
+
 ## 1.5.0 — 31/12/2026
 - Frises de zellige variées : six motifs dessinés à la main d'après le zellige et la céramique tunisienne (khatem, étoile à huit branches ; rosace des carreaux Qallaline ; entrelacs ; arcs outrepassés de Kairouan ; étoile et croix ; chevrons des bordures de Nabeul). Chaque frise reçoit un motif tiré au hasard, tous différents sur une page : une nouvelle disposition à chaque visite (sans JavaScript, l'étoile à huit branches).
 - Motifs réunis dans `tools/brand.mjs` ; `assets/friezes.css` écrit par `tools/build.mjs`.

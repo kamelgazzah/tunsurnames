@@ -43,7 +43,7 @@ ${alt}
 <link rel="stylesheet" href="../assets/friezes.css?v=${V}">
 <link rel="stylesheet" href="../assets/social.css?v=${V}">
 <script src="../assets/site.js?v=${V}" defer></script>
-<script src="../assets/social.js?v=${V}" defer></script>
+<script src="../assets/social.js?v=${V}" defer></script>${page === "index" ? `\n<script src="../assets/scenes.js?v=${V}" defer></script>` : ""}
 </head>`;
 }
 function header(L, lang, page) {
@@ -82,7 +82,7 @@ ${header(L, lang, "index")}
 <main id="content">
   <section class="hero">
     <div class="wrap hero-in">
-      ${door()}
+      <div class="hero-art" aria-hidden="true">${door()}</div>
       <p class="kicker">${esc(L.kicker)}</p>
       <h1>${esc(L.h1)}</h1>
       <p class="lead">${esc(L.lead)}</p>
