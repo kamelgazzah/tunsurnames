@@ -58,3 +58,19 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", frame); else frame();
 })();
+
+/* 1.2 « Did you know? »: six stories at a time (all in the page without JavaScript); « More stories » shows the next ones */
+(function () {
+  "use strict";
+  function stories() {
+    var list = document.getElementById("stories-list"), btn = document.getElementById("stories-more");
+    if (!list || !btn) return;
+    var cards = Array.prototype.slice.call(list.children), n = 6, start = Math.floor(Math.random() * cards.length);
+    if (cards.length <= n) return;
+    function show() { cards.forEach(function (c, i) { c.hidden = ((i - start + cards.length) % cards.length) >= n; }); }
+    btn.hidden = false;
+    btn.addEventListener("click", function () { start = (start + n) % cards.length; show(); list.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+    show();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", stories); else stories();
+})();

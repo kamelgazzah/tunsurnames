@@ -3,6 +3,14 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.2.0 — 30/12/2026
+- Identité visuelle tunisienne : porte bleue cloutée de Sidi Bou Saïd à côté du titre (grand écran seulement), fond de zellige léger, frise d'étoiles à huit branches limitée à la largeur du contenu, étoile devant les titres, palette bleu, chaux, terracotta et olive.
+- « Le saviez-vous ? » (menu Récits) : 12 récits courts sur l'histoire et le patrimoine de la Tunisie en trois langues, chacun avec sa source (UNESCO ou Wikipédia) ; 6 affichés, bouton « D'autres récits ».
+- Liens vers des sites sur l'histoire de la Tunisie (UNESCO, Institut national du patrimoine, musée du Bardo, Wikipédia).
+- Statistiques des lieux dans la recherche (SmartDNA V0.9.55) : phrase ajoutée à la page Confidentialité.
+- Confidentialité : hébergement décrit sans nom de prestataire ni de technologie (Union européenne, Allemagne).
+- Tous droits réservés précisé en bas de page (copie et réutilisation interdites, y compris par des robots ou pour entraîner une IA) ; robots.txt refuse les robots d'IA et les aspirateurs de contenu ; balise noai, noimageai.
+
 ## 1.1.0 — 30/12/2026
 - Détail par délégation : un clic sur une wilaya (carte ou tableau) montre la carte de ses délégations (SmartDNA V0.9.42).
 - Recherche en lettres latines en plus de l'arabe (« Ben Ali », « Trabelsi ») ; chaque nom est affiché avec son écriture latine.

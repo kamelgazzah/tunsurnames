@@ -1,4 +1,44 @@
+# Tunsurnames — tous droits réservés / all rights reserved.
+# Copie, aspiration et réutilisation du contenu interdites sans autorisation écrite,
+# notamment pour entraîner des modèles d'IA. Copying, scraping and reuse of the content
+# are forbidden without written permission, in particular to train AI models.
+
+# Robots d'IA et aspirateurs de contenu : interdits partout
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: CCBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: PerplexityBot
+User-agent: Meta-ExternalAgent
+User-agent: FacebookBot
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: Omgilibot
+User-agent: ImagesiftBot
+User-agent: Timpibot
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: PetalBot
+User-agent: DataForSeoBot
+Disallow: /
+
+# Moteurs de recherche : pages publiques seulement
 User-agent: *
-Allow: /
+Allow: /fr/
+Allow: /en/
+Allow: /ar/
+Allow: /index.html
+Allow: /sitemap.xml
+Disallow: /tools/
+Disallow: /site-config.json
+Disallow: /version.json
 
 Sitemap: https://kamelgazzah.github.io/tunsurnames/sitemap.xml
