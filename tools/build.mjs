@@ -5,9 +5,9 @@ import { SITE, LANGS, T } from "./texts.mjs";
 
 const root = new URL("../", import.meta.url);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const V = "1";                                                    // version of the assets (cache)
+const V = "2";
 const today = new Date().toISOString().slice(0, 10);
-const logo = `<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#14213d"/><path d="M24 7l4.6 6.3 7.4-2.4-2.4 7.4L40 23l-6.4 4.6 2.4 7.4-7.4-2.4L24 39l-4.6-6.4-7.4 2.4 2.4-7.4L8 23l6.4-4.6-2.4-7.4 7.4 2.4z" fill="#c0603a"/><circle cx="24" cy="23" r="6.2" fill="#f7f3ec"/><circle cx="24" cy="23" r="2.6" fill="#1a9e8f"/></svg>`;
+const logo = `<svg class="logo" viewBox="-60 -40 120 80" role="img" aria-label="Tunisie · تونس"><rect x="-60" y="-40" width="120" height="80" rx="6" fill="#e70013"/><circle r="20" fill="#fff"/><circle r="15" fill="#e70013"/><circle cx="4" r="12" fill="#fff"/><path d="M-5 0l16.281-5.29L1.22 8.56V-8.56l10.06 13.85z" fill="#e70013"/></svg>`;
 
 function head(L, lang, page, title, desc) {
   const url = `${SITE}${lang}/${page === "index" ? "" : page + ".html"}`;
@@ -33,7 +33,7 @@ ${alt}
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14213d">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon.svg?v=${V}" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css?v=${V}">
 <link rel="stylesheet" href="../assets/social.css?v=${V}">
 <script src="../assets/site.js?v=${V}" defer></script>
@@ -136,7 +136,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${l}/">`).j
 <meta property="og:description" content="${esc(T.en.desc)}">
 <meta property="og:image" content="${SITE}assets/share_en.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.svg?v=${V}" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css?v=${V}">
 <script>
 (function () {
@@ -161,7 +161,7 @@ const notFound = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>404 — Tunsurnames</title>
-<link rel="icon" href="/tunsurnames/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/tunsurnames/assets/favicon.svg?v=${V}" type="image/svg+xml">
 <link rel="stylesheet" href="/tunsurnames/assets/site.css?v=${V}">
 </head>
 <body class="chooser">
