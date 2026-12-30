@@ -3,31 +3,39 @@
 import { pathToFileURL } from "node:url";
 import { T, LANGS } from "./texts.mjs";
 import { MAP } from "./share-map.mjs";
+import { door, logo, nameHtml, COLORS } from "./brand.mjs";
 
 const [pp, chrome = "C:/Program Files/Google/Chrome/Application/chrome.exe"] = process.argv.slice(2);
 if (!pp) { console.error("Usage : node tools/share.mjs <puppeteer-core.js> [chrome.exe]"); process.exit(1); }
 const { default: puppeteer } = await import(pathToFileURL(pp).href);
 const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-// a few wilayas coloured, as on the search (no real name: only the drawing)
-const FILL = { "TN-51": "#0b6e66", "TN-52": "#1a9e8f", "TN-53": "#4cc9b5", "TN-41": "#9fe3d6", "TN-61": "#9fe3d6", "TN-11": "#4cc9b5", "TN-21": "#d7f3ef" };
+// a few wilayas coloured in the blue of the identity (no real name: only the drawing)
+const FILL = { "TN-51": "#174a87", "TN-52": "#1d5a9e", "TN-53": "#4f8fd0", "TN-41": "#a9cbee", "TN-61": "#a9cbee", "TN-11": "#4f8fd0", "TN-21": "#d6e6f7" };
+const ZELLIGE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%231d5a9e' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M28 8l5.9 14.1L48 28l-14.1 5.9L28 48l-5.9-14.1L8 28l14.1-5.9z'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3C/g%3E%3C/svg%3E")`;
+const FRIEZE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='28' viewBox='0 0 48 28'%3E%3Cpath d='M24 3l3 4.6 5.4-1.1-1.1 5.4L36 14l-4.7 3 1.1 5.4-5.4-1.1L24 26l-3-4.7-5.4 1.1 1.1-5.4L12 14l4.7-3.1-1.1-5.4 5.4 1.1z' fill='%231d5a9e'/%3E%3Ccircle cx='24' cy='14' r='3.4' fill='%23fbf9f4'/%3E%3Cpath d='M0 9l5 5-5 5-5-5zM48 9l5 5-5 5-5-5z' fill='%23c0603a'/%3E%3C/svg%3E")`;
 const page = lang => {
-  const L = T[lang], rtl = L.dir === "rtl";
+  const L = T[lang], rtl = L.dir === "rtl", S = rtl ? "left" : "right", E = rtl ? "right" : "left";
   return `<!DOCTYPE html><html lang="${lang}" dir="${L.dir}"><head><meta charset="utf-8"><style>
   * { box-sizing: border-box; margin: 0; }
-  body { width: 1200px; height: 630px; overflow: hidden; background: #f7f3ec; font-family: ${rtl ? '"Noto Naskh Arabic", "Segoe UI", Tahoma' : '"Iowan Old Style", "Palatino Linotype", Georgia'}, serif; color: #14213d; position: relative; }
-  .glow { position: absolute; inset: 0; background: radial-gradient(700px 400px at ${rtl ? "15%" : "85%"} 0%, rgba(192,96,58,.18), transparent 60%), radial-gradient(600px 400px at ${rtl ? "100%" : "0%"} 100%, rgba(26,158,143,.14), transparent 60%); }
-  .map { position: absolute; top: 28px; ${rtl ? "left" : "right"}: 70px; height: 574px; }
-  .txt { position: absolute; top: 0; bottom: 0; ${rtl ? "right" : "left"}: 70px; width: 640px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
-  .brand { display: flex; align-items: center; gap: 16px; font: 700 30px "Segoe UI", system-ui, sans-serif; }
-  .brand span { font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; }
-  h1 { font-size: ${rtl ? 66 : 60}px; line-height: 1.15; }
-  .kick { display: inline-block; align-self: flex-start; padding: 8px 22px; border-radius: 999px; background: rgba(192,96,58,.14); color: #a54e2c; font: 700 24px "Segoe UI", system-ui, sans-serif; }
-  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: repeating-linear-gradient(90deg, #c0603a 0 40px, #1a9e8f 40px 48px, #f7f3ec 48px 56px); }
-  </style></head><body><div class="glow"></div>
+  body { width: 1200px; height: 630px; overflow: hidden; background: ${ZELLIGE} repeat, #f7f3ec; font-family: ${rtl ? '"Noto Naskh Arabic", "Segoe UI", Tahoma' : '"Iowan Old Style", "Palatino Linotype", Georgia'}, serif; color: #14213d; position: relative; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(700px 420px at ${rtl ? "12%" : "88%"} 0%, rgba(192,96,58,.16), transparent 60%), radial-gradient(640px 420px at ${rtl ? "100%" : "0%"} 100%, rgba(29,90,158,.12), transparent 60%); }
+  .frieze { position: absolute; left: 0; right: 0; height: 30px; background: #fbf9f4 ${FRIEZE} repeat-x center / 48px 28px; border-block: 1px solid rgba(20,33,61,.12); }
+  .frieze.top { top: 0; } .frieze.bot { bottom: 0; }
+  .map { position: absolute; top: 58px; ${S}: 60px; height: 514px; opacity: .95; }
+  .door { position: absolute; bottom: 30px; ${S}: 300px; width: 150px; height: auto; filter: drop-shadow(0 10px 18px rgba(20,33,61,.22)); }
+  .txt { position: absolute; top: 30px; bottom: 30px; ${E}: 70px; width: 620px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+  .brand { display: flex; align-items: center; gap: 18px; font: 700 40px "Segoe UI", system-ui, sans-serif; white-space: nowrap; }
+  .brand .ar { font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; color: #14213d; font-size: 36px; }
+  .brand .dot { color: #8a93a3; }
+  .ts-tun { color: ${COLORS.tun}; } .ts-sur { color: ${COLORS.sur}; }
+  .logo { width: 78px; height: 52px; filter: drop-shadow(0 3px 6px rgba(20,33,61,.18)); }
+  h1 { font-size: ${rtl ? 60 : 54}px; line-height: 1.16; }
+  .kick { display: inline-block; align-self: flex-start; padding: 8px 22px; border-radius: 999px; background: rgba(29,90,158,.12); color: #1d5a9e; font: 700 24px "Segoe UI", system-ui, sans-serif; }
+  </style></head><body><div class="glow"></div><div class="frieze top"></div>
   <svg class="map" viewBox="${MAP.viewBox}">${MAP.shapes.map(s => `<path d="${s.d}" fill="${FILL[s.code] || "#e4e0d8"}" stroke="#fff" stroke-width="1"/>`).join("")}</svg>
-  <div class="txt"><div class="brand"><svg width="56" height="56" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#14213d"/><path d="M24 7l4.6 6.3 7.4-2.4-2.4 7.4L40 23l-6.4 4.6 2.4 7.4-7.4-2.4L24 39l-4.6-6.4-7.4 2.4 2.4-7.4L8 23l6.4-4.6-2.4-7.4 7.4 2.4z" fill="#c0603a"/><circle cx="24" cy="23" r="6.2" fill="#f7f3ec"/><circle cx="24" cy="23" r="2.6" fill="#1a9e8f"/></svg>
-  <div>Tunsurnames · <span>ألقاب تونس</span></div></div>
-  <h1>${esc(L.h1)}</h1><p class="kick">${esc(L.kicker)}</p></div><div class="band"></div></body></html>`;
+  ${door()}
+  <div class="txt"><div class="brand">${logo}<div dir="ltr">${nameHtml}<span class="dot"> · </span><span class="ar" lang="ar">ألقاب تونس</span></div></div>
+  <h1>${esc(L.h1)}</h1><p class="kick">${esc(L.kicker)}</p></div><div class="frieze bot"></div></body></html>`;
 };
 const b = await puppeteer.launch({ executablePath: chrome, headless: true });
 const p = await b.newPage();

@@ -1,4 +1,4 @@
-# CLAUDE.md — tunsurnames (site statique Tunsurnames · ألقاب تونس)
+# CLAUDE.md — tunsurnames (site statique TunSurnames · ألقاب تونس)
 
 Site HTML/CSS/JS pur publié sur GitHub Pages : https://kamelgazzah.github.io/tunsurnames/ (branche `main`, racine).
 Contexte complet du projet : dépôt privé de l'application SmartDNA (ydna) → `CLAUDE.md` et `docs/claude/`.

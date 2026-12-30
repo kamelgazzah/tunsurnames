@@ -1,4 +1,4 @@
-// Texts of the site Tunsurnames, in Arabic, French and English (pages written by tools/build.mjs).
+// Texts of the site TunSurnames, in Arabic, French and English (pages written by tools/build.mjs).
 export const SITE = "https://kamelgazzah.github.io/tunsurnames/";
 export const LANGS = ["ar", "fr", "en"];
 export const T = {
@@ -6,7 +6,7 @@ export const T = {
     locale: "fr_FR", dir: "ltr", langName: "Français", short: "FR",
     brandSub: "Noms de famille de Tunisie",
     nav: { home: "Accueil", how: "Lire la carte", method: "Méthode", stories: "Récits", tribes: "Tribus", privacy: "Confidentialité" },
-    title: "Tunsurnames · ألقاب تونس — Où vivent les noms de famille de Tunisie",
+    title: "TunSurnames · ألقاب تونس — Où vivent les noms de famille de Tunisie",
     desc: "Tapez un nom de famille tunisien : une carte des 24 wilayas montre où il est le plus fréquent. Noms de famille, tribus et histoire de la Tunisie.",
     kicker: "Noms de famille · Tribus · Tunisie",
     h1: "Où vivent les noms de famille de Tunisie ?",
@@ -57,10 +57,10 @@ export const T = {
     more: [["De Msaken au monde", "https://kamelgazzah.github.io/dna/index_fr.html", "Génétique et histoire d’une ville du Sahel, par Kamel El Gazzah."],
            ["SmartDNA", "https://kamelgazzah.github.io/dna/smartdna_fr.html", "Arbres généalogiques, ADN-Y et populations."]],
     footer: "Site personnel et non commercial de Kamel El Gazzah.", rights: "Tous droits réservés : toute copie ou réutilisation du contenu, y compris par des robots ou pour entraîner une IA, est interdite sans autorisation écrite.", license: "Licence",
-    privacyTitle: "Confidentialité — Tunsurnames", privacyDesc: "Ce que le site Tunsurnames enregistre et pourquoi.",
+    privacyTitle: "Confidentialité — TunSurnames", privacyDesc: "Ce que le site TunSurnames enregistre et pourquoi.",
     privacyH1: "Confidentialité",
     privacy: [
-      ["", "Tunsurnames est un site personnel et non commercial. Il ne mesure pas son audience, ne dépose aucun cookie et n’utilise aucun service publicitaire ou de statistiques."],
+      ["", "TunSurnames est un site personnel et non commercial. Il ne mesure pas son audience, ne dépose aucun cookie et n’utilise aucun service publicitaire ou de statistiques."],
       ["searches", "Recherches de noms", "La recherche est un cadre de SmartDNA, l’application de Kamel El Gazzah (hébergée par un prestataire situé dans l’Union européenne, en Allemagne). À chaque recherche sont enregistrés : votre adresse IP, le texte saisi, le nom trouvé ou non, la langue, le type de navigateur et la date. Finalités : limiter le nombre de recherches par jour et par connexion, protéger le service contre les abus, et savoir quels noms sont cherchés (et lesquels manquent). Ces données sont gardées dans une base de données séparée, hébergée dans l’Union européenne, visibles seulement de l’administrateur, conservées 12 mois puis supprimées automatiquement. Les suggestions affichées pendant la frappe ne sont pas enregistrées. Les statistiques des lieux (noms les plus portés d’une wilaya ou d’une délégation, noms présents dans le plus de wilayas) sont enregistrées de la même façon : adresse IP, lieu et nombre de noms demandés, langue, type de navigateur et date ; elles ont leur propre limite par jour et par connexion. Le même nom cherché de nouveau le même jour depuis la même connexion n’est ni décompté ni enregistré une seconde fois. Quand vous changez de langue, le dernier résultat affiché (les pourcentages seulement) est gardé dans votre navigateur, pour cet onglet et 30 minutes au plus, afin de l’afficher dans la nouvelle langue sans nouvelle recherche : il n’est envoyé nulle part."],
       ["security", "Sécurité", "Pour protéger le service, les requêtes venant d’adresses IP bloquées sont refusées (adresses connues pour des attaques d’après la liste publique FireHOL, ou bloquées après des excès répétés : beaucoup trop de requêtes par minute, outils de recherche de failles) ; une page « Accès refusé » s’affiche alors avec une référence à donner à l’administrateur s’il s’agit d’une erreur. Ces requêtes refusées sont comptées par jour, par type et par adresse IP, visibles seulement de l’administrateur, gardées 3 mois puis supprimées automatiquement."],
       ["comments", "Commentaires, réactions et partage", "En bas des pages, vous pouvez commenter, poser une question, réagir ou partager. Un commentaire est public et s’affiche tout de suite : le nom choisi, le texte, la langue et la date sont enregistrés ; votre adresse IP ne l’est pas, seulement une empreinte chiffrée (contre le spam). Une réaction est enregistrée avec un numéro aléatoire gardé dans votre navigateur. L’administrateur peut masquer ou supprimer un commentaire. Les boutons de partage sont de simples liens : rien n’est envoyé à Facebook, X, WhatsApp… tant que vous ne cliquez pas."],
@@ -74,7 +74,7 @@ export const T = {
     locale: "en_GB", dir: "ltr", langName: "English", short: "EN",
     brandSub: "Family names of Tunisia",
     nav: { home: "Home", how: "Reading the map", method: "Method", stories: "Stories", tribes: "Tribes", privacy: "Privacy" },
-    title: "Tunsurnames · ألقاب تونس — Where the family names of Tunisia live",
+    title: "TunSurnames · ألقاب تونس — Where the family names of Tunisia live",
     desc: "Type a Tunisian family name: a map of the 24 wilayas shows where it is most frequent. Family names, tribes and history of Tunisia.",
     kicker: "Family names · Tribes · Tunisia",
     h1: "Where do the family names of Tunisia live?",
@@ -125,10 +125,10 @@ export const T = {
     more: [["From Msaken to the world", "https://kamelgazzah.github.io/dna/index.html", "Genetics and history of a town of the Sahel, by Kamel El Gazzah."],
            ["SmartDNA", "https://kamelgazzah.github.io/dna/smartdna_en.html", "Family trees, Y-DNA and populations."]],
     footer: "Personal, non-commercial site of Kamel El Gazzah.", rights: "All rights reserved: any copy or reuse of the content, including by robots or to train an AI, is forbidden without written permission.", license: "Licence",
-    privacyTitle: "Privacy — Tunsurnames", privacyDesc: "What the Tunsurnames site records and why.",
+    privacyTitle: "Privacy — TunSurnames", privacyDesc: "What the TunSurnames site records and why.",
     privacyH1: "Privacy",
     privacy: [
-      ["", "Tunsurnames is a personal, non-commercial site. It does not measure its audience, sets no cookie and uses no advertising or statistics service."],
+      ["", "TunSurnames is a personal, non-commercial site. It does not measure its audience, sets no cookie and uses no advertising or statistics service."],
       ["searches", "Name searches", "The search is a frame of SmartDNA, the application of Kamel El Gazzah (hosted by a provider located in the European Union, in Germany). Each search records: your IP address, the text typed, whether a name was found and which, the language, the type of browser and the date. Purposes: limiting the number of searches per day and per connection, protecting the service against abuse, and knowing which names are searched (and which are missing). These data are kept in a separate database, hosted in the European Union, visible only to the administrator, kept 12 months then deleted automatically. The suggestions shown while you type are not recorded. Place statistics (most common names of a wilaya or a delegation, names found in the most wilayas) are recorded in the same way: IP address, place and number of names asked, language, type of browser and date; they have their own limit per day and per connection. The same name searched again the same day from the same connection is neither counted nor recorded a second time. When you change the language, the last result shown (the percentages only) is kept in your browser, for this tab and 30 minutes at most, to show it in the new language without a new search: it is sent nowhere."],
       ["security", "Security", "To protect the service, requests from blocked IP addresses are refused (addresses known for attacks according to the public FireHOL list, or blocked after repeated excess: far too many requests per minute, tools looking for security holes); an “Access denied” page is then shown with a reference you can give to the administrator if it is a mistake. These refused requests are counted per day, per type and per IP address, are visible only to the administrator, and are kept 3 months, then deleted automatically."],
       ["comments", "Comments, reactions and sharing", "At the bottom of the pages you can comment, ask a question, react or share. A comment is public and shown at once: the name you choose, the text, the language and the date are recorded; your IP address is not, only an encrypted fingerprint of it (against spam). A reaction is recorded with a random number kept in your browser. The administrator may hide or delete a comment. The share buttons are plain links: nothing is sent to Facebook, X, WhatsApp… until you click."],
@@ -142,7 +142,7 @@ export const T = {
     locale: "ar_TN", dir: "rtl", langName: "العربية", short: "ع",
     brandSub: "ألقاب العائلات التونسية",
     nav: { home: "الرئيسية", how: "قراءة الخريطة", method: "المنهجية", stories: "حكايات", tribes: "العروش", privacy: "الخصوصية" },
-    title: "Tunsurnames · ألقاب تونس — أين تعيش الألقاب التونسية",
+    title: "TunSurnames · ألقاب تونس — أين تعيش الألقاب التونسية",
     desc: "اكتب لقبًا عائليًا تونسيًا: تعرض خريطة الولايات الأربع والعشرين أين يكثر. ألقاب العائلات والعروش وتاريخ تونس.",
     kicker: "ألقاب · عروش · تونس",
     h1: "أين تعيش ألقاب العائلات التونسية؟",
@@ -193,10 +193,10 @@ export const T = {
     more: [["من المساكن إلى العالم", "https://kamelgazzah.github.io/dna/index_ar.html", "علم الوراثة وتاريخ مدينة من الساحل، بقلم كمال القزّاح."],
            ["SmartDNA", "https://kamelgazzah.github.io/dna/smartdna_ar.html", "أشجار العائلات والحمض النووي Y والسكان."]],
     footer: "موقع شخصي غير تجاري لكمال القزّاح.", rights: "جميع الحقوق محفوظة: يُمنع نسخ المحتوى أو إعادة استعماله، بما في ذلك بواسطة الروبوتات أو لتدريب الذكاء الاصطناعي، دون إذن كتابي.", license: "الرخصة",
-    privacyTitle: "الخصوصية — Tunsurnames", privacyDesc: "ما يسجّله موقع Tunsurnames ولماذا.",
+    privacyTitle: "الخصوصية — TunSurnames", privacyDesc: "ما يسجّله موقع TunSurnames ولماذا.",
     privacyH1: "الخصوصية",
     privacy: [
-      ["", "Tunsurnames موقع شخصي غير تجاري. لا يقيس عدد زواره، ولا يضع أي ملف تعريف ارتباط (cookie)، ولا يستعمل أي خدمة إشهار أو إحصاء."],
+      ["", "TunSurnames موقع شخصي غير تجاري. لا يقيس عدد زواره، ولا يضع أي ملف تعريف ارتباط (cookie)، ولا يستعمل أي خدمة إشهار أو إحصاء."],
       ["searches", "البحث عن الألقاب", "البحث إطار من SmartDNA، تطبيق كمال القزّاح (مستضاف لدى مزوّد خدمة في الاتحاد الأوروبي، بألمانيا). يُسجَّل في كل بحث: عنوان IP الخاص بك، والنص المكتوب، واللقب الموجود أو عدمه، واللغة، ونوع المتصفح، والتاريخ. الأغراض: تحديد عدد عمليات البحث في اليوم ولكل اتصال، وحماية الخدمة من التجاوزات، ومعرفة الألقاب المبحوث عنها (والناقصة). تُحفظ هذه المعطيات في قاعدة بيانات مستقلة، مستضافة في الاتحاد الأوروبي، لا يطّلع عليها إلا المشرف، وتُحفظ 12 شهرًا ثم تُحذف آليًا. لا تُسجَّل الاقتراحات التي تظهر أثناء الكتابة. تُسجَّل إحصاءات الأماكن (أكثر الألقاب انتشارًا في ولاية أو معتمدية، والألقاب الموجودة في أكثر الولايات) بالطريقة نفسها: عنوان IP، والمكان وعدد الألقاب المطلوب، واللغة، ونوع المتصفح، والتاريخ؛ ولها حدّها الخاص في اليوم ولكل اتصال. إذا بحثت عن اللقب نفسه مرة أخرى في اليوم نفسه ومن الاتصال نفسه، فلا يُحتسب ولا يُسجَّل مرة ثانية. عند تغيير اللغة، تُحفظ آخر نتيجة معروضة (النسب المئوية فقط) في متصفحك، لهذه النافذة و30 دقيقة على الأكثر، لعرضها باللغة الجديدة دون بحث جديد: ولا تُرسَل إلى أي جهة."],
       ["security", "الأمان", "لحماية الخدمة، تُرفض الطلبات الآتية من عناوين IP محظورة (عناوين معروفة بالهجمات حسب قائمة FireHOL العامة، أو محظورة بعد تجاوزات متكررة: طلبات كثيرة جدًا في الدقيقة، أدوات بحث عن الثغرات)، وتُعرض حينها صفحة «الدخول مرفوض» مع مرجع يمكن ذكره للمشرف إذا كان ذلك خطأ. تُحسب هذه الطلبات المرفوضة حسب اليوم والنوع وعنوان IP، ولا يطّلع عليها إلا المشرف، وتُحفظ 3 أشهر ثم تُحذف آليًا."],
       ["comments", "التعليقات والتفاعلات والمشاركة", "أسفل الصفحات يمكنك التعليق أو طرح سؤال أو التفاعل أو المشاركة. التعليق علني ويظهر فورًا: يُسجَّل الاسم الذي تختاره والنص واللغة والتاريخ؛ أما عنوان IP فلا يُسجَّل، بل بصمة مشفّرة منه فقط (ضد الرسائل المزعجة). يُسجَّل التفاعل برقم عشوائي محفوظ في متصفحك. يمكن للمشرف إخفاء تعليق أو حذفه. أزرار المشاركة روابط بسيطة: لا يُرسَل شيء إلى فيسبوك أو X أو واتساب… ما لم تنقر."],

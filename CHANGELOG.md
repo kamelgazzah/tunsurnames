@@ -1,7 +1,13 @@
-# Versions de Tunsurnames · ألقاب تونس
+# Versions de TunSurnames · ألقاب تونس
 
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
+
+## 1.3.0 — 30/12/2026
+- Nom du site écrit **TunSurnames**, en deux couleurs : « Tun » en rouge du drapeau, « Surnames » en bleu de Sidi Bou Saïd (teintes plus claires dans le pied de page sombre) ; partout dans les pages, titres et textes.
+- Images de partage (Facebook, X, WhatsApp) refaites dans la nouvelle identité : logo drapeau tunisien, nom en deux couleurs, fond de zellige, frises d'étoiles bleues et de losanges terracotta, porte de Sidi Bou Saïd, carte en bleu ; adresse de l'image suivie de la version (`?v=`) pour que les réseaux rechargent la nouvelle image.
+- Logo, porte et nom réunis dans `tools/brand.mjs`, utilisé par `tools/build.mjs` et `tools/share.mjs`.
+- Confidentialité : section Sécurité (adresses bloquées, page « Accès refusé » avec référence, requêtes refusées gardées 3 mois ; SmartDNA V0.9.57).
 
 ## 1.2.0 — 30/12/2026
 - Identité visuelle tunisienne : porte bleue cloutée de Sidi Bou Saïd à côté du titre (grand écran seulement), fond de zellige léger, frise d'étoiles à huit branches limitée à la largeur du contenu, étoile devant les titres, palette bleu, chaux, terracotta et olive.

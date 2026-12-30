@@ -1,4 +1,4 @@
-/* Tunsurnames — address of SmartDNA (site-config.json; the site opened locally uses the local SmartDNA), key of the page for
+/* TunSurnames — address of SmartDNA (site-config.json; the site opened locally uses the local SmartDNA), key of the page for
    the comments and reactions (assets/social.js), and the search shown in a frame of SmartDNA (/p/noms). */
 (function () {
   "use strict";
