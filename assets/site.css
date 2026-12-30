@@ -38,7 +38,17 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 .langs { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
 .langs a { padding: .3rem .65rem; text-decoration: none; color: var(--ink); font-size: .85rem; font-weight: 600; }
 .langs a[aria-current] { background: var(--ink); color: #fff; }
-@media (max-width: 760px) { .nav { display: none; } .brand small { display: none; } }
+@media (max-width: 760px) { .nav { display: none; } .brand-sub { display: none; } }
+.brand-ver { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .brand small { font-size: .68rem; } }
+/* phones: one name only (Arabic on the Arabic pages), so that the three language buttons always fit */
+.langs { flex: none; }
+.brand { min-width: 0; }
+@media (max-width: 480px) {
+  .top-in { gap: .5rem; }
+  .brand-dot { display: none; }
+  html:not([dir="rtl"]) .ar-brand, html[dir="rtl"] .lat-brand { display: none; }
+}
 
 /* hero + widget */
 .hero { padding: 2.4rem 0 2rem; background: radial-gradient(900px 420px at 85% -10%, rgba(192, 96, 58, .14), transparent 60%), radial-gradient(700px 380px at 0% 110%, rgba(26, 158, 143, .10), transparent 60%); }

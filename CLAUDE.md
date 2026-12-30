@@ -11,3 +11,6 @@ Repères :
 - `site-config.json` : adresse de l'API (`api`) et SmartDNA local (`localApi`).
 - Répondre en français ; commits avec `-c user.name="Kamel El Gazzah" -c user.email="kamelgazzah@gmail.com"` ; push uniquement sur demande.
 - Aucune donnée de population dans ce dépôt (public) : seulement des pages et la carte des wilayas (CC BY-IGO).
+- Versions : `version.json` (numéro + date, affichés sous le nom du site dans l'en-tête) ; nouvelle version = `node tools/release.mjs <x.y.z>` puis compléter `CHANGELOG.md` ; le numéro sert aussi à forcer le rechargement des fichiers `assets/` (`?v=`).
+- Changement de langue : `assets/site.js` garde le dernier résultat du cadre dans `sessionStorage` (clé `tunsurnames-noms`, 30 min, pourcentages seulement) et le rend au cadre de la nouvelle page (messages `smartdna-noms-state` / `-ready` / `-restore`) : pas de nouvelle recherche.
+- Commits : ni ligne `Co-Authored-By` ni mention de Claude.

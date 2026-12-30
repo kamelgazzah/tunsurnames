@@ -14,6 +14,7 @@
   // comments and reactions: pages « ts-<page> », the same for the three languages (SmartDNA → Site public → Commentaires)
   window.sitePageKey = function () { return "ts-" + (document.body.dataset.page || "index") + "_" + lang + ".html"; };
 
+  var KEEP = "tunsurnames-noms";
   function frame() {
     var box = document.getElementById("nw-box");
     if (!box) return;
@@ -32,11 +33,25 @@
         var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = d.open;
         wait.appendChild(a);
       }, 20000);
-      // the page of the search tells its height: the frame grows with it
+      // the page of the search tells its height: the frame grows with it. It also gives the result shown (shares only),
+      // kept in this tab for 30 minutes and given back to the frame of the page in another language: the same result is
+      // drawn again without a new search
       addEventListener("message", function (e) {
-        if (e.origin !== origin || e.source !== f.contentWindow || !e.data || e.data.type !== "smartdna-noms-height") return;
-        var h = Number(e.data.h);
-        if (h > 100 && h < 20000) f.style.height = (h + 4) + "px";
+        if (e.origin !== origin || e.source !== f.contentWindow || !e.data) return;
+        var t = e.data.type;
+        if (t === "smartdna-noms-height") {
+          var h = Number(e.data.h);
+          if (h > 100 && h < 20000) f.style.height = (h + 4) + "px";
+        } else if (t === "smartdna-noms-state") {
+          try {
+            if (!e.data.state) sessionStorage.removeItem(KEEP);
+            else { var j = JSON.stringify({ at: Date.now(), state: e.data.state }); if (j.length < 300000) sessionStorage.setItem(KEEP, j); }
+          } catch (x) { /* storage refused: nothing kept */ }
+        } else if (t === "smartdna-noms-ready") {
+          var kept = null;
+          try { kept = JSON.parse(sessionStorage.getItem(KEEP) || "null"); } catch (x) { kept = null; }
+          if (kept && kept.state && Date.now() - kept.at < 30 * 60 * 1000) f.contentWindow.postMessage({ type: "smartdna-noms-restore", state: kept.state }, origin);
+        }
       });
       box.appendChild(f);
     });

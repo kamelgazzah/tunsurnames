@@ -1,11 +1,14 @@
 // Writes the pages of the site Tunsurnames from tools/texts.mjs: <lang>/index.html, <lang>/privacy.html, index.html (choice of
 // the language), 404.html, sitemap.xml. Run: node tools/build.mjs   (then commit the pages written)
-import { writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { SITE, LANGS, T } from "./texts.mjs";
 
 const root = new URL("../", import.meta.url);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const V = "2";
+// the version of the site (version.json, written by tools/release.mjs): shown under the name, and the cache key of the assets
+const VERSION = JSON.parse(readFileSync(new URL("../version.json", import.meta.url), "utf8"));
+const V = VERSION.version;
+const verText = lang => `v${VERSION.version} · ${new Date(VERSION.date + "T12:00:00Z").toLocaleDateString({ ar: "ar-TN", fr: "fr-FR", en: "en-GB" }[lang], { day: "numeric", month: "short", year: "numeric" })}`;
 const today = new Date().toISOString().slice(0, 10);
 const logo = `<svg class="logo" viewBox="-60 -40 120 80" role="img" aria-label="Tunisie · تونس"><rect x="-60" y="-40" width="120" height="80" rx="6" fill="#e70013"/><circle r="20" fill="#fff"/><circle r="15" fill="#e70013"/><circle cx="4" r="12" fill="#fff"/><path d="M-5 0l16.281-5.29L1.22 8.56V-8.56l10.06 13.85z" fill="#e70013"/></svg>`;
 
@@ -46,7 +49,7 @@ function header(L, lang, page) {
     : [["./", L.nav.home], ["privacy.html", L.nav.privacy]];
   return `<header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="./">${logo}<span><b>Tunsurnames <span class="ar-brand" lang="ar">· ألقاب تونس</span></b><small>${esc(L.brandSub)}</small></span></a>
+    <a class="brand" href="./">${logo}<span><b><span class="lat-brand">Tunsurnames</span><span class="brand-dot"> · </span><span class="ar-brand" lang="ar">ألقاب تونس</span></b><small><span class="brand-sub">${esc(L.brandSub)} · </span><span class="brand-ver" dir="ltr">${esc(verText(lang))}</span></small></span></a>
     <nav class="nav" aria-label="Menu">${nav.map(([h, t]) => `<a href="${h}"${h === page + ".html" ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("")}</nav>
     <div class="langs" role="group" aria-label="Langue / Language / اللغة">${LANGS.map(l => `<a href="../${l}/${page === "index" ? "" : page + ".html"}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ""} title="${esc(T[l].langName)}">${esc(T[l].short)}</a>`).join("")}</div>
   </div>
