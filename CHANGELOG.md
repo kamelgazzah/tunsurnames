@@ -3,6 +3,11 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.7.0 — 31/12/2026
+- Page « Wilayas » (`<langue>/wilayas.html`, menu « Wilayas ») : cadre de SmartDNA `/p/wilaya` (V0.9.59) ; choisir une wilaya sur la carte ou dans la liste → la carte de ses délégations en couleurs (noms ou numéros), ses chiffres officiels INS 2024 avec les sources, ses 5 noms les plus portés (liens vers la recherche), l'export de la carte en image signée TunSurnames (PNG ou SVG, 1080 × 1080 ou 1200 × 630) et les boutons de partage. La wilaya affichée est écrite dans l'adresse (`?w=TN-21`) ; cadre autorisé à partager l'image (`allow="web-share; clipboard-write"`). Page ajoutée au plan du site.
+- Scènes de zellige enrichies : deux nouvelles scènes (un patio avec son palmier dattier, un olivier), murets bas à l'avant (troisième et quatrième murs, parfois avec une entrée) tirés au hasard, jasmin grimpant sur un mur, bigaradier en pot ou plante verte, olivier possible sous la fenêtre.
+- Confidentialité : section « Page Wilayas » (rien n'est enregistré, l'image est faite dans le navigateur).
+
 ## 1.6.0 — 31/12/2026
 - Scènes de zellige à la place de la porte, dans le héros de l'accueil : un coin de patio en perspective isométrique (deux murs, un sol de bejmat, l'épaisseur des murs et du sol), avec une niche en arc outrepassé, une banquette (dukkana) et ses coussins, une fontaine, ou une fenêtre bleue à grille et une bougainvillée. Le zellige est projeté sur chaque face, avec son propre éclairage et l'ombre de l'angle.
 - Tirage au hasard à chaque visite : la scène (la porte de Sidi Bou Saïd reste l'une d'elles, jamais deux fois de suite), le motif des carreaux (khatem, rosace Qallaline, losanges, croisillons) et la palette (bleu et terre cuite ; vert et jaune de Kairouan ; turquoise de Nabeul). Dessinées à la main dans `assets/scenes.js` ; sans JavaScript, la porte.

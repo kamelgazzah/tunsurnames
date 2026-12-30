@@ -1,5 +1,6 @@
 /* TunSurnames 1.6 — scenes of the zellige heritage drawn in the hero, in place of the door of Sidi Bou Said: a corner of a patio
-   seen in isometric perspective (two walls, a floor of bejmat, and a niche, a bench, a fountain or a window), the zellige
+   seen in isometric perspective (two walls, a floor of bejmat, often a low front wall: three or four walls; a niche, a bench,
+   a fountain, a window, a date palm or an olive tree; jasmine climbing a wall, a bitter orange tree in a pot), the zellige
    projected on each face with its own light. A scene, a motif and a palette are drawn at random at every visit (never the
    scene of the last visit); the door stays one of the scenes and is what a page shows without JavaScript.
    Everything is drawn here, by hand: no image is taken from elsewhere. */
@@ -12,7 +13,8 @@
     { bg: "#fbf6ea", a: "#1a9e8f", b: "#c0603a", c: "#14213d", g: "#c99a3e", wood: "#1a7f8f" }
   ];
   var MOTIFS = ["star", "rosette", "diamond", "cross"];
-  var SCENES = ["niche", "bench", "fountain", "window", "door"];
+  var SCENES = ["niche", "bench", "fountain", "window", "palm", "olive", "door"];
+  var rnd = Math.random;   // replaced by a seeded one for the previews (draw(…, seed))
   function f(n) { return Math.round(n * 10) / 10; }
   function P(x, y, z) { return [f((x - y) * C), f((x + y) * S - z)]; }
   function poly(pts, fill, extra) { return "<path d='M" + pts.map(function (p) { return p.join(" "); }).join("L") + "Z' fill='" + fill + "'" + (extra || "") + "/>"; }
@@ -80,6 +82,83 @@
       + "<rect x='" + f(X - 8 * k) + "' y='" + f(Y - 16 * k) + "' width='" + f(16 * k) + "' height='" + f(3 * k) + "' rx='1' fill='#d9784a'/>" + leaves;
   }
   // a bougainvillea falling over the top of the wall along x: a stem, its leaves and clusters of magenta bracts
+  // a bitter orange tree (narenj) in a pot of terracotta: a round crown, its oranges
+  function orange(x, y, p) {
+    var o = P(x, y, 0), X = o[0], Y = o[1], out = "<ellipse cx='" + X + "' cy='" + f(Y + 1) + "' rx='12' ry='5' fill='url(#sc-sh)'/>"
+      + "<path d='M" + f(X - 7) + " " + f(Y - 13) + "L" + f(X - 5) + " " + Y + "H" + f(X + 5) + "L" + f(X + 7) + " " + f(Y - 13) + "Z' fill='#c0603a'/>"
+      + "<rect x='" + f(X - 8) + "' y='" + f(Y - 15) + "' width='16' height='3' rx='1' fill='#d9784a'/>"
+      + "<path d='M" + X + " " + f(Y - 15) + "v-12' stroke='#6b4f2e' stroke-width='2'/>";
+    [[0, -38, 13], [-8, -32, 9], [8, -31, 9], [0, -46, 8]].forEach(function (c, i) { out += "<circle cx='" + f(X + c[0]) + "' cy='" + f(Y + c[1]) + "' r='" + c[2] + "' fill='" + (i % 2 ? "#2f6b2a" : "#3e7f34") + "'/>"; });
+    [[-6, -40], [5, -36], [-2, -30], [9, -44], [-10, -33], [2, -47]].forEach(function (c) { out += "<circle cx='" + f(X + c[0]) + "' cy='" + f(Y + c[1]) + "' r='2.2' fill='#f08a1c'/>"; });
+    return out;
+  }
+  function plantAt(x, y, p, big) { return rnd() < 0.5 ? pot(x, y, p, big) : orange(x, y, p); }
+  // jasmine (yasmine), the flower of Tunisia: a climber on a wall, its dark leaves and its small white stars
+  function jasmine(len, top, u0, u1) {
+    var out = "", i, rs = [];
+    for (i = 0; i < 3; i++) {
+      var u = u0 + (u1 - u0) * (i + .5) / 3, d = "M" + f(u) + " 0";
+      for (var z = 8; z <= top; z += 8) d += "Q" + f(u + (z / 8 % 2 ? 5 : -5)) + " " + f(-z + 4) + " " + f(u + (rnd() * 4 - 2)) + " " + f(-z);
+      out += "<path d='" + d + "' stroke='#5b4a2e' stroke-width='.9' fill='none'/>";
+      for (var k = 0; k < top / 4; k++) rs.push([u + (rnd() * 14 - 7), -(4 + rnd() * (top - 4))]);
+    }
+    rs.forEach(function (q, j) { out += "<ellipse cx='" + f(q[0]) + "' cy='" + f(q[1]) + "' rx='2.6' ry='1.3' transform='rotate(" + (j * 53 % 180) + " " + f(q[0]) + " " + f(q[1]) + ")' fill='" + (j % 3 ? "#2f5d27" : "#3f7a31") + "'/>"; });
+    rs.forEach(function (q, j) {
+      if (j % 2) return;
+      var x = q[0] + 1.5, y = q[1] - 1, st = "";
+      for (var a = 0; a < 5; a++) { var t = (a * 72 - 90) * Math.PI / 180; st += "<circle cx='" + f(x + 1.5 * Math.cos(t)) + "' cy='" + f(y + 1.5 * Math.sin(t)) + "' r='1.1'/>"; }
+      out += "<g fill='#ffffff' stroke='#e6dccb' stroke-width='.2'>" + st + "</g><circle cx='" + f(x) + "' cy='" + f(y) + "' r='.6' fill='#e8c34a'/>";
+    });
+    return out;
+  }
+  // the date palm (nakhla): a ringed trunk, curved fronds and clusters of dates
+  function palm(x, y, p) {
+    var b = P(x, y, 0), t = P(x, y, 112), X = b[0], Y = b[1], out = "<ellipse cx='" + X + "' cy='" + f(Y + 1) + "' rx='16' ry='6' fill='url(#sc-sh)'/>";
+    out += "<path d='M" + f(X - 3.4) + " " + Y + "Q" + f(X - 6) + " " + f((Y + t[1]) / 2) + " " + f(t[0] - 1.6) + " " + t[1] + "H" + f(t[0] + 1.6) + "Q" + f(X) + " " + f((Y + t[1]) / 2) + " " + f(X + 3.4) + " " + Y + "Z' fill='#8a6a44'/>";
+    for (var r = Y - 6; r > t[1] + 4; r -= 5) out += "<path d='M" + f(X - 3.6 - (Y - r) * .02) + " " + f(r) + "q3.6 2 7.2 0' stroke='#6b4f2e' stroke-width='.9' fill='none'/>";
+    var cx = t[0], cy = t[1], fr = "";
+    for (var k = 0; k < 11; k++) {
+      var a = (k / 11) * Math.PI * 2 + .3, L = 30 + (k % 3) * 6, ex = cx + Math.cos(a) * L, ey = cy + Math.sin(a) * L * .45 + 12 + (Math.sin(a) < 0 ? -6 : 6);
+      var mx = cx + Math.cos(a) * L * .55, my = cy + Math.sin(a) * L * .25 - 10;
+      fr += "<path d='M" + f(cx) + " " + f(cy) + "Q" + f(mx) + " " + f(my) + " " + f(ex) + " " + f(ey) + "' stroke='" + (k % 2 ? "#3d6e2c" : "#4f8a36") + "' stroke-width='3.4' fill='none' stroke-linecap='round'/>"
+        + "<path d='M" + f(cx) + " " + f(cy) + "Q" + f(mx) + " " + f(my) + " " + f(ex) + " " + f(ey) + "' stroke='#9cc36b' stroke-width='.6' fill='none' opacity='.8'/>";
+    }
+    out += fr;
+    [[-5, 6], [5, 7], [0, 9]].forEach(function (d) { for (var i = 0; i < 5; i++) out += "<circle cx='" + f(cx + d[0] + (i % 3 - 1) * 1.8) + "' cy='" + f(cy + d[1] + Math.floor(i / 3) * 2) + "' r='1.5' fill='" + (i % 2 ? "#d9822b" : "#b5561f") + "'/>"; });
+    return out;
+  }
+  // the olive tree (zitouna): a twisted trunk and a silvery crown with its olives
+  function olive(x, y, p) {
+    var b = P(x, y, 0), X = b[0], Y = b[1], out = "<ellipse cx='" + X + "' cy='" + f(Y + 2) + "' rx='24' ry='9' fill='url(#sc-sh)'/>";
+    out += "<path d='M" + f(X - 6) + " " + Y + "C" + f(X - 2) + " " + f(Y - 14) + " " + f(X - 10) + " " + f(Y - 22) + " " + f(X - 6) + " " + f(Y - 34)
+      + "L" + f(X - 1) + " " + f(Y - 33) + "C" + f(X - 3) + " " + f(Y - 24) + " " + f(X + 4) + " " + f(Y - 18) + " " + f(X + 1) + " " + f(Y - 32)
+      + "L" + f(X + 6) + " " + f(Y - 30) + "C" + f(X + 8) + " " + f(Y - 18) + " " + f(X + 2) + " " + f(Y - 12) + " " + f(X + 6) + " " + Y + "Z' fill='#6b5a3e'/>";
+    out += "<path d='M" + f(X - 3) + " " + f(Y - 4) + "c1-8-4-12-2-20' stroke='#4e4130' stroke-width='.8' fill='none'/>";
+    [[-14, -40, 13, "#7d8f5a"], [12, -42, 14, "#8a9a5b"], [0, -52, 15, "#9aab72"], [-20, -50, 9, "#8a9a5b"], [20, -52, 9, "#7d8f5a"], [-4, -40, 10, "#a3b18a"], [6, -60, 9, "#a3b18a"]].forEach(function (c) {
+      out += "<ellipse cx='" + f(X + c[0]) + "' cy='" + f(Y + c[1]) + "' rx='" + c[2] + "' ry='" + f(c[2] * .72) + "' fill='" + c[3] + "' opacity='.96'/>";
+    });
+    for (var i = 0; i < 22; i++) {
+      var a = i * 137.5 * Math.PI / 180, r = 4 + (i * 7 % 20), lx = X + Math.cos(a) * r * 1.2, ly = Y - 48 + Math.sin(a) * r * .6;
+      out += "<ellipse cx='" + f(lx) + "' cy='" + f(ly) + "' rx='2.2' ry='.8' transform='rotate(" + (i * 41 % 180) + " " + f(lx) + " " + f(ly) + ")' fill='" + (i % 2 ? "#c5cfae" : "#5f6f3c") + "'/>";
+      if (i % 4 === 0) out += "<circle cx='" + f(lx + 2) + "' cy='" + f(ly + 2) + "' r='1.1' fill='#3d3a2a'/>";
+    }
+    return out;
+  }
+  // the low front walls (a third and a fourth wall): zellige outside, lime white on top; the one along y may have an entrance
+  function fronts(p, kind) {
+    var h = 20, t = 4, out = "";
+    function alongX(x0, x1) {
+      return wallX(x0, D, 0, rect(0, -h, x1 - x0, h, "url(#sc-z)") + rect(0, -h, x1 - x0, 2.6, p.a) + rect(0, -h, x1 - x0, h, "#14213d", " opacity='.03'"))
+        + wallY(x1, D - t, 0, rect(0, -h, t, h, "#e9e1d2")) + flat(x0, D - t, h, rect(0, 0, x1 - x0, t, "#ffffff"));
+    }
+    function alongY(y0, y1) {
+      return wallY(W, y0, 0, rect(0, -h, y1 - y0, h, "url(#sc-z)") + rect(0, -h, y1 - y0, 2.6, p.a) + rect(0, -h, y1 - y0, h, "#14213d", " opacity='.17'"))
+        + wallX(W - t, y1, 0, rect(0, -h, t, h, "#d9cfbd")) + flat(W - t, y0, h, rect(0, 0, t, y1 - y0, "#ffffff"));
+    }
+    if (kind === "right" || kind === "both") out += alongY(0, kind === "both" ? D - t : D);
+    if (kind === "left" || kind === "both") out += alongX(0, 38) + alongX(62, W);
+    return out;
+  }
   function flowers(x0, x1, z, p) {
     var stem = [], out = "", n = 7;
     for (var i = 0; i <= n; i++) { var q = P(x0 + (x1 - x0) * i / n, -1, z - (i % 2 ? 4 : 0) - i * 1.2); stem.push(q.join(" ")); }
@@ -104,7 +183,7 @@
       + "<path d='" + arch(u, z0, 50, 14) + "' fill='url(#sc-n)'/><path d='M" + f(u - 12.1) + " " + (-z0) + "V-43L" + f(u - 9) + " -41V" + (-z0 - 2) + "Z' fill='#08182f' opacity='.45'/>"
       + rect(f(u - 13), -z0 - 1, 26, 2.6, "#fbf9f4") + "<path d='M" + (u - 4) + " " + (-z0 - 1) + "c-1-6 2-9 0-12h8c-2 3 1 6 0 12z' fill='" + p.b + "'/>"
       + "<path d='M" + (u - 2) + " " + (-z0 - 13) + "h4v-3h-4z' fill='" + p.b + "'/>";
-    return wallX(0, 0, 0, body) + pot(82, 76, p, true);
+    return wallX(0, 0, 0, body) + wallY(0, 0, 0, jasmine(D, 60, 66, 92)) + plantAt(82, 76, p, true);
   }
   function windowOn(p) {
     var u = 50, top = 72, bot = 38, wd = 15;
@@ -115,7 +194,7 @@
       + "<path d='M" + (u - wd + 2) + " " + (-bot - 2) + "V" + (-(top - wd)) + "a" + (wd - 2) + " " + (wd - 2) + " 0 0 1 " + (2 * wd - 4) + " 0V" + (-bot - 2) + "Z' fill='#0b2342' opacity='.55'/>"
       + bars + "<path d='M" + u + " " + (-bot) + "V" + (-top) + "' stroke='" + p.wood + "' stroke-width='1.6'/>"
       + rect(u - wd - 5, -bot, 2 * wd + 10, 3, "#fbf9f4") + rect(u - wd - 5, -bot + 3, 2 * wd + 10, 1.2, "#d9cfbd");
-    return wallY(0, 0, 0, body) + flowers(8, 70, H + 2, p) + pot(70, 62, p, false);
+    return wallY(0, 0, 0, body) + flowers(8, 70, H + 2, p) + wallX(0, 0, 0, jasmine(W, 58, 60, 88)) + (rnd() < .5 ? olive(66, 62, p) : plantAt(70, 62, p, false));
   }
   function bench(p) {
     var top = rect(0, 0, 24, 80, "#fbf9f4") + rect(2, 3, 20, 74, p.b) + "<path d='M2 12H22M2 24H22M2 36H22M2 48H22M2 60H22M2 72H22' stroke='" + p.bg + "' stroke-width='1.6' opacity='.8'/>"
@@ -123,7 +202,7 @@
     var cushions = "";
     [18, 48].forEach(function (y) { var a = P(8, y, 26); cushions += "<ellipse cx='" + a[0] + "' cy='" + a[1] + "' rx='9' ry='6' fill='" + p.a + "'/><ellipse cx='" + f(a[0] - 2) + "' cy='" + f(a[1] - 2) + "' rx='5' ry='3' fill='#fff' opacity='.25'/>"; });
     return box(0, 10, 24, 90, 18, p, top) + cushions + wallX(0, 0, 0, "<path d='" + arch(60, 40, 64, 9) + "' fill='" + p.wood + "'/><path d='" + arch(60, 41.5, 64, 7) + "' fill='#0b2342' opacity='.5'/>" + rect(49, -41, 22, 2.4, "#fbf9f4"))
-      + pot(84, 70, p, false);
+      + wallX(0, 0, 0, jasmine(W, 56, 76, 96)) + plantAt(84, 70, p, false);
   }
   function fountain(p) {
     var x0 = 30, y0 = 30, x1 = 74, y1 = 74, z1 = 14;
@@ -133,9 +212,20 @@
     return box(x0, y0, x1, y1, z1, p, top) + jet + "<path d='M" + c[0] + " " + c[1] + "v-12' stroke='" + p.g + "' stroke-width='2.4'/><circle cx='" + c[0] + "' cy='" + f(c[1] - 13) + "' r='3' fill='" + p.g + "'/>"
       + "<path d='M" + f(c[0] - 3) + " " + f(c[1] - 15) + "q3 -6 6 0' stroke='#bfe9ee' stroke-width='1.2' fill='none'/>" + flowers(8, 60, H + 2, p);
   }
-  function draw(scene, motif, pal) {
-    var p = PAL[pal], body = { niche: niche, bench: bench, fountain: fountain, window: windowOn }[scene](p);
-    return "<svg class='scene scene-" + scene + "' viewBox='-94 -96 188 204' aria-hidden='true' focusable='false'>" + defs(motif, p) + room(p) + body + "</svg>";
+  // two new scenes: a courtyard with its date palm, an olive tree; both closed by the low front walls
+  function palmScene(p) { return wallY(0, 0, 0, jasmine(D, 62, 58, 88)) + palm(48, 46, p) + plantAt(84, 22, p, false); }
+  function oliveScene(p) {
+    return wallX(0, 0, 0, "<path d='" + arch(30, 40, 64, 9) + "' fill='" + p.wood + "'/><path d='" + arch(30, 41.5, 64, 7) + "' fill='#0b2342' opacity='.5'/>" + rect(19, -41, 22, 2.4, "#fbf9f4") + jasmine(W, 60, 62, 92))
+      + olive(52, 50, p) + plantAt(20, 78, p, false);
+  }
+  /** a scene as SVG: scene, motif of the tiles, palette, front walls (none, left, right, both), seed (previews) */
+  function draw(scene, motif, pal, front, seed) {
+    if (seed != null) { var a = seed >>> 0; rnd = function () { a = (a + 0x6D2B79F5) >>> 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+    else rnd = Math.random;
+    var p = PAL[pal], body = { niche: niche, bench: bench, fountain: fountain, window: windowOn, palm: palmScene, olive: oliveScene }[scene](p);
+    if (front == null) front = scene === "palm" || scene === "olive" ? "both" : ["none", "left", "right", "both"][Math.floor(rnd() * 4)];
+    if (scene === "bench" && front === "both") front = "left";
+    return "<svg class='scene scene-" + scene + "' viewBox='-94 -112 188 220' aria-hidden='true' focusable='false'>" + defs(motif, p) + room(p) + body + fronts(p, front) + "</svg>";
   }
   function pick(list, not) { var c = list.filter(function (x) { return x !== not; }); return c[Math.floor(Math.random() * c.length)]; }
   function start() {

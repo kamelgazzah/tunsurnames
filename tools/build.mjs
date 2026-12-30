@@ -48,8 +48,8 @@ ${alt}
 }
 function header(L, lang, page) {
   const nav = page === "index"
-    ? [["#how", L.nav.how], ["#stories", L.nav.stories], ["#method", L.nav.method], ["#tribes", L.nav.tribes], ["privacy.html", L.nav.privacy]]
-    : [["./", L.nav.home], ["privacy.html", L.nav.privacy]];
+    ? [["wilayas.html", L.nav.wilayas], ["#how", L.nav.how], ["#stories", L.nav.stories], ["#method", L.nav.method], ["#tribes", L.nav.tribes], ["privacy.html", L.nav.privacy]]
+    : [["./", L.nav.home], ["wilayas.html", L.nav.wilayas], ["privacy.html", L.nav.privacy]];
   return `<header class="top">
   <div class="wrap top-in">
     <a class="brand" href="./">${logo}<span><b><span class="lat-brand">${nameHtml}</span><span class="brand-dot"> · </span><span class="ar-brand" lang="ar">ألقاب تونس</span></b><small><span class="brand-sub">${esc(L.brandSub)} · </span><span class="brand-ver" dir="ltr">${esc(verText(lang))}</span></small></span></a>
@@ -133,6 +133,29 @@ ${header(L, lang, "index")}
 </main>
 ${footer(L, lang)}`;
 }
+// V0.9.59 (SmartDNA) the map of a wilaya and its delegations: a frame of SmartDNA /p/wilaya (assets/site.js), ?w= in the address
+function wilayas(lang) {
+  const L = T[lang], W = L.wl;
+  return `${head(L, lang, "wilayas", W.title, W.desc)}
+<body data-page="wilayas" data-social="bottom">
+${header(L, lang, "wilayas")}
+<main id="content">
+  <section class="hero hero-small">
+    <div class="wrap">
+      <p class="kicker">${esc(W.kicker)}</p>
+      <h1>${esc(W.h1)}</h1>
+      <p class="lead">${esc(W.lead)}</p>
+      <div class="widget" id="wl-box" data-lang="${lang}" data-title="${esc(W.frame)}" data-slow="${esc(L.slow)}" data-open="${esc(W.open)}">
+        <p class="widget-wait" id="wl-wait">${esc(W.loading)}</p>
+        <noscript><p class="widget-wait">${esc(W.noscript)}</p></noscript>
+      </div>
+    </div>
+  </section>
+  ${frieze}
+  <div class="wrap narrow social-host"></div>
+</main>
+${footer(L, lang)}`;
+}
 function privacy(lang) {
   const L = T[lang];
   return `${head(L, lang, "privacy", L.privacyTitle, L.privacyDesc)}
@@ -197,7 +220,7 @@ const notFound = `<!DOCTYPE html>
 `;
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${LANGS.flatMap(lang => ["", "privacy.html"].map(p => `  <url><loc>${SITE}${lang}/${p}</loc><lastmod>${today}</lastmod>
+${LANGS.flatMap(lang => ["", "wilayas.html", "privacy.html"].map(p => `  <url><loc>${SITE}${lang}/${p}</loc><lastmod>${today}</lastmod>
 ${LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${l}/${p}"/>`).join("\n")}
   </url>`)).join("\n")}
 </urlset>
@@ -208,8 +231,9 @@ for (const lang of LANGS) {
   if (!existsSync(dir)) mkdirSync(dir);
   writeFileSync(new URL("index.html", dir), home(lang));
   writeFileSync(new URL("privacy.html", dir), privacy(lang));
+  writeFileSync(new URL("wilayas.html", dir), wilayas(lang));
 }
 writeFileSync(new URL("index.html", root), chooser);
 writeFileSync(new URL("404.html", root), notFound);
 writeFileSync(new URL("sitemap.xml", root), sitemap);
-console.log(`Pages écrites : ${LANGS.length * 2 + 2} (+ sitemap.xml)`);
+console.log(`Pages écrites : ${LANGS.length * 3 + 2} (+ sitemap.xml)`);

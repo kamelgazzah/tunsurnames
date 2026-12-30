@@ -79,6 +79,54 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", frame); else frame();
 })();
 
+/* 1.7 the map of the wilayas (page wilayas.html): a frame of SmartDNA /p/wilaya; the wilaya shown is written in the address
+   (?w=TN-xx), given back to the frame when the page is opened again or shared */
+(function () {
+  "use strict";
+  var CODE_RE = /^TN-[1-8][1-4]$/;
+  function setW(w) {
+    try {
+      var u = new URL(location.href);
+      if (w) u.searchParams.set("w", w); else u.searchParams.delete("w");
+      if (u.href !== location.href) history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    } catch (x) { /* old browser */ }
+  }
+  function frame() {
+    var box = document.getElementById("wl-box");
+    if (!box || !window.siteConfig) return;
+    var d = box.dataset, wait = document.getElementById("wl-wait"), w = "";
+    try { w = new URLSearchParams(location.search).get("w") || ""; } catch (x) { w = ""; }
+    if (!CODE_RE.test(w)) w = "";
+    window.siteConfig.then(function (c) {
+      var url = c.api + "/p/wilaya?lang=" + encodeURIComponent(d.lang || "en") + (w ? "&w=" + encodeURIComponent(w) : ""), origin = new URL(c.api).origin, loaded = false;
+      var f = document.createElement("iframe");
+      f.title = d.title || "Map";
+      f.src = url;
+      f.style.height = "640px";
+      f.setAttribute("allow", "web-share; clipboard-write");
+      f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      f.addEventListener("load", function () { loaded = true; if (wait) wait.hidden = true; });
+      setTimeout(function () {
+        if (loaded || !wait) return;
+        wait.textContent = d.slow + " ";
+        var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = d.open;
+        wait.appendChild(a);
+      }, 20000);
+      addEventListener("message", function (e) {
+        if (e.origin !== origin || e.source !== f.contentWindow || !e.data) return;
+        if (e.data.type === "smartdna-wilaya-height") {
+          var h = Number(e.data.h);
+          if (h > 100 && h < 20000) f.style.height = (h + 4) + "px";
+        } else if (e.data.type === "smartdna-wilaya") {
+          setW(CODE_RE.test(e.data.w || "") ? e.data.w : "");
+        }
+      });
+      box.appendChild(f);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", frame); else frame();
+})();
+
 /* 1.2 « Did you know? »: six stories at a time (all in the page without JavaScript); « More stories » shows the next ones */
 (function () {
   "use strict";
