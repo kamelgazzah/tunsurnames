@@ -3,6 +3,9 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.7.1 — 31/12/2026
+- Menu sur téléphone : les liens (Wilayas, Lire la carte, Récits, Méthode, Tribus, Confidentialité) étaient masqués sous 760 px ; ils forment maintenant une deuxième ligne sous le nom du site, en pastilles que l'on fait défiler au doigt, « Wilayas » mis en avant.
+
 ## 1.7.0 — 31/12/2026
 - Page « Wilayas » (`<langue>/wilayas.html`, menu « Wilayas ») : cadre de SmartDNA `/p/wilaya` (V0.9.59) ; choisir une wilaya sur la carte ou dans la liste → la carte de ses délégations en couleurs (noms ou numéros), ses chiffres officiels INS 2024 avec les sources, ses 5 noms les plus portés (liens vers la recherche), l'export de la carte en image signée TunSurnames (PNG ou SVG, 1080 × 1080 ou 1200 × 630) et les boutons de partage. La wilaya affichée est écrite dans l'adresse (`?w=TN-21`) ; cadre autorisé à partager l'image (`allow="web-share; clipboard-write"`). Page ajoutée au plan du site.
 - Scènes de zellige enrichies : deux nouvelles scènes (un patio avec son palmier dattier, un olivier), murets bas à l'avant (troisième et quatrième murs, parfois avec une entrée) tirés au hasard, jasmin grimpant sur un mur, bigaradier en pot ou plante verte, olivier possible sous la fenêtre.

@@ -39,7 +39,7 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 .langs { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
 .langs a { padding: .3rem .65rem; text-decoration: none; color: var(--ink); font-size: .85rem; font-weight: 600; }
 .langs a[aria-current] { background: var(--ink); color: #fff; }
-@media (max-width: 760px) { .nav { display: none; } .brand-sub { display: none; } }
+@media (max-width: 760px) { .brand-sub { display: none; } }
 .brand-ver { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 480px) { .brand small { font-size: .68rem; } }
 /* phones: one name only (Arabic on the Arabic pages), so that the three language buttons always fit */
@@ -147,3 +147,11 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 /* 1.7 the page of the wilayas: a shorter hero, the frame of the map */
 .hero-small { padding-bottom: 1.6rem; }
 .hero-small h1 { font-size: clamp(1.7rem, 4.4vw, 2.6rem); max-width: 30ch; }
+/* 1.7.1 the menu on small screens: a second row under the name, its links side by side (swiped when they do not fit) */
+@media (max-width: 760px) {
+  .top-in { flex-wrap: wrap; row-gap: 0; padding-bottom: .35rem; }
+  .nav { order: 3; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; gap: .35rem; padding: .1rem 0 .2rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: none; white-space: nowrap; font-size: .88rem; padding: .3rem .75rem; background: var(--paper); border: 1px solid var(--line); }
+  .nav a[href="wilayas.html"] { border-color: var(--blue-2); color: var(--blue); font-weight: 600; }
+}
