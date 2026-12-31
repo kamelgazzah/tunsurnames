@@ -3,6 +3,11 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.12.0 — 31/12/2026
+- Accueil et page Diversité : barre « Explorer » en haut, toutes les requêtes en liens (Un nom, Un lieu, Noms répandus, Lieux les plus divers, Lieux les moins divers, Noms les plus ancrés, Noms les plus dispersés, Wilayas, Récit 1959), une couleur par famille (bleu : noms, rouge : lieux, vert : pages, un ton par lien), une icône et le texte ; devant chaque lien, un ⓘ ouvre son explication en fenêtre ou dans la page (choix gardé). Textes dans `tools/queries.mjs` (les mêmes que SmartDNA).
+- Un clic lance la requête dans la recherche sans recharger la page (une statistique compte un crédit) ; le titre, la phrase d’introduction et le titre de l’onglet suivent la requête ouverte (« Où vivent les noms de famille de Tunisie ? » pour un nom, « Quels noms portent les habitants de … ? » pour un lieu, etc.) ; l’adresse garde la requête (`?r=`), pour la partager ou la rouvrir.
+- « Le saviez-vous ? » en rubriques (SmartDNA V0.9.67) : une mise en avant au hasard, les autres à un clic, et des fiches qui expliquent chaque statistique (importance, exploitation, signaux, pistes pour l’action publique, limites) avec un bouton pour la lancer.
+
 ## 1.11.0 — 31/12/2026
 - Accueil : deux nouvelles scènes isométriques, tirées au hasard au même emplacement que les murs de zellige, posées sur un socle bordé de zellige : une mosquée blanche à coupole (blanche ou verte, nervurée) avec son minaret, tantôt carré de tradition malékite (arcatures, bandeau de zellige, galerie crénelée, lanternon à petite coupole verte, jamour), tantôt octogonal de tradition hanéfite (balcon, toit pyramidal de tuiles vertes), avec un palmier ou un olivier ; l'amphithéâtre d'El Jem (trois étages d'arcades et attique, gradins, arène, brèche du côté ouest et pierres tombées, oliviers du Sahel).
 

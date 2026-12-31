@@ -3,6 +3,7 @@
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { SITE, LANGS, T } from "./texts.mjs";
 import { door, logo, nameHtml, friezeCss } from "./brand.mjs";
+import { QB } from "./queries.mjs";
 
 const root = new URL("../", import.meta.url);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -73,6 +74,16 @@ function footer(L, lang) {
 `;
 }
 const frieze = `<div class="frieze" aria-hidden="true"></div>`;
+// 1.12 the requests of the search as links (a colour per family: names blue, places red, pages green), each with its ⓘ
+// explanation; the titles and leads of the requests for assets/site.js, which changes the title of the page with the request
+function qbar(lang) {
+  const U = QB.ui[lang], data = {};
+  for (const q of QB.items) if (q.title) data[q.id] = { title: q.title[lang], lead: q.lead[lang], ...(q.titleP ? { titleP: q.titleP[lang] } : {}) };
+  const li = q => `<li class="qb-i fam-${q.fam}"><button type="button" class="qb-info" aria-label="${esc(U.info)} — ${esc(q.label[lang])}" title="${esc(U.info)}" data-info="${esc(q.info[lang])}" data-label="${esc(q.icon + " " + q.label[lang])}">ⓘ</button>`
+    + `<a class="qb-a" href="${q.href ? q.href : `?r=${q.id}`}"${q.href ? "" : ` data-q="${q.id}"`}><span class="qb-ic" aria-hidden="true">${q.icon}</span>${esc(q.label[lang])}</a></li>`;
+  return `<nav class="qbar" aria-label="${esc(U.bar)}" data-close="${esc(U.close)}" data-inline="${esc(U.inline)}" data-popup="${esc(U.popup)}"><span class="qb-k">${esc(U.bar)}</span><ul>${QB.items.map(li).join("")}</ul></nav>
+      <script type="application/json" id="qb-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+}
 // 1.5 the six motifs of the friezes (one drawn at random for each frieze by assets/site.js)
 writeFileSync(new URL("assets/friezes.css", root), friezeCss());
 
@@ -86,8 +97,9 @@ ${header(L, lang, "index")}
     <div class="wrap hero-in">
       <div class="hero-art" aria-hidden="true">${door()}</div>
       <p class="kicker">${esc(L.kicker)}</p>
-      <h1>${esc(L.h1)}</h1>
-      <p class="lead">${esc(L.lead)}</p>
+      ${qbar(lang)}
+      <h1 id="pg-h1">${esc(L.h1)}</h1>
+      <p class="lead" id="pg-lead">${esc(L.lead)}</p>
       <div class="widget" id="nw-box" data-lang="${lang}" data-title="${esc(L.frameTitle)}" data-slow="${esc(L.slow)}" data-open="${esc(L.open)}">
         <p class="widget-wait" id="nw-wait">${esc(L.loading)}</p>
         <noscript><p class="widget-wait">${esc(L.noscript)}</p></noscript>
@@ -169,8 +181,9 @@ ${header(L, lang, "diversite")}
   <section class="hero hero-small">
     <div class="wrap">
       <p class="kicker">${esc(D.kicker)}</p>
-      <h1>${esc(D.h1)}</h1>
-      <p class="lead">${esc(D.lead)}</p>
+      ${qbar(lang)}
+      <h1 id="pg-h1">${esc(D.h1)}</h1>
+      <p class="lead" id="pg-lead">${esc(D.lead)}</p>
       <div class="widget" id="nw-box" data-lang="${lang}" data-mode="div" data-title="${esc(D.frame)}" data-slow="${esc(L.slow)}" data-open="${esc(D.open)}">
         <p class="widget-wait" id="nw-wait">${esc(D.loading)}</p>
         <noscript><p class="widget-wait">${esc(D.noscript)}</p></noscript>

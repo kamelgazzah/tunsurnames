@@ -37,10 +37,10 @@
     if (!box) return;
     var d = box.dataset, wait = document.getElementById("nw-wait");
     window.siteConfig.then(function (c) {
-      var nom = nomOfAddress();
+      var nom = nomOfAddress(), rq = reqOfAddress();
       // 1.10 the page « Diversity » opens the frame on its tab; each page keeps its own request
       var mode = d.mode === "div" ? "div" : "", key = KEEP + (mode ? "-" + mode : "");
-      var url = c.api + "/p/noms?lang=" + encodeURIComponent(d.lang || "en") + (nom ? "&q=" + encodeURIComponent(nom) : "") + (mode ? "&mode=" + mode : ""), origin = new URL(c.api).origin, loaded = false;
+      var url = c.api + "/p/noms?lang=" + encodeURIComponent(d.lang || "en") + (nom ? "&q=" + encodeURIComponent(nom) : "") + (mode ? "&mode=" + mode : "") + (rq && !nom ? "&r=" + rq : ""), origin = new URL(c.api).origin, loaded = false;
       var f = document.createElement("iframe");
       f.title = d.title || "Search";
       f.src = url;
@@ -68,16 +68,92 @@
             else { var j = JSON.stringify({ at: Date.now(), state: e.data.state, nom: nameOk(e.data.nom) ? e.data.nom : "" }); if (j.length < 300000) sessionStorage.setItem(key, j); }
           } catch (x) { /* storage refused: nothing kept */ }
           if (e.data.state && nameOk(e.data.nom)) setNom(e.data.nom); else setNom("");   // 1.10 a statistic or a reset: no name in the address
+        } else if (t === "smartdna-noms-query") {
+          showQuery(e.data.q, e.data.place);                                   // 1.12 the title of the page follows the request
         } else if (t === "smartdna-noms-ready") {
           var kept = null;
           try { kept = JSON.parse(sessionStorage.getItem(key) || "null"); } catch (x) { kept = null; }
           // the result kept is given back unless the address asks for another name
-          if (kept && kept.state && Date.now() - kept.at < 30 * 60 * 1000 && (!nom || kept.nom === nom)) f.contentWindow.postMessage({ type: "smartdna-noms-restore", state: kept.state }, origin);
+          if (kept && kept.state && Date.now() - kept.at < 30 * 60 * 1000 && (!nom || kept.nom === nom) && !(rq && !nom)) f.contentWindow.postMessage({ type: "smartdna-noms-restore", state: kept.state }, origin);
         }
       });
       box.appendChild(f);
+      frameWin = f; frameOrigin = origin;
     });
   }
+  // 1.12 the requests as links (.qbar): a click runs the request in the frame (the address takes ?r=); the title, the lead
+  // and the title of the tab follow the request open; each ⓘ opens its explanation in a window or in the page (choice kept)
+  var REQ_RE = /^[a-zA-Z]{3,12}$/, frameWin = null, frameOrigin = null, QD = null, H0 = null;
+  function qdata() {
+    if (QD) return QD;
+    try { QD = JSON.parse((document.getElementById("qb-data") || {}).textContent || "{}"); } catch (x) { QD = {}; }
+    return QD;
+  }
+  function reqOfAddress() {
+    var r = "";
+    try { r = new URLSearchParams(location.search).get("r") || ""; } catch (x) { r = ""; }
+    return REQ_RE.test(r) && qdata()[r] ? r : "";
+  }
+  function setReq(r) {
+    try {
+      var u = new URL(location.href);
+      if (r) u.searchParams.set("r", r); else u.searchParams.delete("r");
+      if (u.href !== location.href) history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    } catch (x) { /* old browser */ }
+  }
+  function showQuery(q, place) {
+    var h = document.getElementById("pg-h1"), l = document.getElementById("pg-lead");
+    if (!h || !l) return;
+    if (!H0) H0 = { h: h.textContent, l: l.textContent, t: document.title };
+    var d = typeof q === "string" && REQ_RE.test(q) ? qdata()[q] : null;
+    var p = typeof place === "string" && place.length < 160 ? place : "";
+    if (!d) { h.textContent = H0.h; l.textContent = H0.l; document.title = H0.t; }
+    else {
+      h.textContent = p && d.titleP ? d.titleP.replace("{p}", p) : d.title;
+      l.textContent = d.lead;
+      document.title = h.textContent + " · TunSurnames";
+    }
+    document.querySelectorAll(".qbar a[data-q]").forEach(function (a) {
+      if (d && a.getAttribute("data-q") === q) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    setReq(d && q !== "name" && q !== "place" ? q : "");
+  }
+  var IMODE = "tunsurnames.infoMode";
+  function infoMode() { try { return localStorage.getItem(IMODE) === "inline" ? "inline" : "popup"; } catch (x) { return "popup"; } }
+  function showInfo(btn) {
+    var bar = btn.closest(".qbar"), old = document.getElementById("qb-infobox");
+    if (old) { if (old.close && old.open) old.close(); old.remove(); }
+    var pop = infoMode() === "popup", d = document.createElement(pop ? "dialog" : "section");
+    d.id = "qb-infobox"; d.className = "qb-infobox" + (pop ? "" : " qb-inline");
+    var top = document.createElement("div"); top.className = "qb-infobar";
+    var sw = document.createElement("button"); sw.type = "button"; sw.className = "qb-mode"; sw.textContent = pop ? bar.dataset.inline : bar.dataset.popup;
+    var x = document.createElement("button"); x.type = "button"; x.className = "qb-x"; x.textContent = "✕"; x.setAttribute("aria-label", bar.dataset.close); x.title = bar.dataset.close;
+    var h = document.createElement("h3"); h.textContent = btn.dataset.label;
+    var p = document.createElement("p"); p.textContent = btn.dataset.info;
+    top.appendChild(sw); top.appendChild(x); d.appendChild(top); d.appendChild(h); d.appendChild(p);
+    function done() { if (pop && d.open) d.close(); d.remove(); btn.focus(); }
+    x.addEventListener("click", done);
+    sw.addEventListener("click", function () { try { localStorage.setItem(IMODE, pop ? "inline" : "popup"); } catch (e) { /* private mode */ } done(); showInfo(btn); });
+    if (pop) {
+      d.addEventListener("click", function (e) { if (e.target === d) done(); });
+      d.addEventListener("cancel", function (e) { e.preventDefault(); done(); });
+      document.body.appendChild(d);
+      try { d.showModal(); } catch (e) { d.setAttribute("open", ""); }
+    } else bar.after(d);
+    x.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target : null;
+    if (!t) return;
+    var i = t.closest(".qbar .qb-info");
+    if (i) { showInfo(i); return; }
+    var a = t.closest(".qbar a[data-q]");
+    if (!a || !frameWin || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    try { frameWin.contentWindow.postMessage({ type: "smartdna-noms-run", q: a.getAttribute("data-q") }, frameOrigin); } catch (x) { location.href = a.href; return; }
+    var box = document.getElementById("nw-box");
+    if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", frame); else frame();
   // 1.10 a change of language keeps the request of the page: the address of the link takes the parameters of this page
   // (?nom=, ?w=), read at the click (they change with the searches)

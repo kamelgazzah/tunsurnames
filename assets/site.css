@@ -195,3 +195,31 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 /* 1.10 the story « 1959 » (recit-noms.html): sources list */
 .recit .sources { padding-inline-start: 1.3rem; font-size: .92rem; line-height: 1.6; }
 .recit .sources a { overflow-wrap: anywhere; }
+/* 1.12 the requests as links: names in blue, places in red, pages in green; a tone per link; the request open filled */
+.qbar { display: flex; align-items: center; gap: .5rem; margin: 0 0 1rem; max-width: 100%; }
+.qb-k { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); flex: none; }
+.qbar ul { list-style: none; margin: 0; padding: 0 0 .25rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.qb-i { --c: var(--blue); display: inline-flex; align-items: stretch; border-radius: 999px; background: var(--paper); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); box-shadow: var(--shadow-sm); overflow: hidden; }
+.qb-i.fam-name:nth-child(3) { --c: #2d72bc; } .qb-i.fam-name:nth-child(6) { --c: #164a85; } .qb-i.fam-name:nth-child(7) { --c: #3b86c9; }
+.qb-i.fam-place { --c: #cf0a1d; } .qb-i.fam-place:nth-child(4) { --c: #b3402f; } .qb-i.fam-place:nth-child(5) { --c: #9e1b2a; }
+.qb-i.fam-page { --c: #1a7f6e; } .qb-i.fam-page:last-child { --c: #5f7a2e; }
+.qb-info { border: 0; background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c); font: inherit; font-size: .85rem; padding: 0 .45rem; cursor: pointer; }
+.qb-info:hover, .qb-info:focus-visible { background: color-mix(in srgb, var(--c) 22%, transparent); }
+.qb-a { display: inline-flex; align-items: center; gap: .3rem; padding: .32rem .75rem .32rem .5rem; font-size: .88rem; font-weight: 600; color: var(--text); text-decoration: none; border-inline-start: 3px solid var(--c); }
+.qb-a:hover { background: color-mix(in srgb, var(--c) 8%, transparent); }
+.qb-a[aria-current="true"] { background: var(--c); color: #fff; }
+.qb-ic { font-size: 1rem; line-height: 1; }
+.qb-infobox { max-width: min(30rem, 92vw); border: 0; border-radius: 14px; padding: .8rem 1rem 1rem; box-shadow: var(--shadow); background: var(--paper); color: var(--text); }
+.qb-infobox::backdrop { background: rgba(20, 33, 61, .35); }
+.qb-infobox.qb-inline { margin: 0 0 1rem; border: 1px solid var(--line); }
+.qb-infobox h3 { margin: .2rem 0 .4rem; font-size: 1.05rem; }
+.qb-infobox p { margin: 0; line-height: 1.55; }
+.qb-infobar { display: flex; justify-content: flex-end; gap: .6rem; align-items: center; }
+.qb-mode { border: 0; background: none; color: var(--blue); font: inherit; font-size: .8rem; text-decoration: underline; cursor: pointer; }
+.qb-x { border: 0; background: none; font-size: 1rem; cursor: pointer; color: var(--muted); }
+@media (max-width: 700px) {
+  .qbar { align-items: flex-start; flex-direction: column; gap: .3rem; }
+  .qbar ul { flex-wrap: nowrap; overflow-x: auto; max-width: calc(100vw - 2rem); scrollbar-width: thin; }
+  .qb-i { flex: none; }
+}
+@media (min-width: 1100px) { .hero-in .qbar { padding-inline-end: 230px; } }
