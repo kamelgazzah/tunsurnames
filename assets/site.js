@@ -128,7 +128,7 @@
 })();
 
 /* 1.8 the account (SmartDNA V0.9.60): the button « Sign up » of the header opens a window with the page of the account of
-   SmartDNA (/p/compte, loaded at once, hidden, to know the state: signed in or not, searches left, points). A frame of the
+   SmartDNA (/p/compte, loaded at once, hidden, to know the state: signed in or not, credits left over 24 hours). A frame of the
    search or of the wilayas whose quota is reached puts the button forward; its own button « Sign up » opens the window. */
 (function () {
   "use strict";
@@ -161,11 +161,15 @@
       if (login) login.addEventListener("click", function () { open("login"); });
       function show(s) {
         if (s && s.signedIn) {
-          var left = s.names && !s.names.unlimited && s.names.limit != null ? s.names.left : null;
+          // 1.9 credits over 24 hours as numbers: 🔎 names left/limit · 📊 statistics left/limit (SmartDNA V0.9.62)
+          var q = function (x) { return x && !x.unlimited && x.limit != null ? x : null; }, qn = q(s.names), qs = q(s.stats);
           var nm = document.createElement("span"); nm.className = "acct-nm"; nm.textContent = (s.pseudo || d.title) + " · ";
           tx.textContent = ""; tx.appendChild(nm);
-          tx.appendChild(document.createTextNode((left != null ? "🔎 " + left + " · " : "") + "⭐ " + (s.points || 0)));
-          btn.title = (left != null ? d.left.replace("{n}", left) + " · " : "") + d.points.replace("{p}", s.points || 0);
+          var parts = [];
+          if (qn) parts.push("🔎 " + qn.left + "/" + qn.limit);
+          if (qs) parts.push("📊 " + qs.left + "/" + qs.limit);
+          tx.appendChild(document.createTextNode(parts.length ? parts.join(" · ") : "∞"));
+          btn.title = [qn ? d.left.replace("{n}", qn.left) : "", qs ? d.stats.replace("{n}", qs.left) : ""].filter(Boolean).join(" · ") || d.title;
           btn.classList.add("acct-in"); if (login) login.hidden = true;
         } else { tx.textContent = d.signup; btn.title = btn.getAttribute("data-hint") || btn.title; btn.classList.remove("acct-in"); if (login) login.hidden = false; }
       }

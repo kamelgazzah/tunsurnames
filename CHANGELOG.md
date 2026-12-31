@@ -3,6 +3,11 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.9.0 — 31/12/2026
+- Compte permanent (SmartDNA V0.9.62) : inscription par un code reçu par e-mail puis un mot de passe choisi, connexion par e-mail et mot de passe, « Mot de passe oublié ? », mot de passe modifiable dans « Mon compte ».
+- Crédits sur 24 heures en chiffres dans l'en-tête quand on est connecté : 🔎 recherches de noms restantes / total · 📊 statistiques des lieux restantes / total (les points ne sont plus affichés) ; demande de crédits supplémentaires dans « Mon compte ».
+- Confidentialité : section « Compte » réécrite (mot de passe chiffré, blocage après 5 erreurs, mot de passe oublié, crédits, demandes de crédits).
+
 ## 1.8.1 — 31/12/2026
 - En-tête : bouton « Se connecter » (contour) à côté de « S'inscrire » (plein) ; il ouvre directement le formulaire de connexion (SmartDNA V0.9.61) et se cache une fois connecté. Sur téléphone : « Connexion » et « S'inscrire » sur la même ligne que le nom du site (version masquée sous 400 px).
 
