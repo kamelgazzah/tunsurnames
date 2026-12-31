@@ -3,6 +3,9 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.10.1 — 31/12/2026
+- Récit « 1959 » : nouvelle partie « Ce que montrent les registres : l'exemple de Menzel Bourguiba » (fr, en, ar) d'après les décisions de la commission locale du nom patronymique publiées au JORT (décret 66-295, JORT n° 34 d'août 1966 ; décret 65-454, JORT n° 49 de 1965) : une tribu partagée en plusieurs noms (Dridi → Hachani, Zhani, Arfaoui…), un même nom donné à des familles d'anciens noms différents, un prénom d'ancêtre devenu nom. Noms de famille seulement, aucune personne citée. Deux sources ajoutées.
+
 ## 1.10.0 — 31/12/2026
 - Page « Diversité » (`<langue>/diversite.html`, menu « Diversité ») : cadre de SmartDNA `/p/noms` ouvert sur l'onglet « Diversité » (V0.9.66) — lieux les plus et les moins divers en noms de famille (podium, colonnes en miroir, fiche du lieu, comparaison de deux lieux) et noms les plus ancrés ou dispersés ; devise « Un pays est riche par sa population » ; récits courts. L'empreinte géographique d'un nom (ancrage, rayon, foyers, souches probables, diaspora) s'affiche sous chaque résultat de la recherche.
 - Récit « 1959 : un nom de famille pour chaque Tunisien » (`<langue>/recit-noms.html`, menu « Récit 1959 ») : lois 57-3 et 59-53, décret-loi de 1962, le projet de Bourguiba, ce que cela change aujourd'hui, ce que l'ADN peut dire ; sources en lien.
