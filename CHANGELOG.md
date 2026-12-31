@@ -3,6 +3,9 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.11.0 — 31/12/2026
+- Accueil : deux nouvelles scènes isométriques, tirées au hasard au même emplacement que les murs de zellige, posées sur un socle bordé de zellige : une mosquée blanche à coupole (blanche ou verte, nervurée) avec son minaret, tantôt carré de tradition malékite (arcatures, bandeau de zellige, galerie crénelée, lanternon à petite coupole verte, jamour), tantôt octogonal de tradition hanéfite (balcon, toit pyramidal de tuiles vertes), avec un palmier ou un olivier ; l'amphithéâtre d'El Jem (trois étages d'arcades et attique, gradins, arène, brèche du côté ouest et pierres tombées, oliviers du Sahel).
+
 ## 1.10.1 — 31/12/2026
 - Récit « 1959 » : nouvelle partie « Ce que montrent les registres : l'exemple de Menzel Bourguiba » (fr, en, ar) d'après les décisions de la commission locale du nom patronymique publiées au JORT (décret 66-295, JORT n° 34 d'août 1966 ; décret 65-454, JORT n° 49 de 1965) : une tribu partagée en plusieurs noms (Dridi → Hachani, Zhani, Arfaoui…), un même nom donné à des familles d'anciens noms différents, un prénom d'ancêtre devenu nom. Noms de famille seulement, aucune personne citée. Deux sources ajoutées.
 

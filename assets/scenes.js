@@ -13,7 +13,7 @@
     { bg: "#fbf6ea", a: "#1a9e8f", b: "#c0603a", c: "#14213d", g: "#c99a3e", wood: "#1a7f8f" }
   ];
   var MOTIFS = ["star", "rosette", "diamond", "cross"];
-  var SCENES = ["niche", "bench", "fountain", "window", "palm", "olive", "door"];
+  var SCENES = ["niche", "bench", "fountain", "window", "palm", "olive", "door", "minaret", "eljem"];   // 1.11 minaret, El Jem
   var rnd = Math.random;   // replaced by a seeded one for the previews (draw(…, seed))
   function f(n) { return Math.round(n * 10) / 10; }
   function P(x, y, z) { return [f((x - y) * C), f((x + y) * S - z)]; }
@@ -218,11 +218,182 @@
     return wallX(0, 0, 0, "<path d='" + arch(30, 40, 64, 9) + "' fill='" + p.wood + "'/><path d='" + arch(30, 41.5, 64, 7) + "' fill='#0b2342' opacity='.5'/>" + rect(19, -41, 22, 2.4, "#fbf9f4") + jasmine(W, 60, 62, 92))
       + olive(52, 50, p) + plantAt(20, 78, p, false);
   }
+  // ---------- TunSurnames 1.11 — monuments and landscapes on a plinth trimmed with zellige (same place, drawn at random):
+  // a mosque with its minaret (square, of the Maliki tradition, or octagonal with a balcony and a roof of green tiles, of the
+  // Hanafi tradition), the amphitheatre of El Jem among the olive trees. Vertical faces are drawn back to front.
+  var SQ2 = Math.SQRT2;
+  // a vertical face whose local u runs along the unit direction (ex, ey) of the ground, local y going down (− z)
+  function faceE(x, y, z, ex, ey, body) { return face(x, y, z, f((ex - ey) * C * 1000) / 1000, f((ex + ey) * S * 1000) / 1000, 0, 1, body); }
+  function shadeOf(nx, ny) { var k = (nx - ny + 1.4142) / 2.8284; return f(.03 + .14 * Math.max(0, Math.min(1, k)) * 100) / 100; }
+  // the plinth: the ground on top (a fill or a pattern), stone sides with a band of zellige
+  function plinth(p, ground) {
+    var side = function (len, sh) { return rect(0, 0, len, 10, "#e8dcc6") + rect(0, 1.6, len, 5.4, "url(#sc-z)") + rect(0, 1.6, len, .7, p.a) + rect(0, 6.3, len, .7, p.a) + rect(0, 0, len, 10, "#14213d", " opacity='" + sh + "'"); };
+    return wallX(0, D, 0, side(W, .03)) + wallY(W, 0, 0, side(D, .17)) + flat(0, 0, 0, rect(0, 0, W, D, ground) + rect(0, 0, W, D, "url(#sc-ao)", " opacity='.35'"));
+  }
+  // a box of masonry from z0 to z1; body(len, h) draws the decoration of a face (local origin at its top left)
+  function prism(x0, y0, x1, y1, z0, z1, fill, top, body) {
+    var h = z1 - z0, b = body || function () { return ""; };
+    return wallX(x0, y1, z1, rect(0, 0, x1 - x0, h, fill) + b(x1 - x0, h, "x") + rect(0, 0, x1 - x0, h, "#14213d", " opacity='.03'"))
+      + wallY(x1, y0, z1, rect(0, 0, y1 - y0, h, fill) + b(y1 - y0, h, "y") + rect(0, 0, y1 - y0, h, "#14213d", " opacity='.17'"))
+      + flat(x0, y0, z1, rect(0, 0, x1 - x0, y1 - y0, top || fill));
+  }
+  // merlons along the two front edges of a flat roof at height z
+  function merlons(x0, y0, x1, y1, z, fill, step) {
+    var out = "", w = step * .55, i;
+    for (i = 0; x0 + i * step + w <= x1 + .01; i++) out += wallX(x0 + i * step, y1, z + 3.2, "<path d='M0 3.2V1.2Q" + f(w / 2) + " -1 " + f(w) + " 1.2V3.2Z' fill='" + fill + "'/>");
+    for (i = 0; y0 + i * step + w <= y1 + .01; i++) out += wallY(x1, y0 + i * step, z + 3.2, "<path d='M0 3.2V1.2Q" + f(w / 2) + " -1 " + f(w) + " 1.2V3.2Z' fill='" + fill + "'/><path d='M0 3.2V1.2Q" + f(w / 2) + " -1 " + f(w) + " 1.2V3.2Z' fill='#14213d' opacity='.17'/>");
+    return out;
+  }
+  // a dome on a circle of radius r at height z (centre cx, cy): shaded, with ribs; its finial (jamour: three balls, a crescent)
+  function dome(cx, cy, z, r, fill, ribs) {
+    var c = P(cx, cy, z), rx = f(r * SQ2 * C), ry = f(r * SQ2 * S), id = "sc-d" + Math.floor(rnd() * 1e6), out = "";
+    out += "<radialGradient id='" + id + "' cx='.35' cy='.3' r='.85'><stop offset='0' stop-color='#ffffff' stop-opacity='.55'/><stop offset='.55' stop-color='#ffffff' stop-opacity='0'/><stop offset='1' stop-color='#14213d' stop-opacity='.28'/></radialGradient>";
+    var d = "M" + f(c[0] - rx) + " " + c[1] + "A" + rx + " " + ry + " 0 0 0 " + f(c[0] + rx) + " " + c[1] + "A" + rx + " " + f(r * 1.04) + " 0 0 0 " + f(c[0] - rx) + " " + c[1] + "Z";
+    out += "<path d='" + d + "' fill='" + fill + "'/>";
+    for (var k = 1; k < ribs; k++) { var t = Math.PI * k / ribs, bx = f(c[0] - rx * Math.cos(t)), by = f(c[1] + ry * Math.sin(t)); out += "<path d='M" + bx + " " + by + "Q" + f((bx + c[0]) / 2 + (bx - c[0]) * .35) + " " + f(c[1] - r * .75) + " " + c[0] + " " + f(c[1] - r * 1.04) + "' stroke='#14213d' stroke-opacity='.18' stroke-width='.5' fill='none'/>"; }
+    out += "<path d='" + d + "' fill='url(#" + id + ")'/>";
+    return out + finial(c[0], c[1] - r * 1.04, r);
+  }
+  function finial(x, y, r) {
+    var k = Math.max(.6, Math.min(1.2, r / 7)), g = "#c99a3e", out = "<path d='M" + f(x) + " " + f(y) + "v" + f(-11 * k) + "' stroke='" + g + "' stroke-width='" + f(.9 * k) + "'/>";
+    [[2.5, 1.7], [5.4, 1.35], [7.8, 1.05]].forEach(function (b) { out += "<circle cx='" + f(x) + "' cy='" + f(y - b[0] * k) + "' r='" + f(b[1] * k) + "' fill='" + g + "'/>"; });
+    var cy = y - 11 * k - 2.2 * k;
+    return out + "<path d='M" + f(x - 2 * k) + " " + f(cy - 1.4 * k) + "a" + f(2.4 * k) + " " + f(2.4 * k) + " 0 1 0 " + f(4 * k) + " 0a" + f(1.9 * k) + " " + f(1.9 * k) + " 0 1 1 " + f(-4 * k) + " 0Z' fill='" + g + "'/>";
+  }
+  // a regular octagonal prism (centre cx, cy; apothem r) from z0 to z1: faces back to front, then its top
+  function octagon(cx, cy, r, z) { var R = r / Math.cos(Math.PI / 8), pts = []; for (var k = 0; k < 8; k++) { var a = (k * 45 - 22.5) * Math.PI / 180; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); } return pts; }
+  function octPrism(cx, cy, r, z0, z1, fill, top, body) {
+    var v = octagon(cx, cy, r), faces = [], out = "";
+    for (var k = 0; k < 8; k++) {
+      var a = v[k], b = v[(k + 1) % 8], nx = Math.cos(k * 45 * Math.PI / 180), ny = Math.sin(k * 45 * Math.PI / 180);
+      if (nx + ny < -.01) continue;
+      var len = Math.hypot(b[0] - a[0], b[1] - a[1]), ex = (b[0] - a[0]) / len, ey = (b[1] - a[1]) / len;
+      if ((ex - ey) < 0) { var t = a; a = b; b = t; ex = -ex; ey = -ey; }
+      faces.push({ d: a[0] + a[1] + b[0] + b[1], s: faceE(a[0], a[1], z1, ex, ey, rect(0, 0, f(len), z1 - z0, fill) + (body ? body(len, z1 - z0) : "") + rect(0, 0, f(len), z1 - z0, "#14213d", " opacity='" + shadeOf(nx, ny) + "'")) });
+    }
+    faces.sort(function (p1, p2) { return p1.d - p2.d; }).forEach(function (q) { out += q.s; });
+    return out + poly(v.map(function (q) { return P(q[0], q[1], z1); }), top || fill);
+  }
+  // a pyramidal roof of green tiles on an octagon (apothem r) at height z, apex at z + h
+  function octRoof(cx, cy, r, z, h, green) {
+    var v = octagon(cx, cy, r), apex = P(cx, cy, z + h), tris = [], out = "";
+    for (var k = 0; k < 8; k++) {
+      var a = v[k], b = v[(k + 1) % 8], nx = Math.cos(k * 45 * Math.PI / 180), ny = Math.sin(k * 45 * Math.PI / 180);
+      var sh = .05 + .3 * (1 - (nx + ny + SQ2) / (2 * SQ2)) + (nx - ny > 0 ? .08 : 0);
+      tris.push({ d: a[0] + a[1] + b[0] + b[1], s: poly([P(a[0], a[1], z), P(b[0], b[1], z), apex], green) + poly([P(a[0], a[1], z), P(b[0], b[1], z), apex], "#0b2a1a", " opacity='" + f(sh * 100) / 100 + "'")
+        + "<path d='M" + P((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z).join(" ") + "L" + apex.join(" ") + "' stroke='#ffffff' stroke-opacity='.18' stroke-width='.4'/>" });
+    }
+    tris.sort(function (p1, p2) { return p1.d - p2.d; }).forEach(function (q) { out += q.s; });
+    return out + finial(apex[0], apex[1], 5);
+  }
+  var LIME = "#f6f1e6", STONE = "#e6cf9f";
+  // blind arches and small windows of a minaret face (len wide, h high, local origin at the top)
+  function minaretFace(p, stone) {
+    return function (len, h) {
+      var u = len / 2, out = rect(0, 5, len, 5, "url(#sc-z)") + rect(0, 4.4, len, .7, p.g) + rect(0, 10, len, .7, p.g);
+      out += "<path d='" + arch(u, -(h - 4), -16, len * .26) + "' fill='" + (stone ? "#c9b07c" : "#e4dccd") + "'/>";
+      out += "<path d='" + arch(u, -30, -21, len * .14) + "' fill='#0b2342' opacity='.75'/>";
+      out += "<path d='" + arch(u, -(h * .62 + 7), -(h * .62), len * .1) + "' fill='#0b2342' opacity='.7'/>";
+      return out + rect(1.2, 14, .6, h - 18, "#14213d", " opacity='.08'") + rect(len - 1.8, 14, .6, h - 18, "#14213d", " opacity='.08'");
+    };
+  }
+  function squareMinaret(p, x0, y0, s, hgt, stone) {
+    var fill = stone ? STONE : LIME, x1 = x0 + s, y1 = y0 + s, cx = x0 + s / 2, cy = y0 + s / 2;
+    var out = prism(x0, y0, x1, y1, 0, hgt, fill, fill, minaretFace(p, stone));
+    out += prism(x0 - 1.4, y0 - 1.4, x1 + 1.4, y1 + 1.4, hgt, hgt + 2.6, LIME, LIME) + merlons(x0 - 1.4, y0 - 1.4, x1 + 1.4, y1 + 1.4, hgt + 2.6, LIME, 3.4);
+    var l = s * .3;
+    out += prism(cx - l, cy - l, cx + l, cy + l, hgt + 2.6, hgt + 15, fill, fill, function (len, h) { return rect(0, 2, len, 2.4, "url(#sc-z)") + "<path d='" + arch(len / 2, -(h - 2), -7, len * .22) + "' fill='#0b2342' opacity='.75'/>"; });
+    return out + dome(cx, cy, hgt + 15, l * 1.05, p.c === "#14213d" ? "#2f7d4f" : "#2f7d4f", 6);
+  }
+  function octMinaret(p, cx, cy, r, hgt) {
+    var green = "#2f7d4f";
+    var face = function (len, h) { return rect(0, 4, len, 3.6, "url(#sc-z)") + "<path d='" + arch(len / 2, -(h - 6), -(h - 12), len * .22) + "' fill='#0b2342' opacity='.6'/>" + "<path d='" + arch(len / 2, -(h * .5), -(h * .5 - 6), len * .18) + "' fill='#0b2342' opacity='.55'/>"; };
+    var out = octPrism(cx, cy, r, 0, hgt, STONE, STONE, face);
+    // the balcony (shorfa) on brackets, its wooden railing
+    out += octPrism(cx, cy, r * 1.45, hgt, hgt + 1.8, LIME, LIME) + octPrism(cx, cy, r * 1.38, hgt + 1.8, hgt + 4.6, p.wood, LIME, function (len) { var o = ""; for (var u = .8; u < len; u += 1.6) o += rect(f(u), .6, .5, 2.2, "#ffffff", " opacity='.5'"); return o; });
+    out += octPrism(cx, cy, r * .7, hgt + 1.8, hgt + 16, STONE, STONE, function (len, h) { return rect(0, 2.6, len, 2.4, "url(#sc-z)") + "<path d='" + arch(len / 2, -(h - 3), -(h - 7), len * .2) + "' fill='#0b2342' opacity='.6'/>"; });
+    return out + octRoof(cx, cy, r * .82, hgt + 16, 13, green);
+  }
+  function mosque(p, domeGreen) {
+    var x0 = 4, y0 = 6, x1 = 60, y1 = 46, h = 24;
+    var front = function (len, hh, side) {
+      var out = rect(0, 2.6, len, 1.6, p.a) + rect(0, 4.2, len, .5, p.g), n = side === "x" ? 5 : 4, st = len / n;
+      for (var i = 0; i < n; i++) {
+        var u = st * (i + .5), big = side === "x" && i === 2;
+        out += "<path d='" + arch(u, -hh, -(hh - (big ? 13 : 10)), big ? 4.6 : 3.6) + "' fill='" + (big ? p.wood : "#0b2342") + "' opacity='" + (big ? 1 : .72) + "'/>";
+        if (big) out += "<circle cx='" + f(u) + "' cy='" + f(hh - 6) + "' r='.5' fill='" + p.g + "'/>";
+      }
+      return out;
+    };
+    var out = prism(x0, y0, x1, y1, 0, h, LIME, LIME, front) + merlons(x0, y0, x1, y1, h, LIME, 3.6);
+    var cx = 30, cy = 24;
+    out += octPrism(cx, cy, 7.2, h, h + 5, LIME, LIME, function (len) { return "<path d='" + arch(len / 2, -4.2, -2.4, len * .18) + "' fill='#0b2342' opacity='.55'/>"; });
+    return out + dome(cx, cy, h + 5, 7.4, domeGreen ? "#2f7d4f" : "#fbf9f4", 8);
+  }
+  function minaretScene(p) {
+    var oct = rnd() < .5, stone = rnd() < .6, domeGreen = rnd() < .45, out = "";
+    out += "<pattern id='sc-m' width='12' height='12' patternUnits='userSpaceOnUse'>" + rect(0, 0, 12, 12, "#f3ede0") + rect(0, 0, 6, 6, "#e6dccb") + rect(6, 6, 6, 6, "#e6dccb") + "</pattern>";
+    out += plinth(p, "url(#sc-m)") + mosque(p, domeGreen);
+    out += oct ? octMinaret(p, 80, 18, 7.4, 70) : squareMinaret(p, 70, 8, 17, 74, stone);
+    return out + (rnd() < .6 ? palm(30, 76, p) + plantAt(84, 62, p, false) : olive(30, 74, p) + plantAt(82, 64, p, false));
+  }
+  // the amphitheatre of El Jem (3rd century): an ellipse of three storeys of arcades and an attic, the arena, the tiers, the
+  // breach of the west side; the ground of olive groves around
+  function elJem(p) {
+    var cx = 50, cy = 48, a = 41, b = 31, N = 44, Z = [0, 13, 25, 37, 43], out = "";
+    out += "<pattern id='sc-o' width='9' height='9' patternUnits='userSpaceOnUse'>" + rect(0, 0, 9, 9, "#dcc58e") + "<circle cx='2.5' cy='2.5' r='1' fill='#b49a5c' opacity='.55'/><circle cx='7' cy='6.8' r='.8' fill='#b49a5c' opacity='.45'/></pattern>";
+    out += plinth(p, "url(#sc-o)");
+    var pt = function (t, k) { return [cx + a * k * Math.cos(t), cy + b * k * Math.sin(t)]; };
+    var hAt = function (i) { var t = (i + .5) / N * 360, d = Math.abs(((t - 112) % 360 + 540) % 360 - 180); return d < 8 ? 14 : d < 16 ? 26 : d < 22 ? 37 : 43; };   // the breach
+    // the inside of the far half of the outer wall, above the tiers
+    var back = [];
+    for (var i = 0; i < N; i++) {
+      var t0 = i / N * 2 * Math.PI, t1 = (i + 1) / N * 2 * Math.PI, q0 = pt(t0, 1), q1 = pt(t1, 1), tm = (t0 + t1) / 2, nx = Math.cos(tm) / a, ny = Math.sin(tm) / b;
+      if (nx + ny >= 0) continue;
+      var h = hAt(i);
+      var m0 = [q0[0] + (q1[0] - q0[0]) * .3, q0[1] + (q1[1] - q0[1]) * .3], m1 = [q0[0] + (q1[0] - q0[0]) * .7, q0[1] + (q1[1] - q0[1]) * .7], gal = "";
+      [[26, 34], [37, 41.5]].forEach(function (g) { if (g[1] < h - .8) gal += poly([P(m0[0], m0[1], g[0]), P(m1[0], m1[1], g[0]), P(m1[0], m1[1], g[1]), P(m0[0], m0[1], g[1])], "#6b4f2c", " opacity='.55'"); });
+      back.push({ d: q0[0] + q0[1], s: poly([P(q0[0], q0[1], 25), P(q1[0], q1[1], 25), P(q1[0], q1[1], h), P(q0[0], q0[1], h)], "#c9a86b") + gal + poly([P(q0[0], q0[1], h), P(q1[0], q1[1], h), P(q1[0], q1[1], h - 1.2), P(q0[0], q0[1], h - 1.2)], "#f0dfb6") });
+    }
+    back.sort(function (x, y) { return x.d - y.d; }).forEach(function (q) { out += q.s; });
+    // the tiers, from the top of the cavea down to the arena
+    var ring = function (k, z) { var pts = []; for (var j = 0; j < 72; j++) { var q = pt(j / 72 * 2 * Math.PI, k); pts.push(P(q[0], q[1], z)); } return pts; };
+    for (var s = 0; s < 7; s++) { var k = .95 - s * .065, z = 25 - s * 3.2; out += poly(ring(k, z), s % 2 ? "#d9bb80" : "#cdaa6c") + poly(ring(k, z - 1), "#14213d", " opacity='.05'"); }
+    out += poly(ring(.5, 3.6), "#b8935a") + poly(ring(.48, 0), "#ecd7a6");
+    // the outer façade, front half: arcades of three storeys, the attic with its small windows, back to front
+    var fr = [];
+    for (var j = 0; j < N; j++) {
+      var u0 = j / N * 2 * Math.PI, u1 = (j + 1) / N * 2 * Math.PI, A = pt(u0, 1), B = pt(u1, 1), um = (u0 + u1) / 2, mx = Math.cos(um) / a, my = Math.sin(um) / b;
+      if (mx + my < 0) continue;
+      var len = Math.hypot(B[0] - A[0], B[1] - A[1]), ex = (B[0] - A[0]) / len, ey = (B[1] - A[1]) / len, nl = Math.hypot(mx, my);
+      if (ex - ey < 0) { var tmp = A; A = B; B = tmp; ex = -ex; ey = -ey; }
+      var top = hAt(j), body = rect(0, 0, f(len + .15), top, STONE);
+      for (var lv = 0; lv < 3; lv++) {
+        var zb = Z[lv], zt = Z[lv + 1];
+        if (zb >= top) break;
+        var cap = Math.min(zt, top);
+        body += "<path d='" + arch(len / 2, -(top - zb), -(top - cap + 4.2), len * .3) + "' fill='#5a4326' opacity='.82'/>";
+        body += rect(0, f(top - zt), f(len + .15), .9, "#fff3d6", " opacity='.55'");
+      }
+      if (top > 37) body += rect(f(len / 2 - .5), 2, 1, 1.6, "#5a4326", " opacity='.7'");
+      if (top < 43) body += "<path d='M0 0L" + f(len * .4) + " 1.6L" + f(len * .7) + " .4L" + f(len) + " 2' stroke='#a8875a' stroke-width='.6' fill='none'/>";
+      body += rect(0, 0, f(len + .15), top, "#14213d", " opacity='" + shadeOf(mx / nl, my / nl) + "'");
+      fr.push({ d: A[0] + A[1] + B[0] + B[1], s: faceE(A[0], A[1], top, ex, ey, body) });
+    }
+    fr.sort(function (x, y) { return x.d - y.d; }).forEach(function (q) { out += q.s; });
+    // fallen stones at the foot of the breach, olive trees around
+    var rb = pt(112 / 180 * Math.PI, 1.08);
+    [[0, 0, 2.2], [3, 2, 1.6], [-2.5, 2.5, 1.4], [1.5, 4.2, 1.2]].forEach(function (c) { var q = P(rb[0] + c[0], rb[1] + c[1], 0); out += "<ellipse cx='" + q[0] + "' cy='" + f(q[1] - c[2] * .5) + "' rx='" + c[2] + "' ry='" + f(c[2] * .7) + "' fill='" + STONE + "' stroke='#a8875a' stroke-width='.4'/>"; });
+    return (rnd() < .5 ? olive(6, 8, p) : "") + out + olive(95, 5, p) + olive(5, 95, p);
+  }
   /** a scene as SVG: scene, motif of the tiles, palette, front walls (none, left, right, both), seed (previews) */
   function draw(scene, motif, pal, front, seed) {
     if (seed != null) { var a = seed >>> 0; rnd = function () { a = (a + 0x6D2B79F5) >>> 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
     else rnd = Math.random;
-    var p = PAL[pal], body = { niche: niche, bench: bench, fountain: fountain, window: windowOn, palm: palmScene, olive: oliveScene }[scene](p);
+    var p = PAL[pal];
+    if (scene === "minaret" || scene === "eljem")   // 1.11 monuments on a plinth: no patio walls
+      return "<svg class='scene scene-" + scene + "' viewBox='-94 -112 188 220' aria-hidden='true' focusable='false'>" + defs(motif, p) + (scene === "minaret" ? minaretScene(p) : elJem(p)) + "</svg>";
+    var body = { niche: niche, bench: bench, fountain: fountain, window: windowOn, palm: palmScene, olive: oliveScene }[scene](p);
     if (front == null) front = scene === "palm" || scene === "olive" ? "both" : ["none", "left", "right", "both"][Math.floor(rnd() * 4)];
     if (scene === "bench" && front === "both") front = "left";
     return "<svg class='scene scene-" + scene + "' viewBox='-94 -112 188 220' aria-hidden='true' focusable='false'>" + defs(motif, p) + room(p) + body + fronts(p, front) + "</svg>";
