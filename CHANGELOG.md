@@ -3,6 +3,12 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.8.0 — 31/12/2026
+- Comptes (SmartDNA V0.9.60) : bouton « S'inscrire » dans l'en-tête de toutes les pages, à côté des langues (aussi sur téléphone) ; il ouvre une fenêtre avec la page du compte de SmartDNA (`/p/compte`) : adresse e-mail, pseudonyme facultatif, code à 6 chiffres reçu par e-mail, sans mot de passe. Connecté, le bouton montre le pseudonyme, les 🔎 recherches restantes et les ⭐ points (sur téléphone : 🔎 et ⭐ seulement).
+- Quand une limite du jour est atteinte (recherche des noms, statistiques des lieux, page Wilayas), le bouton est mis en avant (pulsation, focus) ; le bouton « M'inscrire » du message ouvre la même fenêtre. Un compte donne 5 recherches de noms par jour (puis 10, 15 ou 20 selon les points) et 3 statistiques des lieux.
+- Téléphone : le nom du site et le bouton sur la première ligne, le menu et les langues sur la seconde.
+- Confidentialité : section « Compte (inscription gratuite) » (données gardées, code, session, suppression par le visiteur).
+
 ## 1.7.1 — 31/12/2026
 - Menu sur téléphone : les liens (Wilayas, Lire la carte, Récits, Méthode, Tribus, Confidentialité) étaient masqués sous 760 px ; ils forment maintenant une deuxième ligne sous le nom du site, en pastilles que l'on fait défiler au doigt, « Wilayas » mis en avant.
 

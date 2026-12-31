@@ -155,3 +155,27 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
   .nav a { flex: none; white-space: nowrap; font-size: .88rem; padding: .3rem .75rem; background: var(--paper); border: 1px solid var(--line); }
   .nav a[href="wilayas.html"] { border-color: var(--blue-2); color: var(--blue); font-weight: 600; }
 }
+/* 1.8 the account: « Sign up » in the header (put forward when a quota is reached) and its window */
+.acct { flex: none; display: inline-flex; align-items: center; gap: .25rem; max-width: 22rem; font: inherit; font-size: .88rem; font-weight: 700; padding: .35rem .85rem; border: 2px solid var(--terra); border-radius: 999px; background: var(--terra); color: #fff; cursor: pointer; white-space: nowrap; }
+.acct-tx { overflow: hidden; text-overflow: ellipsis; }
+.acct:hover { background: var(--terra-2); border-color: var(--terra-2); }
+.acct:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.acct.acct-in { background: var(--paper); color: var(--ink); border-color: var(--line); font-weight: 600; }
+.acct.acct-in:hover { background: #fff; border-color: var(--terra); }
+.acct-hot { animation: acct-pulse 1s ease-in-out 4; box-shadow: 0 0 0 4px rgba(192, 96, 58, .35); }
+@keyframes acct-pulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(192, 96, 58, .55); } 50% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(192, 96, 58, 0); } }
+@media (prefers-reduced-motion: reduce) { .acct-hot { animation: none; } }
+/* phones: the name and the button on the first row, the menu and the languages on the second */
+@media (max-width: 480px) {
+  .acct { padding: .3rem .65rem; font-size: .8rem; max-width: 11rem; }
+  .acct-in .acct-nm { display: none; }
+  .top-in::after { content: ""; order: 2; flex-basis: 100%; }
+  .brand { order: 0; } .acct { order: 1; } .nav { order: 3; flex: 1 1 0; min-width: 0; } .langs { order: 4; }
+}
+.acct-dlg { width: min(500px, calc(100vw - 1.5rem)); max-height: calc(100vh - 2rem); padding: 0; border: 0; border-radius: var(--radius); box-shadow: 0 24px 60px rgba(20, 33, 61, .3); background: #fffdf9; overflow: auto; }
+.acct-dlg::backdrop { background: rgba(20, 33, 61, .45); }
+.acct-head { display: flex; align-items: center; justify-content: space-between; padding: .6rem .8rem .2rem 1rem; }
+.acct-x { font: inherit; font-size: 1.6rem; line-height: 1; width: 2.2rem; height: 2.2rem; border: 0; border-radius: 999px; background: none; color: var(--ink); cursor: pointer; }
+.acct-x:hover { background: var(--sand); }
+.acct-dlg iframe { display: block; width: 100%; height: 460px; border: 0; }
+@media print { .acct, .acct-dlg { display: none; } }

@@ -127,6 +127,62 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", frame); else frame();
 })();
 
+/* 1.8 the account (SmartDNA V0.9.60): the button « Sign up » of the header opens a window with the page of the account of
+   SmartDNA (/p/compte, loaded at once, hidden, to know the state: signed in or not, searches left, points). A frame of the
+   search or of the wilayas whose quota is reached puts the button forward; its own button « Sign up » opens the window. */
+(function () {
+  "use strict";
+  function account() {
+    var btn = document.getElementById("ts-account");
+    if (!btn || !window.siteConfig || typeof HTMLDialogElement !== "function") return;
+    var d = btn.dataset, lang = (document.documentElement.lang || "en").slice(0, 2), tx = btn.querySelector(".acct-tx");
+    window.siteConfig.then(function (c) {
+      var origin = new URL(c.api).origin;
+      var dlg = document.createElement("dialog"), head = document.createElement("div"), h = document.createElement("b"), x = document.createElement("button");
+      dlg.className = "acct-dlg"; dlg.setAttribute("aria-label", d.title);
+      head.className = "acct-head"; h.textContent = d.title;
+      x.type = "button"; x.className = "acct-x"; x.textContent = "×"; x.title = d.close; x.setAttribute("aria-label", d.close);
+      x.addEventListener("click", function () { dlg.close(); });
+      head.appendChild(h); head.appendChild(x);
+      var f = document.createElement("iframe");
+      f.title = d.frame; f.src = c.api + "/p/compte?lang=" + encodeURIComponent(lang);
+      f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      dlg.appendChild(head); dlg.appendChild(f); document.body.appendChild(dlg);
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });     // a click outside the window
+      function open() {
+        btn.classList.remove("acct-hot");
+        if (!dlg.open) dlg.showModal();
+        try { f.contentWindow.postMessage({ type: "smartdna-account-refresh" }, origin); } catch (e) { /* not loaded yet */ }
+      }
+      btn.addEventListener("click", open);
+      function show(s) {
+        if (s && s.signedIn) {
+          var left = s.names && !s.names.unlimited && s.names.limit != null ? s.names.left : null;
+          var nm = document.createElement("span"); nm.className = "acct-nm"; nm.textContent = (s.pseudo || d.title) + " · ";
+          tx.textContent = ""; tx.appendChild(nm);
+          tx.appendChild(document.createTextNode((left != null ? "🔎 " + left + " · " : "") + "⭐ " + (s.points || 0)));
+          btn.title = (left != null ? d.left.replace("{n}", left) + " · " : "") + d.points.replace("{p}", s.points || 0);
+          btn.classList.add("acct-in");
+        } else { tx.textContent = d.signup; btn.title = btn.getAttribute("data-hint") || btn.title; btn.classList.remove("acct-in"); }
+      }
+      btn.setAttribute("data-hint", btn.title);
+      addEventListener("message", function (e) {
+        if (e.origin !== origin || !e.data) return;
+        var t = e.data.type;
+        if (t === "smartdna-account" && e.source === f.contentWindow) show(e.data.state);
+        else if (t === "smartdna-account-height" && e.source === f.contentWindow) { var n = Number(e.data.h); if (n > 100 && n < 3000) f.style.height = (n + 4) + "px"; }
+        else if (t === "smartdna-open-account") open();
+        else if (t === "smartdna-quota") {
+          btn.classList.remove("acct-hot"); void btn.offsetWidth; btn.classList.add("acct-hot");
+          try { btn.focus({ preventScroll: true }); } catch (x2) { btn.focus(); }
+          try { f.contentWindow.postMessage({ type: "smartdna-account-refresh" }, origin); } catch (x3) { /* not loaded yet */ }
+        }
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", account); else account();
+})();
+
 /* 1.2 « Did you know? »: six stories at a time (all in the page without JavaScript); « More stories » shows the next ones */
 (function () {
   "use strict";
