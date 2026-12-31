@@ -54,6 +54,7 @@ function header(L, lang, page) {
   <div class="wrap top-in">
     <a class="brand" href="./">${logo}<span><b><span class="lat-brand">${nameHtml}</span><span class="brand-dot"> · </span><span class="ar-brand" lang="ar">ألقاب تونس</span></b><small><span class="brand-sub">${esc(L.brandSub)} · </span><span class="brand-ver" dir="ltr">${esc(verText(lang))}</span></small></span></a>
     <nav class="nav" aria-label="Menu">${nav.map(([h, t]) => `<a href="${h}"${h === page + ".html" ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("")}</nav>
+    <button type="button" class="acct acct-login" id="ts-login" title="${esc(L.acct.login)}"><span class="acct-long">${esc(L.acct.login)}</span><span class="acct-short">${esc(L.acct.loginShort)}</span></button>
     <button type="button" class="acct" id="ts-account" data-signup="${esc(L.acct.signup)}" data-title="${esc(L.acct.title)}" data-close="${esc(L.acct.close)}" data-frame="${esc(L.acct.frame)}" data-left="${esc(L.acct.left)}" data-points="${esc(L.acct.points)}" title="${esc(L.acct.hint)}"><span class="acct-ic" aria-hidden="true">👤</span> <span class="acct-tx">${esc(L.acct.signup)}</span></button>
     <div class="langs" role="group" aria-label="Langue / Language / اللغة">${LANGS.map(l => `<a href="../${l}/${page === "index" ? "" : page + ".html"}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ""} title="${esc(T[l].langName)}">${esc(T[l].short)}</a>`).join("")}</div>
   </div>

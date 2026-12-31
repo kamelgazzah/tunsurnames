@@ -133,7 +133,7 @@
 (function () {
   "use strict";
   function account() {
-    var btn = document.getElementById("ts-account");
+    var btn = document.getElementById("ts-account"), login = document.getElementById("ts-login");
     if (!btn || !window.siteConfig || typeof HTMLDialogElement !== "function") return;
     var d = btn.dataset, lang = (document.documentElement.lang || "en").slice(0, 2), tx = btn.querySelector(".acct-tx");
     window.siteConfig.then(function (c) {
@@ -149,12 +149,16 @@
       f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
       dlg.appendChild(head); dlg.appendChild(f); document.body.appendChild(dlg);
       dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });     // a click outside the window
-      function open() {
+      function open(view) {
         btn.classList.remove("acct-hot");
         if (!dlg.open) dlg.showModal();
-        try { f.contentWindow.postMessage({ type: "smartdna-account-refresh" }, origin); } catch (e) { /* not loaded yet */ }
+        try {
+          f.contentWindow.postMessage({ type: "smartdna-account-refresh" }, origin);
+          f.contentWindow.postMessage({ type: "smartdna-account-view", view: view === "login" ? "login" : "signup" }, origin);   // 1.8.1
+        } catch (e) { /* not loaded yet */ }
       }
-      btn.addEventListener("click", open);
+      btn.addEventListener("click", function () { open(btn.classList.contains("acct-in") ? "" : "signup"); });
+      if (login) login.addEventListener("click", function () { open("login"); });
       function show(s) {
         if (s && s.signedIn) {
           var left = s.names && !s.names.unlimited && s.names.limit != null ? s.names.left : null;
@@ -162,8 +166,8 @@
           tx.textContent = ""; tx.appendChild(nm);
           tx.appendChild(document.createTextNode((left != null ? "🔎 " + left + " · " : "") + "⭐ " + (s.points || 0)));
           btn.title = (left != null ? d.left.replace("{n}", left) + " · " : "") + d.points.replace("{p}", s.points || 0);
-          btn.classList.add("acct-in");
-        } else { tx.textContent = d.signup; btn.title = btn.getAttribute("data-hint") || btn.title; btn.classList.remove("acct-in"); }
+          btn.classList.add("acct-in"); if (login) login.hidden = true;
+        } else { tx.textContent = d.signup; btn.title = btn.getAttribute("data-hint") || btn.title; btn.classList.remove("acct-in"); if (login) login.hidden = false; }
       }
       btn.setAttribute("data-hint", btn.title);
       addEventListener("message", function (e) {
@@ -171,7 +175,7 @@
         var t = e.data.type;
         if (t === "smartdna-account" && e.source === f.contentWindow) show(e.data.state);
         else if (t === "smartdna-account-height" && e.source === f.contentWindow) { var n = Number(e.data.h); if (n > 100 && n < 3000) f.style.height = (n + 4) + "px"; }
-        else if (t === "smartdna-open-account") open();
+        else if (t === "smartdna-open-account") open("signup");
         else if (t === "smartdna-quota") {
           btn.classList.remove("acct-hot"); void btn.offsetWidth; btn.classList.add("acct-hot");
           try { btn.focus({ preventScroll: true }); } catch (x2) { btn.focus(); }
