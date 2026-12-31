@@ -3,6 +3,10 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.13.0 — 31/12/2026
+- Rapport d’un nom (SmartDNA V0.9.72) : sous le résultat d’une recherche, « 📄 Rapport du nom » télécharge le résultat tel qu’il est affiché en PNG, PDF ou SVG, avec l’identité du site et « By Kamel El Gazzah » en bas ; « Partager l’image » sur téléphone et « Facebook » (image téléchargée + partage du lien du nom). Le cadre de la recherche autorise le partage du téléphone (`allow="web-share; clipboard-write"`).
+- Fiche d’un nom (SmartDNA V0.9.71) : autres pays où l’on trouve le nom, avec leurs drapeaux et leurs sources.
+
 ## 1.12.0 — 31/12/2026
 - Accueil et page Diversité : barre « Explorer » en haut, toutes les requêtes en liens (Un nom, Un lieu, Noms répandus, Lieux les plus divers, Lieux les moins divers, Noms les plus ancrés, Noms les plus dispersés, Wilayas, Récit 1959), une couleur par famille (bleu : noms, rouge : lieux, vert : pages, un ton par lien), une icône et le texte ; devant chaque lien, un ⓘ ouvre son explication en fenêtre ou dans la page (choix gardé). Textes dans `tools/queries.mjs` (les mêmes que SmartDNA).
 - Un clic lance la requête dans la recherche sans recharger la page (une statistique compte un crédit) ; le titre, la phrase d’introduction et le titre de l’onglet suivent la requête ouverte (« Où vivent les noms de famille de Tunisie ? » pour un nom, « Quels noms portent les habitants de … ? » pour un lieu, etc.) ; l’adresse garde la requête (`?r=`), pour la partager ou la rouvrir.

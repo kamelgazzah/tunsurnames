@@ -44,6 +44,7 @@
       var f = document.createElement("iframe");
       f.title = d.title || "Search";
       f.src = url;
+      f.setAttribute("allow", "web-share; clipboard-write");   // 1.13 the report of a name shared from the phone (SmartDNA V0.9.72)
       f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
       f.addEventListener("load", function () { loaded = true; if (wait) wait.hidden = true; });
       // the server sleeps when nobody uses it: after 20 s, a link to open the search in a new window
