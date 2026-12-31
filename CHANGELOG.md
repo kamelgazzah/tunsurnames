@@ -3,6 +3,12 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.10.0 — 31/12/2026
+- Page « Diversité » (`<langue>/diversite.html`, menu « Diversité ») : cadre de SmartDNA `/p/noms` ouvert sur l'onglet « Diversité » (V0.9.66) — lieux les plus et les moins divers en noms de famille (podium, colonnes en miroir, fiche du lieu, comparaison de deux lieux) et noms les plus ancrés ou dispersés ; devise « Un pays est riche par sa population » ; récits courts. L'empreinte géographique d'un nom (ancrage, rayon, foyers, souches probables, diaspora) s'affiche sous chaque résultat de la recherche.
+- Récit « 1959 : un nom de famille pour chaque Tunisien » (`<langue>/recit-noms.html`, menu « Récit 1959 ») : lois 57-3 et 59-53, décret-loi de 1962, le projet de Bourguiba, ce que cela change aujourd'hui, ce que l'ADN peut dire ; sources en lien.
+- Changement de langue : la même requête est gardée (nom dans l'adresse, statistiques demandées, sans être recomptées) ; bouton « ↺ Réinitialiser » dans le cadre pour effacer la recherche. Chaque page garde sa propre requête.
+- Menu du haut : Wilayas, Diversité, Récits, Récit 1959 (les sections « Lire la carte », « Tribus » et la page Confidentialité restent accessibles depuis l'accueil et le pied de page) ; menu en deuxième ligne jusqu'à 1080 px.
+
 ## 1.9.0 — 31/12/2026
 - Compte permanent (SmartDNA V0.9.62) : inscription par un code reçu par e-mail puis un mot de passe choisi, connexion par e-mail et mot de passe, « Mot de passe oublié ? », mot de passe modifiable dans « Mon compte ».
 - Crédits sur 24 heures en chiffres dans l'en-tête quand on est connecté : 🔎 recherches de noms restantes / total · 📊 statistiques des lieux restantes / total (les points ne sont plus affichés) ; demande de crédits supplémentaires dans « Mon compte ».

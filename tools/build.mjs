@@ -48,8 +48,8 @@ ${alt}
 }
 function header(L, lang, page) {
   const nav = page === "index"
-    ? [["wilayas.html", L.nav.wilayas], ["#how", L.nav.how], ["#stories", L.nav.stories], ["#method", L.nav.method], ["#tribes", L.nav.tribes], ["privacy.html", L.nav.privacy]]
-    : [["./", L.nav.home], ["wilayas.html", L.nav.wilayas], ["privacy.html", L.nav.privacy]];
+    ? [["wilayas.html", L.nav.wilayas], ["diversite.html", L.nav.diversity], ["#stories", L.nav.stories], ["recit-noms.html", L.nav.recit]]
+    : [["./", L.nav.home], ["wilayas.html", L.nav.wilayas], ["diversite.html", L.nav.diversity], ["recit-noms.html", L.nav.recit]];
   return `<header class="top">
   <div class="wrap top-in">
     <a class="brand" href="./">${logo}<span><b><span class="lat-brand">${nameHtml}</span><span class="brand-dot"> · </span><span class="ar-brand" lang="ar">ألقاب تونس</span></b><small><span class="brand-sub">${esc(L.brandSub)} · </span><span class="brand-ver" dir="ltr">${esc(verText(lang))}</span></small></span></a>
@@ -158,6 +158,48 @@ ${header(L, lang, "wilayas")}
 </main>
 ${footer(L, lang)}`;
 }
+// 1.10 (SmartDNA V0.9.66) diversity of the places and footprint of the names: the search frame of SmartDNA (/p/noms) opened
+// on its tab « Diversity » (data-mode); its own request kept for a change of language (assets/site.js)
+function diversite(lang) {
+  const L = T[lang], D = L.dv;
+  return `${head(L, lang, "diversite", D.title, D.desc)}
+<body data-page="diversite" data-social="bottom">
+${header(L, lang, "diversite")}
+<main id="content">
+  <section class="hero hero-small">
+    <div class="wrap">
+      <p class="kicker">${esc(D.kicker)}</p>
+      <h1>${esc(D.h1)}</h1>
+      <p class="lead">${esc(D.lead)}</p>
+      <div class="widget" id="nw-box" data-lang="${lang}" data-mode="div" data-title="${esc(D.frame)}" data-slow="${esc(L.slow)}" data-open="${esc(D.open)}">
+        <p class="widget-wait" id="nw-wait">${esc(D.loading)}</p>
+        <noscript><p class="widget-wait">${esc(D.noscript)}</p></noscript>
+      </div>
+      <p class="small"><a href="recit-noms.html">${esc(L.rn.h1)} ›</a></p>
+    </div>
+  </section>
+  ${frieze}
+  <div class="wrap narrow social-host"></div>
+</main>
+${footer(L, lang)}`;
+}
+// 1.10 the story « 1959: a family name for every Tunisian », with its sources
+function recit(lang) {
+  const L = T[lang], N = L.rn;
+  return `${head(L, lang, "recit-noms", N.title, N.desc)}
+<body data-page="recit-noms" data-social="bottom">
+${header(L, lang, "recit-noms")}
+<main id="content" class="wrap narrow page recit">
+  <p class="kicker">${esc(N.kicker)}</p>
+  <h1>${esc(N.h1)}</h1>
+  <p class="lead">${esc(N.lead)}</p>
+  ${N.parts.map(([h, p]) => `<h2>${esc(h)}</h2>\n  <p>${esc(p)}</p>`).join("\n  ")}
+  <h2>${esc(N.srcH)}</h2>
+  <ol class="sources">${N.src.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join("")}</ol>
+  <p><a class="btn" href="diversite.html">${esc(N.see)}</a></p>
+</main>
+${footer(L, lang)}`;
+}
 function privacy(lang) {
   const L = T[lang];
   return `${head(L, lang, "privacy", L.privacyTitle, L.privacyDesc)}
@@ -222,7 +264,7 @@ const notFound = `<!DOCTYPE html>
 `;
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${LANGS.flatMap(lang => ["", "wilayas.html", "privacy.html"].map(p => `  <url><loc>${SITE}${lang}/${p}</loc><lastmod>${today}</lastmod>
+${LANGS.flatMap(lang => ["", "wilayas.html", "diversite.html", "recit-noms.html", "privacy.html"].map(p => `  <url><loc>${SITE}${lang}/${p}</loc><lastmod>${today}</lastmod>
 ${LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${l}/${p}"/>`).join("\n")}
   </url>`)).join("\n")}
 </urlset>
@@ -234,8 +276,10 @@ for (const lang of LANGS) {
   writeFileSync(new URL("index.html", dir), home(lang));
   writeFileSync(new URL("privacy.html", dir), privacy(lang));
   writeFileSync(new URL("wilayas.html", dir), wilayas(lang));
+  writeFileSync(new URL("diversite.html", dir), diversite(lang));
+  writeFileSync(new URL("recit-noms.html", dir), recit(lang));
 }
 writeFileSync(new URL("index.html", root), chooser);
 writeFileSync(new URL("404.html", root), notFound);
 writeFileSync(new URL("sitemap.xml", root), sitemap);
-console.log(`Pages écrites : ${LANGS.length * 3 + 2} (+ sitemap.xml)`);
+console.log(`Pages écrites : ${LANGS.length * 5 + 2} (+ sitemap.xml)`);

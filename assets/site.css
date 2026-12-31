@@ -147,8 +147,9 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 /* 1.7 the page of the wilayas: a shorter hero, the frame of the map */
 .hero-small { padding-bottom: 1.6rem; }
 .hero-small h1 { font-size: clamp(1.7rem, 4.4vw, 2.6rem); max-width: 30ch; }
-/* 1.7.1 the menu on small screens: a second row under the name, its links side by side (swiped when they do not fit) */
-@media (max-width: 760px) {
+/* 1.7.1 the menu on small screens: a second row under the name, its links side by side (swiped when they do not fit);
+   1.10 up to 1080 px (the menu has more links) */
+@media (max-width: 1080px) {
   .top-in { flex-wrap: wrap; row-gap: 0; padding-bottom: .35rem; }
   .nav { order: 3; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; gap: .35rem; padding: .1rem 0 .2rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .nav::-webkit-scrollbar { display: none; }
@@ -190,3 +191,7 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
   .top-in { column-gap: .4rem; }
 }
 @media (max-width: 400px) { .brand-ver { display: none; } .acct { padding: .26rem .45rem; } .acct:not(.acct-in) .acct-ic { display: none; } .brand b { font-size: .86rem; } .brand { gap: .4rem; } }
+
+/* 1.10 the story « 1959 » (recit-noms.html): sources list */
+.recit .sources { padding-inline-start: 1.3rem; font-size: .92rem; line-height: 1.6; }
+.recit .sources a { overflow-wrap: anywhere; }

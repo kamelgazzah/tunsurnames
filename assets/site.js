@@ -38,7 +38,9 @@
     var d = box.dataset, wait = document.getElementById("nw-wait");
     window.siteConfig.then(function (c) {
       var nom = nomOfAddress();
-      var url = c.api + "/p/noms?lang=" + encodeURIComponent(d.lang || "en") + (nom ? "&q=" + encodeURIComponent(nom) : ""), origin = new URL(c.api).origin, loaded = false;
+      // 1.10 the page « Diversity » opens the frame on its tab; each page keeps its own request
+      var mode = d.mode === "div" ? "div" : "", key = KEEP + (mode ? "-" + mode : "");
+      var url = c.api + "/p/noms?lang=" + encodeURIComponent(d.lang || "en") + (nom ? "&q=" + encodeURIComponent(nom) : "") + (mode ? "&mode=" + mode : ""), origin = new URL(c.api).origin, loaded = false;
       var f = document.createElement("iframe");
       f.title = d.title || "Search";
       f.src = url;
@@ -62,13 +64,13 @@
           if (h > 100 && h < 20000) f.style.height = (h + 4) + "px";
         } else if (t === "smartdna-noms-state") {
           try {
-            if (!e.data.state) sessionStorage.removeItem(KEEP);
-            else { var j = JSON.stringify({ at: Date.now(), state: e.data.state, nom: nameOk(e.data.nom) ? e.data.nom : "" }); if (j.length < 300000) sessionStorage.setItem(KEEP, j); }
+            if (!e.data.state) sessionStorage.removeItem(key);
+            else { var j = JSON.stringify({ at: Date.now(), state: e.data.state, nom: nameOk(e.data.nom) ? e.data.nom : "" }); if (j.length < 300000) sessionStorage.setItem(key, j); }
           } catch (x) { /* storage refused: nothing kept */ }
-          if (e.data.state) { if (nameOk(e.data.nom)) setNom(e.data.nom); } else setNom("");
+          if (e.data.state && nameOk(e.data.nom)) setNom(e.data.nom); else setNom("");   // 1.10 a statistic or a reset: no name in the address
         } else if (t === "smartdna-noms-ready") {
           var kept = null;
-          try { kept = JSON.parse(sessionStorage.getItem(KEEP) || "null"); } catch (x) { kept = null; }
+          try { kept = JSON.parse(sessionStorage.getItem(key) || "null"); } catch (x) { kept = null; }
           // the result kept is given back unless the address asks for another name
           if (kept && kept.state && Date.now() - kept.at < 30 * 60 * 1000 && (!nom || kept.nom === nom)) f.contentWindow.postMessage({ type: "smartdna-noms-restore", state: kept.state }, origin);
         }
@@ -77,6 +79,13 @@
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", frame); else frame();
+  // 1.10 a change of language keeps the request of the page: the address of the link takes the parameters of this page
+  // (?nom=, ?w=), read at the click (they change with the searches)
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest(".langs a[hreflang]") : null;
+    if (!a || !location.search) return;
+    try { var u = new URL(a.href, location.href); u.search = location.search; a.href = u.href; } catch (x) { /* old browser */ }
+  }, true);
 })();
 
 /* 1.7 the map of the wilayas (page wilayas.html): a frame of SmartDNA /p/wilaya; the wilaya shown is written in the address
