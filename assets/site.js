@@ -169,24 +169,28 @@
    (?w=TN-xx), given back to the frame when the page is opened again or shared */
 (function () {
   "use strict";
-  var CODE_RE = /^TN-[1-8][1-4]$/, LIEU_RE = /^[wdip]:[A-Za-z0-9:-]{2,60}$/;
-  function setW(w, lieu) {
+  var CODE_RE = /^TN-[1-8][1-4]$/, LIEU_RE = /^[wdip]:[A-Za-z0-9:-]{2,60}$/, DEL_RE = /^TN\d{4}(,TN\d{4}){0,5}$/, PAL_RE = /^[1-5]$/;
+  function setW(w, lieu, del, pal) {
     try {
       var u = new URL(location.href);
       if (w) u.searchParams.set("w", w); else u.searchParams.delete("w");
       if (lieu) u.searchParams.set("lieu", lieu); else u.searchParams.delete("lieu");   // 1.14 the place searched (town, village, imada)
+      if (del) u.searchParams.set("d", del); else u.searchParams.delete("d");           // 1.15 the delegations whose imadas are shown (6 at most)
+      if (pal) u.searchParams.set("c", pal); else u.searchParams.delete("c");           // 1.15 the colours chosen
       if (u.href !== location.href) history.replaceState(history.state, "", u.pathname + u.search + u.hash);
     } catch (x) { /* old browser */ }
   }
   function frame() {
     var box = document.getElementById("wl-box");
     if (!box || !window.siteConfig) return;
-    var d = box.dataset, wait = document.getElementById("wl-wait"), w = "", lieu = "";
-    try { w = new URLSearchParams(location.search).get("w") || ""; lieu = new URLSearchParams(location.search).get("lieu") || ""; } catch (x) { w = ""; }
+    var d = box.dataset, wait = document.getElementById("wl-wait"), w = "", lieu = "", del = "", pal = "";
+    try { var q = new URLSearchParams(location.search); w = q.get("w") || ""; lieu = q.get("lieu") || ""; del = q.get("d") || ""; pal = q.get("c") || ""; } catch (x) { w = ""; }
     if (!CODE_RE.test(w)) w = "";
     if (!LIEU_RE.test(lieu)) lieu = "";
+    if (!DEL_RE.test(del)) del = "";
+    if (!PAL_RE.test(pal)) pal = "";
     window.siteConfig.then(function (c) {
-      var url = c.api + "/p/wilaya?lang=" + encodeURIComponent(d.lang || "en") + (w ? "&w=" + encodeURIComponent(w) : "") + (lieu ? "&lieu=" + encodeURIComponent(lieu) : ""), origin = new URL(c.api).origin, loaded = false;
+      var url = c.api + "/p/wilaya?lang=" + encodeURIComponent(d.lang || "en") + (w ? "&w=" + encodeURIComponent(w) : "") + (lieu ? "&lieu=" + encodeURIComponent(lieu) : "") + (del ? "&d=" + del : "") + (pal ? "&c=" + pal : ""), origin = new URL(c.api).origin, loaded = false;
       var f = document.createElement("iframe");
       f.title = d.title || "Map";
       f.src = url;
@@ -206,7 +210,7 @@
           var h = Number(e.data.h);
           if (h > 100 && h < 20000) f.style.height = (h + 4) + "px";
         } else if (e.data.type === "smartdna-wilaya") {
-          setW(CODE_RE.test(e.data.w || "") ? e.data.w : "", LIEU_RE.test(e.data.lieu || "") ? e.data.lieu : "");
+          setW(CODE_RE.test(e.data.w || "") ? e.data.w : "", LIEU_RE.test(e.data.lieu || "") ? e.data.lieu : "", DEL_RE.test(e.data.d || "") ? e.data.d : "", PAL_RE.test(e.data.c || "") ? e.data.c : "");
         }
       });
       box.appendChild(f);

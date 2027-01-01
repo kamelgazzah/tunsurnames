@@ -3,6 +3,11 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.15.0 — 01/01/2027
+- Page « Wilayas » (SmartDNA V0.9.79) : un clic sur une délégation ouvre la carte de ses imadas (chacune de sa couleur, son nom ou un numéro), ses délégations voisines — même d’une autre wilaya — s’ajoutent sur la même carte (6 au plus), les couleurs se changent (5 palettes), et des tableaux donnent la population des wilayas, des délégations et des imadas (INS 2024). L’adresse de la page garde les délégations affichées et les couleurs (`?d=TN3164,TN3252&c=2`), transmises au cadre à l’ouverture : la carte se partage telle qu’elle est.
+- Texte d’introduction de la page « Wilayas » mis à jour (3 langues).
+- Confidentialité, section « Page Wilayas » : la carte des imadas et les tableaux n’enregistrent rien ; délégations et couleurs dans l’adresse, choix des couleurs gardé dans le navigateur.
+
 ## 1.14.0 — 01/01/2027
 - Page « Wilayas » (SmartDNA V0.9.74 et V0.9.75) : onglets Statistiques (INS), Diversité des noms et Ancrage des familles, cartes au choix par wilaya, délégation ou imada ; champ « ou chercher un lieu » (ville, village, imada, délégation, wilaya, en arabe ou en latin) qui ouvre la fiche du lieu. Le lieu choisi est écrit dans l’adresse de la page (`?lieu=`), transmis au cadre à l’ouverture et gardé au changement de langue.
 - Confidentialité, section « Page Wilayas » : la recherche d’un lieu (texte non enregistré, lieu dans l’adresse) et les 10 noms d’une imada (statistique de lieu décomptée).
