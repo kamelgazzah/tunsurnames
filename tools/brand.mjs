@@ -1,9 +1,24 @@
 // The identity of TunSurnames, shared by the pages (tools/build.mjs) and the share images (tools/share.mjs):
-// the name in two colours (« Tun » flag red, « Surnames » Sidi Bou Said blue), the flag logo and the door of Sidi Bou Said.
+// the name in two colours (« Tun » flag red, « Surnames » Sidi Bou Said blue), the flag logo, the map of Tunisia at the top of the home page (1.20) and the door of Sidi Bou Said (share images).
+import { MAP } from "./share-map.mjs";   // 1.20 the 24 wilayas (the map at the top of the pages)
 export const NAME = "TunSurnames";
 export const COLORS = { tun: "#cf0a1d", sur: "#1d5a9e", tunOnDark: "#ff7a7f", surOnDark: "#8cc0f0" };
 export const nameHtml = `<span class="ts-name" translate="no"><span class="ts-tun">Tun</span><span class="ts-sur">Surnames</span></span>`;
 // the door of Sidi Bou Said: blue, its studs drawn as a frame, an eight-pointed star and rows (hand-made, no image taken)
+/** 1.20 the map of Tunisia at the top of the pages, in place of the door: the 24 wilayas (INS Tunisie via OCHA/HDX, CC BY-IGO,
+ *  simplified) as tiles parted by thin white joints, a gradient from the blue of Sidi Bou Said in the north to the ochres of
+ *  the Sahara in the south, a small red zellige star on Tunis; the wilayas appear one after another, from north to south */
+export function tunisiaMap() {
+  const top = d => Math.min(...(d.match(/-?\d+(?:\.\d+)?/g) || []).filter((_, i) => i % 2).map(Number));
+  const order = [...MAP.shapes].sort((a, b) => top(a.d) - top(b.d));
+  const paths = order.map((x, i) => `<path d="${x.d}" style="--i:${i}"/>`).join("");
+  const cx = 236, cy = 80, R = 20, pts = [];
+  for (let k = 0; k < 16; k++) { const t = (k * 22.5 - 90) * Math.PI / 180, q = k % 2 ? R * 0.55 : R; pts.push(`${(cx + q * Math.cos(t)).toFixed(1)},${(cy + q * Math.sin(t)).toFixed(1)}`); }
+  return `<svg class="tnmap" viewBox="-8 -8 388 804" focusable="false"><defs><linearGradient id="tnmap-g" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="788">`
+    + `<stop offset="0" stop-color="#1d5a9e"/><stop offset=".3" stop-color="#2f7fa8"/><stop offset=".55" stop-color="#7fa59a"/><stop offset=".72" stop-color="#d1aa72"/><stop offset="1" stop-color="#c0603a"/></linearGradient></defs>`
+    + `<g class="tnmap-w" fill="url(#tnmap-g)" stroke="#fbf9f4" stroke-width="2.4" stroke-linejoin="round">${paths}</g>`
+    + `<g class="tnmap-star"><circle cx="${cx}" cy="${cy}" r="34" fill="#cf0a1d" opacity=".12"/><polygon points="${pts.join(" ")}" fill="#cf0a1d" stroke="#fbf9f4" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="5.5" fill="#fbf9f4"/></g></svg>`;
+}
 export function door() {
   const st = [];
   const stud = (x, y, r = 2.4) => st.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`);

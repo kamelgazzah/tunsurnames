@@ -2,7 +2,7 @@
 // the language), 404.html, sitemap.xml. Run: node tools/build.mjs   (then commit the pages written)
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { SITE, LANGS, T } from "./texts.mjs";
-import { door, logo, nameHtml } from "./brand.mjs";
+import { tunisiaMap, logo, nameHtml } from "./brand.mjs";
 import { QB } from "./queries.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -94,7 +94,7 @@ ${header(L, lang, "index")}
 <main id="content">
   <section class="hero">
     <div class="wrap hero-in">
-      <div class="hero-art" aria-hidden="true">${door()}</div>
+      <div class="hero-art" aria-hidden="true">${tunisiaMap()}</div>
       <p class="kicker">${esc(L.kicker)}</p>
       ${qbar(lang)}
       <h1 id="pg-h1">${esc(L.h1)}</h1>
