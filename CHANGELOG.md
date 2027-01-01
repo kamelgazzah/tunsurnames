@@ -3,6 +3,10 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.14.0 — 01/01/2027
+- Page « Wilayas » (SmartDNA V0.9.74 et V0.9.75) : onglets Statistiques (INS), Diversité des noms et Ancrage des familles, cartes au choix par wilaya, délégation ou imada ; champ « ou chercher un lieu » (ville, village, imada, délégation, wilaya, en arabe ou en latin) qui ouvre la fiche du lieu. Le lieu choisi est écrit dans l’adresse de la page (`?lieu=`), transmis au cadre à l’ouverture et gardé au changement de langue.
+- Confidentialité, section « Page Wilayas » : la recherche d’un lieu (texte non enregistré, lieu dans l’adresse) et les 10 noms d’une imada (statistique de lieu décomptée).
+
 ## 1.13.0 — 31/12/2026
 - Rapport d’un nom (SmartDNA V0.9.72) : sous le résultat d’une recherche, « 📄 Rapport du nom » télécharge le résultat tel qu’il est affiché en PNG, PDF ou SVG, avec l’identité du site et « By Kamel El Gazzah » en bas ; « Partager l’image » sur téléphone et « Facebook » (image téléchargée + partage du lien du nom). Le cadre de la recherche autorise le partage du téléphone (`allow="web-share; clipboard-write"`).
 - Fiche d’un nom (SmartDNA V0.9.71) : autres pays où l’on trouve le nom, avec leurs drapeaux et leurs sources.
