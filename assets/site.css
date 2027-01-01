@@ -74,10 +74,6 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 @keyframes ts-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ts-star { animation: none; } .ts-arc { animation-duration: 3s; } }
 
-/* frieze: a light geometric band (zellige-like eight-pointed stars) — 1.2: replaced below */
-.frieze-old { height: 22px; opacity: .55; background-color: var(--sand);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M22 2l3 5.2 5.8-1.6-1.6 5.8L34.4 14.4l-5.2 3 1.6 5.8-5.8-1.6L22 26.8l-3-5.2-5.8 1.6 1.6-5.8L9.6 14.4l5.2-3-1.6-5.8 5.8 1.6z' fill='none' stroke='%23c0603a' stroke-width='1.2' transform='translate(0 -3) scale(1 .9)'/%3E%3Ccircle cx='0' cy='11' r='2' fill='%231a9e8f'/%3E%3Ccircle cx='44' cy='11' r='2' fill='%231a9e8f'/%3E%3C/svg%3E");
-  border-block: 1px solid var(--line); }
 
 /* sections */
 .band { padding: 3rem 0; }
@@ -117,17 +113,12 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 
 /* ---- 1.2 a Tunisian identity: the blue door of Sidi Bou Said, zellige stars, lime white, terracotta and olive */
 .hero { position: relative; overflow: hidden;
-  background: radial-gradient(900px 420px at 85% -10%, rgba(192, 96, 58, .14), transparent 60%), radial-gradient(700px 380px at 0% 110%, rgba(29, 90, 158, .10), transparent 60%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%231d5a9e' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M28 8l5.9 14.1L48 28l-14.1 5.9L28 48l-5.9-14.1L8 28l14.1-5.9z'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3C/g%3E%3C/svg%3E") repeat, var(--sand); }
+  background: radial-gradient(900px 420px at 85% -10%, rgba(192, 96, 58, .14), transparent 60%), radial-gradient(700px 380px at 0% 110%, rgba(29, 90, 158, .10), transparent 60%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%231d5a9e' stroke-opacity='.035' stroke-width='1.2'%3E%3Cpath d='M28 8l5.9 14.1L48 28l-14.1 5.9L28 48l-5.9-14.1L8 28l14.1-5.9z'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3C/g%3E%3C/svg%3E") repeat, var(--sand); }
 .hero-in { position: relative; }
 .hero-art { position: absolute; inset-inline-end: 4rem; top: .6rem; }
-.door { display: block; width: 96px; height: auto; filter: drop-shadow(0 6px 12px rgba(20, 33, 61, .14)); }
-/* 1.6 the scenes of zellige drawn at random by assets/scenes.js in place of the door */
-.hero-art .scene { display: block; width: 150px; height: auto; margin-top: -.6rem; margin-inline-end: -1.6rem; filter: drop-shadow(0 8px 14px rgba(20, 33, 61, .16)); animation: scene-in .5s ease-out; }
-@keyframes scene-in { from { opacity: 0; transform: translateY(6px); } }
-@media (prefers-reduced-motion: reduce) { .hero-art .scene { animation: none; } }
+.door { display: block; width: 80px; height: auto; filter: drop-shadow(0 6px 12px rgba(20, 33, 61, .14)); }
 @media (max-width: 1100px) { .hero-art { display: none; } }
 .kicker { background: rgba(29, 90, 158, .10); color: var(--blue); }
-.frieze { height: 28px; background: var(--chaux) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='28' viewBox='0 0 48 28'%3E%3Cpath d='M24 3l3 4.6 5.4-1.1-1.1 5.4L36 14l-4.7 3 1.1 5.4-5.4-1.1L24 26l-3-4.7-5.4 1.1 1.1-5.4L12 14l4.7-3.1-1.1-5.4 5.4 1.1z' fill='%231d5a9e'/%3E%3Ccircle cx='24' cy='14' r='3.4' fill='%23fbf9f4'/%3E%3Cpath d='M0 9l5 5-5 5-5-5zM48 9l5 5-5 5-5-5z' fill='%23c0603a'/%3E%3C/svg%3E") repeat-x center / 48px 28px; border-block: 1px solid var(--line); }
 .band h2::before { content: ""; display: inline-block; width: .72em; height: .72em; margin-inline-end: .45em; vertical-align: -.02em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1l2.6 3.7 4.4-.7-.7 4.4L20 10l-3.7 2.6.7 4.4-4.4-.7L10 20l-2.6-3.7-4.4.7.7-4.4L0 10l3.7-2.6-.7-4.4 4.4.7z' fill='%23c0603a'/%3E%3Ccircle cx='10' cy='10' r='3' fill='%23fbf9f4'/%3E%3C/svg%3E") no-repeat center / contain; }
 .band-lead { color: var(--muted); margin: -.6rem 0 1.4rem; max-width: 62ch; }
 .card { border-top: 4px solid var(--blue-2); }
@@ -138,7 +129,6 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 .story { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.4rem 1.1rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; overflow: hidden; }
 .story::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 6px; background: var(--blue-2); }
 .story-1::before { background: var(--terra); } .story-2::before { background: var(--olive); } .story-3::before { background: var(--teal); }
-.story::after { content: ""; position: absolute; inset-inline-end: -26px; bottom: -26px; width: 110px; height: 110px; opacity: .07; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1l2.6 3.7 4.4-.7-.7 4.4L20 10l-3.7 2.6.7 4.4-4.4-.7L10 20l-2.6-3.7-4.4.7.7-4.4L0 10l3.7-2.6-.7-4.4 4.4.7z' fill='%23c0603a'/%3E%3Ccircle cx='10' cy='10' r='3' fill='%23fbf9f4'/%3E%3C/svg%3E") no-repeat center / contain; pointer-events: none; }
 .story-tag { margin: 0; font-family: var(--font-title); font-size: 1.05rem; font-weight: 700; color: var(--blue); letter-spacing: .02em; }
 .story-1 .story-tag { color: var(--terra-2); } .story-2 .story-tag { color: var(--olive); } .story-3 .story-tag { color: #12786d; }
 [dir="rtl"] .story-tag { font-family: var(--font-ar); }
@@ -152,8 +142,10 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 .more-history a { color: var(--blue); }
 .foot { position: relative; border-top: 6px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='28' viewBox='0 0 48 28'%3E%3Cpath d='M24 3l3 4.6 5.4-1.1-1.1 5.4L36 14l-4.7 3 1.1 5.4-5.4-1.1L24 26l-3-4.7-5.4 1.1 1.1-5.4L12 14l4.7-3.1-1.1-5.4 5.4 1.1z' fill='%231d5a9e'/%3E%3Ccircle cx='24' cy='14' r='3.4' fill='%23fbf9f4'/%3E%3Cpath d='M0 9l5 5-5 5-5-5zM48 9l5 5-5 5-5-5z' fill='%23c0603a'/%3E%3C/svg%3E") 0 0 0 0 / 0 0 0 0 stretch; }
 .foot::before { content: ""; position: absolute; inset-inline: 0; top: -6px; height: 6px; background: linear-gradient(90deg, var(--blue-2) 0 25%, var(--terra) 25% 50%, var(--olive) 50% 75%, var(--teal) 75%); }
-@media print { .hero-art, .frieze, .stories-more { display: none; } }
-.frieze { width: calc(100% - 2.4rem); max-width: calc(1120px - 2.4rem); margin-inline: auto; border: 1px solid var(--line); border-radius: 6px; }
+@media print { .hero-art, .sep, .stories-more { display: none; } }
+/* 1.19 the separator between the sections: a thin line and, in the middle, a small zellige star (in place of the friezes) */
+.sep { height: 14px; width: calc(100% - 2.4rem); max-width: calc(1120px - 2.4rem); margin: 0 auto;
+  background: linear-gradient(90deg, var(--line) calc(50% - 16px), transparent calc(50% - 16px) calc(50% + 16px), var(--line) calc(50% + 16px)) center / 100% 1px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1l2.6 3.7 4.4-.7-.7 4.4L20 10l-3.7 2.6.7 4.4-4.4-.7L10 20l-2.6-3.7-4.4.7.7-4.4L0 10l3.7-2.6-.7-4.4 4.4.7z' fill='%23c0603a' fill-opacity='.75'/%3E%3Ccircle cx='10' cy='10' r='3' fill='%23fbf9f4'/%3E%3C/svg%3E") center / 12px 12px no-repeat; }
 /* ---- 1.3 the name in two colours: « Tun » flag red, « Surnames » Sidi Bou Said blue (lighter on the dark footer) */
 .ts-name { white-space: nowrap; letter-spacing: .005em; } .ts-tun { color: #cf0a1d; } .ts-sur { color: #1d5a9e; }
 .foot .ts-tun { color: #ff7a7f; } .foot .ts-sur { color: #8cc0f0; }

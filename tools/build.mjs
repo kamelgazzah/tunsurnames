@@ -2,7 +2,7 @@
 // the language), 404.html, sitemap.xml. Run: node tools/build.mjs   (then commit the pages written)
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { SITE, LANGS, T } from "./texts.mjs";
-import { door, logo, nameHtml, friezeCss } from "./brand.mjs";
+import { door, logo, nameHtml } from "./brand.mjs";
 import { QB } from "./queries.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -42,10 +42,9 @@ ${alt}
 <meta name="theme-color" content="#14213d">
 <link rel="icon" href="../assets/favicon.svg?v=${V}" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css?v=${V}">
-<link rel="stylesheet" href="../assets/friezes.css?v=${V}">
 <link rel="stylesheet" href="../assets/social.css?v=${V}">
 <script src="../assets/site.js?v=${V}" defer></script>
-<script src="../assets/social.js?v=${V}" defer></script>${page === "index" ? `\n<script src="../assets/scenes.js?v=${V}" defer></script>` : ""}
+<script src="../assets/social.js?v=${V}" defer></script>
 </head>`;
 }
 function header(L, lang, page) {
@@ -74,7 +73,8 @@ function footer(L, lang) {
 </html>
 `;
 }
-const frieze = `<div class="frieze" aria-hidden="true"></div>`;
+// 1.19 a discreet separator between the sections (a thin line, a small zellige star in the middle) in place of the friezes
+const frieze = `<div class="sep" aria-hidden="true"></div>`;
 // 1.12 the requests of the search as links (a colour per family: names blue, places red, pages green), each with its ⓘ
 // explanation; the titles and leads of the requests for assets/site.js, which changes the title of the page with the request
 function qbar(lang) {
@@ -85,8 +85,6 @@ function qbar(lang) {
   return `<nav class="qbar" aria-label="${esc(U.bar)}" data-close="${esc(U.close)}" data-inline="${esc(U.inline)}" data-popup="${esc(U.popup)}"><span class="qb-k">${esc(U.bar)}</span><ul>${QB.items.map(li).join("")}</ul></nav>
       <script type="application/json" id="qb-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 }
-// 1.5 the six motifs of the friezes (one drawn at random for each frieze by assets/site.js)
-writeFileSync(new URL("assets/friezes.css", root), friezeCss());
 
 function home(lang) {
   const L = T[lang];

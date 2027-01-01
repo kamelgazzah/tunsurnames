@@ -3,6 +3,11 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.19.0 — 01/01/2027
+- Zellige plus discret : les bandeaux de motifs entre les sections sont remplacés par un filet fin avec une petite étoile au centre ; les scènes tirées au hasard en haut de l’accueil sont retirées (la porte bleue de Sidi Bou Saïd reste, plus petite) ; motif de fond du haut de page deux fois plus léger ; étoile en filigrane des cartes « Le saviez-vous ? » retirée. Restent en petites touches l’étoile devant les titres et l’étoile de la roue de chargement.
+- `assets/scenes.js` et `assets/friezes.css` retirés (page d’accueil plus légère).
+- Confidentialité : la phrase sur la dernière scène gardée dans le navigateur est retirée (3 langues).
+
 ## 1.18.0 — 01/01/2027
 - Roue de chargement (comme SmartDNA V0.9.82) : l’étoile de zellige bleue à cœur rouge tourne, entourée d’un arc rouge, pendant le chargement des cadres (recherche, Wilayas, Diversité) ; le message « le serveur se réveille » l’affiche toujours.
 
