@@ -50,9 +50,9 @@
       // the server sleeps when nobody uses it: after 20 s, a link to open the search in a new window
       setTimeout(function () {
         if (loaded || !wait) return;
-        wait.textContent = d.slow + " ";
+        var wt = wait.querySelector(".ww-t") || wait; wt.textContent = d.slow + " ";   // 1.18 the star kept
         var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = d.open;
-        wait.appendChild(a);
+        wt.appendChild(a);
       }, 20000);
       // the page of the search tells its height: the frame grows with it. It also gives the result shown (shares only),
       // kept in this tab for 30 minutes and given back to the frame of the page in another language: the same result is
@@ -200,9 +200,9 @@
       f.addEventListener("load", function () { loaded = true; if (wait) wait.hidden = true; });
       setTimeout(function () {
         if (loaded || !wait) return;
-        wait.textContent = d.slow + " ";
+        var wt = wait.querySelector(".ww-t") || wait; wt.textContent = d.slow + " ";   // 1.18 the star kept
         var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = d.open;
-        wait.appendChild(a);
+        wt.appendChild(a);
       }, 20000);
       addEventListener("message", function (e) {
         if (e.origin !== origin || e.source !== f.contentWindow || !e.data) return;

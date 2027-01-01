@@ -3,6 +3,9 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.18.0 — 01/01/2027
+- Roue de chargement (comme SmartDNA V0.9.82) : l’étoile de zellige bleue à cœur rouge tourne, entourée d’un arc rouge, pendant le chargement des cadres (recherche, Wilayas, Diversité) ; le message « le serveur se réveille » l’affiche toujours.
+
 ## 1.17.0 — 01/01/2027
 - Rapport d’un nom, niveau avancé (SmartDNA V0.9.81), réservé aux inscrits : cartes des délégations de chaque wilaya et des imadas de chaque délégation, avec leurs pourcentages (PDF complet, ou PNG et SVG d’une wilaya).
 - Confidentialité, section « Rapport et fiche PDF d’un nom » : le niveau avancé vérifie seulement la session du compte, rien de plus n’est enregistré (3 langues).

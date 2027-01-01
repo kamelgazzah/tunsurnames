@@ -6,6 +6,7 @@ import { door, logo, nameHtml, friezeCss } from "./brand.mjs";
 import { QB } from "./queries.mjs";
 
 const root = new URL("../", import.meta.url);
+const SPIN = `<span class="ts-spin" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><circle cx="50" cy="50" r="44" fill="none" class="ts-track" stroke-width="6"/><g class="ts-arc"><path d="M50 6A44 44 0 0 1 94 50" fill="none" stroke="#cf0a1d" stroke-width="6" stroke-linecap="round"/></g><g class="ts-star"><path d="M27 27H73V73H27Z M50 17.5L82.5 50L50 82.5L17.5 50Z M50 35A15 15 0 0 0 50 65A15 15 0 0 0 50 35Z" class="ts-starp"/><circle cx="50" cy="50" r="6" fill="#cf0a1d"/></g></svg></span>`;   // 1.18 the loading wheel of TunSurnames (zellige star, as in the frames of SmartDNA V0.9.82)
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // the version of the site (version.json, written by tools/release.mjs): shown under the name, and the cache key of the assets
 const VERSION = JSON.parse(readFileSync(new URL("../version.json", import.meta.url), "utf8"));
@@ -101,7 +102,7 @@ ${header(L, lang, "index")}
       <h1 id="pg-h1">${esc(L.h1)}</h1>
       <p class="lead" id="pg-lead">${esc(L.lead)}</p>
       <div class="widget" id="nw-box" data-lang="${lang}" data-title="${esc(L.frameTitle)}" data-slow="${esc(L.slow)}" data-open="${esc(L.open)}">
-        <p class="widget-wait" id="nw-wait">${esc(L.loading)}</p>
+        <p class="widget-wait" id="nw-wait" role="status">${SPIN}<span class="ww-t">${esc(L.loading)}</span></p>
         <noscript><p class="widget-wait">${esc(L.noscript)}</p></noscript>
       </div>
     </div>
@@ -160,7 +161,7 @@ ${header(L, lang, "wilayas")}
       <h1>${esc(W.h1)}</h1>
       <p class="lead">${esc(W.lead)}</p>
       <div class="widget" id="wl-box" data-lang="${lang}" data-title="${esc(W.frame)}" data-slow="${esc(L.slow)}" data-open="${esc(W.open)}">
-        <p class="widget-wait" id="wl-wait">${esc(W.loading)}</p>
+        <p class="widget-wait" id="wl-wait" role="status">${SPIN}<span class="ww-t">${esc(W.loading)}</span></p>
         <noscript><p class="widget-wait">${esc(W.noscript)}</p></noscript>
       </div>
     </div>
@@ -185,7 +186,7 @@ ${header(L, lang, "diversite")}
       <h1 id="pg-h1">${esc(D.h1)}</h1>
       <p class="lead" id="pg-lead">${esc(D.lead)}</p>
       <div class="widget" id="nw-box" data-lang="${lang}" data-mode="div" data-title="${esc(D.frame)}" data-slow="${esc(L.slow)}" data-open="${esc(D.open)}">
-        <p class="widget-wait" id="nw-wait">${esc(D.loading)}</p>
+        <p class="widget-wait" id="nw-wait" role="status">${SPIN}<span class="ww-t">${esc(D.loading)}</span></p>
         <noscript><p class="widget-wait">${esc(D.noscript)}</p></noscript>
       </div>
       <p class="small"><a href="recit-noms.html">${esc(L.rn.h1)} ›</a></p>
