@@ -3,6 +3,10 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.16.0 — 01/01/2027
+- Fiche PDF d’un nom (SmartDNA V0.9.80) : dans le rapport d’un nom, « PDF » fabrique un document A4 de plusieurs pages (fiche du nom, analyses, méthode de calcul), dans la langue du site, avec le destinataire, les droits de l’auteur, une référence, un QR code vers la page du nom et un filigrane sur chaque page.
+- Confidentialité, nouvelle section « Rapport et fiche PDF d’un nom » : le rapport est fabriqué dans le navigateur ; le nom du destinataire, obligatoire, n’est écrit que dans le PDF et n’est jamais envoyé ni enregistré (3 langues).
+
 ## 1.15.0 — 01/01/2027
 - Page « Wilayas » (SmartDNA V0.9.79) : un clic sur une délégation ouvre la carte de ses imadas (chacune de sa couleur, son nom ou un numéro), ses délégations voisines — même d’une autre wilaya — s’ajoutent sur la même carte (6 au plus), les couleurs se changent (5 palettes), et des tableaux donnent la population des wilayas, des délégations et des imadas (INS 2024). L’adresse de la page garde les délégations affichées et les couleurs (`?d=TN3164,TN3252&c=2`), transmises au cadre à l’ouverture : la carte se partage telle qu’elle est.
 - Texte d’introduction de la page « Wilayas » mis à jour (3 langues).
