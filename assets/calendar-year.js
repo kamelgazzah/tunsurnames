@@ -170,16 +170,28 @@
     idx.forEach(function (i, n) { if (n) p.appendChild(document.createTextNode(" · ")); p.appendChild(el("a", { href: T.sources[i][1], target: "_blank", rel: "noopener", text: T.sources[i][0] })); });
     return p;
   }
+  // 1.27.0 the story of a public holiday or of a religious feast (texts STORIES of tools/texts.mjs), with links to Wikipedia
+  function story(k) {
+    var S = T.stories && T.stories[k];
+    if (!S) return null;
+    var links = el("p", { class: "caly-src" }, T.stories.readMore + " : ");
+    S[1].forEach(function (t, i) {
+      if (i) links.appendChild(document.createTextNode(" · "));
+      links.appendChild(el("a", { href: "https://" + T.wiki + ".wikipedia.org/w/index.php?search=" + encodeURIComponent(t), target: "_blank", rel: "noopener", text: (T.wiki === "ar" ? "ويكيبيديا" : T.wiki === "en" ? "Wikipedia" : "Wikipédia") + " : " + t + " ↗" }));
+    });
+    return el("div", { class: "caly-story" }, el("h5", { text: "📖 " + T.stories.storyH }), el("p", { text: S[0] }), links);
+  }
   function card(j) {
     var x = info.get(j), g = C.jdnToG(j), h = C.hijriOf(j), a = julian(j);
     var est = x && x.feasts.some(function (f) { return f.est; }), offc = x && x.feasts.length && !est;
     var items = el("ul", { class: "caly-items" });
     if (x) {
-      x.hol.forEach(function (k) { var n = T.holNotes[k]; items.appendChild(el("li", { class: "i-hol" }, el("b", { text: "★ " + T.holidays[k] }), el("small", { text: " · " + T.kHoliday }), n ? el("span", { class: "caly-desc", text: n[0] }) : null, n ? srcLinks(n[1]) : null)); });
+      x.hol.forEach(function (k) { var n = T.holNotes[k]; items.appendChild(el("li", { class: "i-hol" }, el("b", { text: "★ " + T.holidays[k] }), el("small", { text: " · " + T.kHoliday }), n ? el("span", { class: "caly-desc", text: n[0] }) : null, n ? srcLinks(n[1]) : null, story(k))); });
       x.feasts.forEach(function (f) {
         var base = f.k.replace(/\d$/, ""), n = T.feastNotes[base];
         items.appendChild(el("li", { class: "i-feast" }, el("b", { text: "☪ " + T.feasts[f.k] }), el("small", { text: " · " + (FEAST_KIND[f.k] ? T.kHoliday : T.kFeast + " (" + T.kNotOff + ")") }),
-          el("span", { class: "caly-desc" + (f.est ? " caly-est" : ""), text: f.est ? "≈ " + T.est : "✓ " + T.off }), n && f.k === base ? el("span", { class: "caly-desc", text: n[0] }) : null, n && f.k === base ? srcLinks(n[1]) : null));
+          el("span", { class: "caly-desc" + (f.est ? " caly-est" : ""), text: f.est ? "≈ " + T.est : "✓ " + T.off }), n && f.k === base ? el("span", { class: "caly-desc", text: n[0] }) : null, n && f.k === base ? srcLinks(n[1]) : null,
+          story(base)));
       });
       if (x.ram && !x.feasts.some(function (f) { return f.k === "ramadan"; })) items.appendChild(el("li", { class: "i-ram" }, el("b", { text: fill(T.feasts.ramadanDay, { n: nf.format(x.ram) }) })));
       x.mark.concat(x.per).forEach(function (k) {
@@ -260,6 +272,7 @@
     }
     if (listBox) listBox.replaceChildren(yearList());
     keepAddress();
+    if (window.TSCalYear) window.TSCalYear.onYear.forEach(function (f) { f(year); });
   }
   function pick(j) { sel = j === sel ? null : j; draw(sel != null); }
   function setYear(y) { y = Math.min(MAX, Math.max(MIN, y)); if (y === year) return; year = y; sel = null; if (!evState[year]) loadEvents(year); draw(); }
@@ -272,6 +285,9 @@
     var t = gridBox.querySelector('.caly-d[data-j="' + (+b.dataset.j + step) + '"]');
     if (t) { e.preventDefault(); t.focus(); }
   });
+  // 1.27.0 the calendar to download, give and share (assets/calendar-gift.js) draws the same year with the same data
+  window.TSCalYear = { build: build, year: function () { return year; }, T: T, lang: lang, LOC: LOC, julian: julian, monthName: monthName,
+    FEAST_KIND: FEAST_KIND, bar: box.querySelector(".caly-bar"), box: box, onYear: [] };
   loadEvents(year);
   draw(sel != null);
 })();

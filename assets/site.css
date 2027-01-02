@@ -325,3 +325,37 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 @media (max-width: 420px) { .caly-grid { grid-template-columns: 1fr; } .caly-d { min-height: 2.6rem; } }
 @media print { .caly-bar, .caly-card, .caly-share { display: none; } .caly-grid { grid-template-columns: repeat(3, 1fr); } }
 .caly-scroll { overflow-x: auto; }
+
+/* 1.27.0 stories of the feasts (day card) and the calendar to give (assets/calendar-gift.js) */
+.caly-story { margin: .45rem 0 .2rem; padding: .6rem .8rem; border-radius: 10px; background: rgba(29, 90, 158, .06); border-inline-start: 3px solid #1d5a9e; }
+.caly-story h5 { margin: 0 0 .3rem; font-size: .9rem; }
+.caly-story p { margin: 0 0 .35rem; font-size: .93rem; line-height: 1.55; }
+.calg-open { margin-inline-start: auto; background: #14213d; color: #fff; border-color: #14213d; }
+.calg { margin: 0 0 1.2rem; background: var(--paper, #fff); border: 1px solid rgba(20, 33, 61, .15); border-radius: 14px; padding: 1rem 1.1rem 1.2rem; box-shadow: 0 8px 26px rgba(20, 33, 61, .08); }
+.calg-head { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+.calg-head h3 { margin: 0; font-size: 1.15rem; }
+.calg-lead { margin: .35rem 0 .9rem; color: var(--muted); font-size: .93rem; }
+.calg-grid { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 1.25fr); gap: 1.2rem; align-items: start; }
+.calg-side { display: grid; gap: .8rem; }
+.calg-k { display: block; font-size: .82rem; color: var(--muted); margin-bottom: .25rem; font-weight: 600; }
+.calg-btns { display: flex; flex-wrap: wrap; gap: .35rem; }
+.calg-o { font: inherit; font-size: .85rem; padding: .3rem .7rem; border-radius: 999px; border: 1px solid rgba(20, 33, 61, .25); background: #fff; cursor: pointer; }
+.calg-o.on { background: #14213d; color: #fff; border-color: #14213d; }
+.calg-in input[type="text"] { display: block; width: 100%; box-sizing: border-box; font: inherit; padding: .45rem .6rem; border: 1px solid rgba(20, 33, 61, .25); border-radius: 8px; }
+.calg-in input:disabled { background: #f1f1f1; }
+.calg-photo { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.calg-file { font-size: .85rem; max-width: 100%; }
+.calg-note { font-size: .8rem; color: var(--muted); margin: 0; }
+.calg-subs { border: 1px dashed #b8892f; border-radius: 10px; padding: .5rem .8rem .7rem; margin: 0; display: grid; gap: .5rem; }
+.calg-subs legend { font-size: .85rem; font-weight: 700; color: #8a5d00; padding: 0 .3rem; }
+.calg-subs.off label { opacity: .55; }
+.calg-check { font-size: .88rem; display: flex; gap: .4rem; align-items: center; }
+.calg-check input { width: auto; margin: 0; }
+.calg-lock { justify-self: start; font-size: .85rem; padding: .3rem .8rem; }
+.calg-acts { display: flex; flex-wrap: wrap; gap: .45rem; }
+.calg-acts .btn-more { padding: .45rem 1rem; }
+.calg-main { background: #1e7a46; color: #fff; border-color: #1e7a46; }
+.calg-msg { min-height: 1.2em; margin: 0; font-size: .88rem; color: #1e7a46; }
+.calg-prev { width: min(100%, calc(78vh * var(--ar, .7))); margin: 0 auto; border-radius: 6px; box-shadow: 0 10px 30px rgba(20, 33, 61, .18); overflow: hidden; background: #eee; }
+.calg-prev svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 760px) { .calg-grid { grid-template-columns: 1fr; } .calg-open { margin-inline-start: 0; } }

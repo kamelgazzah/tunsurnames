@@ -262,6 +262,7 @@ ${header(L, lang, "calendrier")}
 </main>
 <script src="../assets/calendar.js?v=${A("calendar.js")}" defer></script>
 <script src="../assets/calendar-year.js?v=${A("calendar-year.js")}" defer></script>
+<script src="../assets/calendar-gift.js?v=${A("calendar-gift.js")}" defer></script>
 ${footer(L, lang)}`;
 }
 // 1.21.0 Hijri <-> Gregorian converter, computed in the browser (assets/calendar.js); 1.26.0 its own page and menu entry

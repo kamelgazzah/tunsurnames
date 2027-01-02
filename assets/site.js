@@ -252,6 +252,9 @@
       btn.addEventListener("click", function () { open(btn.classList.contains("acct-in") ? "" : "signup"); });
       if (login) login.addEventListener("click", function () { open("login"); });
       function show(s) {
+        // 1.27.0 the state of the account told to the page (the calendar to give: options reserved to the subscribers)
+        window.tsSignedIn = !!(s && s.signedIn);
+        try { window.dispatchEvent(new CustomEvent("ts-account", { detail: { signedIn: window.tsSignedIn } })); } catch (xe) { /* old browser */ }
         if (s && s.signedIn) {
           // 1.9 credits over 24 hours as numbers: 🔎 names left/limit · 📊 statistics left/limit (SmartDNA V0.9.62)
           var q = function (x) { return x && !x.unlimited && x.limit != null ? x : null; }, qn = q(s.names), qs = q(s.stats);
