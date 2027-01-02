@@ -3,6 +3,11 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 2.2.0 — 02/01/2027
+- Page famille : **partage du formulaire** sous « Créer mon compte » (Facebook, WhatsApp, X, LinkedIn, Telegram, copier le lien, menu de partage du téléphone ; simples liens, aucun script des réseaux) ; image de partage propre à la page aux couleurs de SmartLink Tunisia (`assets/share_famille_<langue>.png`, faite par `tools/share.mjs`).
+- **« 👑 Je souhaite être l’administrateur du groupe de ma famille »** en haut du formulaire, à côté du choix « avec ou sans arbre », en gras dans un encadré : le rôle en une ligne et ses avantages (arbre préparé gratuitement, espace privé, accompagnement, transmission).
+- Nouvelle section **« Qu’est-ce que l’administrateur de famille ? »** (`#admin-famille`) : ce qu’il fait (compléter l’arbre, inviter ses proches et leur donner un rôle, décider de ce qui est partagé, valider les propositions, passer la main) ; une famille = un administrateur, désigné après vérification.
+
 ## 2.1.0 — 02/01/2027
 - Page famille (`<langue>/famille.html`) : « (lecture 2 min) » devant le titre et bouton **« ✍️ Créer mon compte »** en haut, qui descend au formulaire de la même page (`#famf`).
 

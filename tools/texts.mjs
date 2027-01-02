@@ -814,4 +814,52 @@ const FAMF3 = {
 };
 for (const l of LANGS) Object.assign(FAMF[l], FAMF2[l]);
 for (const l of LANGS) Object.assign(FAMF[l], FAMF3[l]);
+
+// 2.2.0 (user, 02/01/2027) share the form (Facebook, social networks, with the identity of the platform), the role of the
+// family administrator explained, « I wish to be the administrator » in bold and very visible
+const FAMF4 = {
+  fr: {
+    shareH: "Partagez ce formulaire avec votre famille", shareText: "Créez l’espace de votre famille sur SmartLink Tunisia : votre arbre généalogique préparé gratuitement, les noms de famille de Tunisie.",
+    copy: "Copier le lien", copied: "Lien copié ✓", more: "Partager…", shareKick: "👪 Votre compte · votre arbre · gratuit",
+    adminH: "Qu’est-ce que l’administrateur de famille ?",
+    adminP: "C’est le membre de la famille qui tient les clés de l’espace de sa famille. Aucune compétence technique n’est nécessaire : je prépare le noyau de l’arbre et je reste là pour l’aider.",
+    adminRole: ["Il reçoit l’arbre préparé et le complète : personnes, dates, lieux, récits, corrections.",
+      "Il invite ses proches (par un lien, puis par e-mail) et donne à chacun un rôle : co-administrateur (deux au plus), membre qui propose des ajouts, ou lecteur.",
+      "Il décide de ce qui est partagé, et avec qui ; les personnes en vie ne sont visibles que des membres invités de la famille.",
+      "Il valide les propositions des membres avant qu’elles n’entrent dans l’arbre.",
+      "Il peut passer la main à un autre membre de la famille."],
+    adminNote: "Une famille = un administrateur, désigné après vérification par l’administrateur du site. Si plusieurs personnes d’une même famille le demandent, je vous mets en relation.",
+    adminWhat: "Voir le rôle de l’administrateur", advH: "Rôle et avantages", adminShort: "Le rôle : compléter l’arbre, inviter vos proches et choisir ce qui est partagé, avec mon aide.", adv: ["Votre arbre préparé gratuitement, à partir de ce que vous décrivez ici.", "Un espace privé pour votre famille : vous décidez qui entre et ce qui est vu.", "Un accompagnement personnel pour démarrer, sans compétence technique.", "Vous rassemblez l’histoire de votre famille et la transmettez à vos enfants."],
+    wantsAdmin: "Je souhaite être l’administrateur du groupe de ma famille" , wantsAdminHelp: "inviter mes proches, compléter l’arbre, choisir ce qui est partagé",
+  },
+  en: {
+    shareH: "Share this form with your family", shareText: "Create your family’s space on SmartLink Tunisia: your family tree prepared for free, the family names of Tunisia.",
+    copy: "Copy the link", copied: "Link copied ✓", more: "Share…", shareKick: "👪 Your account · your tree · free",
+    adminH: "What is the family administrator?",
+    adminP: "The member of the family who holds the keys of the family’s space. No technical skill is needed: I prepare the core of the tree and stay there to help.",
+    adminRole: ["Receives the prepared tree and completes it: persons, dates, places, stories, corrections.",
+      "Invites relatives (by a link, then by e-mail) and gives each one a role: co-administrator (two at most), member who proposes additions, or reader.",
+      "Decides what is shared, and with whom; living persons are visible only to the invited members of the family.",
+      "Approves the members’ proposals before they enter the tree.",
+      "Can hand over to another member of the family."],
+    adminNote: "One family = one administrator, appointed after a check by the site administrator. If several persons of the same family ask for it, I put you in touch.",
+    adminWhat: "See the role of the administrator", advH: "Role and advantages", adminShort: "The role: complete the tree, invite your relatives and choose what is shared, with my help.", adv: ["Your tree prepared for free, from what you describe here.", "A private space for your family: you decide who comes in and what is seen.", "Personal guidance to start, no technical skill needed.", "You gather your family’s history and hand it down to your children."],
+    wantsAdmin: "I wish to be the administrator of my family’s group", wantsAdminHelp: "invite my relatives, complete the tree, choose what is shared",
+  },
+  ar: {
+    shareH: "شارك هذه الاستمارة مع عائلتك", shareText: "أنشئ فضاء عائلتك على روابط تونس SmartLink Tunisia: شجرة عائلتك تُعدّ مجانًا، وألقاب العائلات في تونس.",
+    copy: "انسخ الرابط", copied: "نُسخ الرابط ✓", more: "مشاركة…", shareKick: "👪 أنشئ حسابك · شجرة العائلة · مجانًا",
+    adminH: "من هو مشرف العائلة؟",
+    adminP: "هو فرد العائلة الذي يحمل مفاتيح فضائها. لا يحتاج إلى أي خبرة تقنية: أُعدّ نواة الشجرة وأبقى إلى جانبه لمساعدته.",
+    adminRole: ["يستلم الشجرة المُعدّة ويُكملها: الأشخاص والتواريخ والأماكن والحكايات والتصحيحات.",
+      "يدعو أقاربه (برابط ثم بالبريد الإلكتروني) ويمنح كلًّا منهم دورًا: مشرف مساعد (اثنان على الأكثر)، أو عضو يقترح إضافات، أو قارئ.",
+      "يقرّر ما يُشارَك ومع من؛ ولا يرى الأحياءَ إلا أفرادُ العائلة المدعوّون.",
+      "يوافق على اقتراحات الأعضاء قبل دخولها الشجرة.",
+      "يمكنه تسليم المهمة إلى فرد آخر من العائلة."],
+    adminNote: "عائلة واحدة = مشرف واحد، يُعيَّن بعد تحقّق مشرف الموقع. وإن طلب ذلك أكثر من شخص من العائلة نفسها، أضعكم على تواصل.",
+    adminWhat: "اطّلع على دور المشرف", advH: "الدور والمزايا", adminShort: "الدور: إكمال الشجرة، ودعوة أقاربك، واختيار ما يُشارَك، بمساعدتي.", adv: ["شجرتك تُعدّ مجانًا انطلاقًا ممّا تصفه هنا.", "فضاء خاص لعائلتك: تقرّر من يدخل وما يُرى.", "مرافقة شخصية للبداية، دون أي خبرة تقنية.", "تجمع تاريخ عائلتك وتنقله إلى أبنائك."],
+    wantsAdmin: "أرغب في أن أكون مشرف مجموعة عائلتي", wantsAdminHelp: "دعوة أقاربي، إكمال الشجرة، اختيار ما يُشارَك",
+  },
+};
+for (const l of LANGS) Object.assign(FAMF[l], FAMF4[l]);
 for (const l of LANGS) T[l].famf = FAMF[l];

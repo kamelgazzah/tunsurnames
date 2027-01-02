@@ -178,3 +178,14 @@
   apiP.then(function (u) { return fetch(u, { headers: { Accept: "application/json" } }); }).then(function (r) { return r.json(); })
     .then(function (s) { if (s && s.enabled === false) { say(T.closedMsg, true); sendB.disabled = true; } }).catch(function () { /* said at the sending */ });
 })();
+/* 2.2.0 share bar of the family form: copy of the link, the phone's share sheet when there is one */
+(function () {
+  var bar = document.querySelector(".fam-share"); if (!bar) return;
+  var url = bar.dataset.url, text = bar.dataset.text, copyB = bar.querySelector(".fsh-copy"), moreB = bar.querySelector(".fsh-more");
+  copyB.addEventListener("click", function () {
+    var done = function () { var o = copyB.textContent; copyB.textContent = copyB.dataset.done; setTimeout(function () { copyB.textContent = o; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt("", url); });
+    else window.prompt("", url);
+  });
+  if (navigator.share) { moreB.hidden = false; moreB.addEventListener("click", function () { navigator.share({ title: document.title, text: text, url: url }).catch(function () {}); }); }
+})();

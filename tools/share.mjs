@@ -13,8 +13,8 @@ const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", 
 const FILL = { "TN-51": "#174a87", "TN-52": "#1d5a9e", "TN-53": "#4f8fd0", "TN-41": "#a9cbee", "TN-61": "#a9cbee", "TN-11": "#4f8fd0", "TN-21": "#d6e6f7" };
 const ZELLIGE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%231d5a9e' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M28 8l5.9 14.1L48 28l-14.1 5.9L28 48l-5.9-14.1L8 28l14.1-5.9z'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3C/g%3E%3C/svg%3E")`;
 const FRIEZE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='28' viewBox='0 0 48 28'%3E%3Cpath d='M24 3l3 4.6 5.4-1.1-1.1 5.4L36 14l-4.7 3 1.1 5.4-5.4-1.1L24 26l-3-4.7-5.4 1.1 1.1-5.4L12 14l4.7-3.1-1.1-5.4 5.4 1.1z' fill='%231d5a9e'/%3E%3Ccircle cx='24' cy='14' r='3.4' fill='%23fbf9f4'/%3E%3Cpath d='M0 9l5 5-5 5-5-5zM48 9l5 5-5 5-5-5z' fill='%23c0603a'/%3E%3C/svg%3E")`;
-const page = lang => {
-  const L = T[lang], rtl = L.dir === "rtl", S = rtl ? "left" : "right", E = rtl ? "right" : "left";
+const page = (lang, over) => {
+  const L = Object.assign({}, T[lang], over || {}), rtl = L.dir === "rtl", S = rtl ? "left" : "right", E = rtl ? "right" : "left";
   return `<!DOCTYPE html><html lang="${lang}" dir="${L.dir}"><head><meta charset="utf-8"><style>
   * { box-sizing: border-box; margin: 0; }
   body { width: 1200px; height: 630px; overflow: hidden; background: ${ZELLIGE} repeat, #f7f3ec; font-family: ${rtl ? '"Noto Naskh Arabic", "Segoe UI", Tahoma' : '"Iowan Old Style", "Palatino Linotype", Georgia'}, serif; color: #14213d; position: relative; }
@@ -44,6 +44,10 @@ await p.setViewport({ width: 1200, height: 630 });
 for (const lang of LANGS) {
   await p.setContent(page(lang), { waitUntil: "load" });
   await p.screenshot({ path: new URL(`../assets/share_${lang}.png`, import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1") });
+  // 2.2.0 the image of the family form (famille.html): « Welcome to SmartLink Tunisia », create your account
+  const F = T[lang].famf;
+  await p.setContent(page(lang, { h1: F.h1.replace(/[«»]/g, "").replace(/\s+/g, " ").trim(), kicker: F.shareKick }), { waitUntil: "load" });
+  await p.screenshot({ path: new URL(`../assets/share_famille_${lang}.png`, import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1") });
 }
 await b.close();
-console.log(`Images : ${LANGS.map(l => `assets/share_${l}.png`).join(", ")}`);
+console.log(`Images : ${LANGS.map(l => `assets/share_${l}.png, assets/share_famille_${l}.png`).join(", ")}`);

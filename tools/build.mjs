@@ -44,7 +44,7 @@ ${alt}
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:locale" content="${L.locale}">
-<meta property="og:image" content="${SITE}assets/share_${lang}.png?v=${V}">
+<meta property="og:image" content="${SITE}assets/share_${page === "famille" ? "famille_" : ""}${lang}.png?v=${V}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -319,6 +319,17 @@ ${footer(L, lang)}`;
 // 1.29.0 (SmartDNA V0.9.98) « Créer l'espace de votre famille » (1.30.0: « SmartLink Tunisia », in the menu « Espace famille »,
 // indexed, in the sitemap), the form is
 // read by assets/family-form.js and sent to SmartDNA (/api/public/family-request) after the « I am human » check
+/** 2.2.0 share the family form: Facebook, WhatsApp, Messenger-free links only (no script of the networks), X, LinkedIn,
+ *  Telegram, copy of the link, the phone's share sheet; the image shared is assets/share_famille_<lang>.png */
+function famShare(F, lang) {
+  const url = `${SITE}${lang}/famille.html`, u = encodeURIComponent(url), t = encodeURIComponent(F.shareText);
+  const nets = [["fb", "Facebook", `https://www.facebook.com/sharer/sharer.php?u=${u}`], ["wa", "WhatsApp", `https://wa.me/?text=${t}%20${u}`],
+    ["x", "X", `https://twitter.com/intent/tweet?url=${u}&text=${t}`], ["li", "LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
+    ["tg", "Telegram", `https://t.me/share/url?url=${u}&text=${t}`]];
+  return `<div class="fam-share" data-url="${esc(url)}" data-text="${esc(F.shareText)}"><span class="fam-share-h">${esc(F.shareH)}</span>`
+    + nets.map(([k, n, h]) => `<a class="fsh fsh-${k}" href="${esc(h)}" target="_blank" rel="noopener">${n}</a>`).join("")
+    + `<button type="button" class="fsh fsh-copy" data-done="${esc(F.copied)}">🔗 ${esc(F.copy)}</button><button type="button" class="fsh fsh-more" hidden>📤 ${esc(F.more)}</button></div>`;
+}
 function famille(lang) {
   const L = T[lang], F = L.famf, req = ` <abbr class="ff-req" title="${esc(F.required)}">*</abbr>`;
   const fld = (label, name, o = {}) => `<label class="ff${o.wide ? " ff-wide" : ""}"><span>${esc(label)}${o.req ? req : ""}</span>${o.area
@@ -342,6 +353,7 @@ ${header(L, lang, "famille")}
       <p class="lead">${esc(F.brand)}</p>
       <p class="lead">${esc(F.lead)}</p>
       <p class="fam-cta"><a class="fam-cta-b" href="#famf">✍️ ${esc(F.cta)}</a></p>
+      ${famShare(F, lang)}
     </div>
   </section>
   <div class="wrap narrow page fam">
@@ -352,9 +364,12 @@ ${header(L, lang, "famille")}
       <section><h3>🧬 ${esc(F.dnaH)}</h3><p>${esc(F.dnaP)}</p></section>
     </div>
     <nav class="fam-links" aria-label="${esc(F.linksH)}"><h3>${esc(F.linksH)}</h3><ul>${Object.entries(F.links).map(([k, v]) => `<li><a href="${dnaPage(k, lang)}" target="_blank" rel="noopener">${esc(v)} ↗</a></li>`).join("")}</ul></nav>
+    <section class="fam-admin" id="admin-famille"><h2>👑 ${esc(F.adminH)}</h2><p>${esc(F.adminP)}</p><ul>${F.adminRole.map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="small">${esc(F.adminNote)}</p></section>
     <aside class="fam-priv"><h2>🔒 ${esc(F.privH)}</h2><ul>${F.priv.map(p => `<li>${esc(p)}</li>`).join("")}</ul><p><a href="privacy.html#family">${esc(L.nav.privacy)} →</a></p></aside>
     <form id="famf" class="famf" novalidate data-api-path="/api/public/family-request">
       <fieldset class="fkind"><legend>${esc(F.kindL)}</legend>${Object.entries(F.kinds).map(([k, [h, p]]) => `<label class="fkind-o"><input type="radio" name="kind" value="${k}"${k === "tree" ? " checked" : ""}><span><b>${k === "tree" ? "🌳" : "👤"} ${esc(h)}</b><small>${esc(p)}</small></span></label>`).join("")}</fieldset>
+      <div class="fadmin-top"><label class="fchk fadmin"><input type="checkbox" name="wantsAdmin"> <span><b>👑 ${esc(F.wantsAdmin)}</b><small>${esc(F.adminShort)}</small></span></label>
+        <div class="fadmin-adv"><b>${esc(F.advH)}</b><ul>${F.adv.map(x => `<li>${esc(x)}</li>`).join("")}</ul><a href="#admin-famille">${esc(F.adminWhat)} →</a></div></div>
       ${sec(F.secMe, `<div class="fp-grid">${fld(F.first, "first", { req: 1, auto: "given-name" })}${fld(F.last, "last", { req: 1, auto: "family-name" })}${fld(F.email, "email", { req: 1, type: "email", max: 254, auto: "email", help: F.emailHelp, wide: 1 })}${fld(F.country, "country", { auto: "country-name" })}${fld(F.city, "city")}${fld(F.birth, "birth", { max: 40, ph: F.birthPh })}</div>`)}
       ${sec(F.secOrigin, `<div class="fp-grid">${fld(F.originPlace, "o_place", { max: 120, ph: F.originPlacePh })}${fld(F.originNames, "o_names", { max: 160, ph: F.originNamesPh })}${fld(F.wilaya, "o_wilaya")}${fld(F.laqab, "o_laqab", { max: 160, ph: F.laqabPh })}${fld(F.originOther, "o_other", { area: 1, max: 400, rows: 2, wide: 1 })}</div>`)}
       ${sec(F.secStory, `<label class="ff ff-wide"><span>${esc(F.story)}</span><textarea name="x_story" rows="6" maxlength="4000" dir="auto" placeholder="${esc(F.storyPh)}"></textarea></label>`)}
@@ -368,7 +383,6 @@ ${header(L, lang, "famille")}
       ${sec(F.secMore, `<fieldset class="fdocs"><legend>${esc(F.docsL)}</legend>${Object.entries(F.docs).map(([k, v]) => `<label><input type="checkbox" name="doc" value="${k}"> ${esc(v)}</label>`).join("")}</fieldset>
         ${fld(F.known, "x_known", { area: 1, wide: 1 })}${fld(F.contact, "x_contact", { area: 1, max: 400, rows: 2, wide: 1 })}${fld(F.goal, "x_goal", { area: 1, rows: 2, wide: 1 })}`, "", 1)}
       <section class="fsec fsend">
-        <label class="fchk"><input type="checkbox" name="wantsAdmin"> ${esc(F.wantsAdmin)}</label>
         <label class="fchk"><input type="checkbox" name="age16"> ${esc(F.age16)}${req}</label>
         <label class="fchk"><input type="checkbox" name="consent"> ${esc(F.consent)}${req}</label>
         <label class="fchk ftree"><input type="checkbox" name="consentLiving"> ${esc(F.consentLiving)}</label>
