@@ -15,6 +15,8 @@ const VERSION = JSON.parse(readFileSync(new URL("../version.json", import.meta.u
 const CONF = JSON.parse(readFileSync(new URL("../site-config.json", import.meta.url), "utf8"));
 const DNA = String(CONF.dnaSite || "https://kamelgazzah.github.io/dna/").replace(/\/*$/, "/");
 const dnaUrl = lang => DNA + ({ fr: "index_fr.html", ar: "index_ar.html" }[lang] || "");
+// a page of the site Msaken DNA in a language (English: no suffix for index, ijbic_paper_msaken, j_l192, jl192_map, privacy; _en for the others)
+const dnaPage = (page, lang) => DNA + (lang === "en" ? (["index", "ijbic_paper_msaken", "j_l192", "jl192_map", "privacy"].includes(page) ? (page === "index" ? "" : page + ".html") : page + "_en.html") : `${page}_${lang}.html`);
 const V = VERSION.version;
 // 1.26.0 the address of a style sheet or script changes with its content (no old copy kept by the browser after a change)
 const A = f => `${V}-${createHash("sha1").update(readFileSync(new URL(`../assets/${f}`, import.meta.url))).digest("hex").slice(0, 8)}`;
@@ -314,6 +316,75 @@ ${header(L, lang, "convertisseur")}
 <script src="../assets/calendar.js?v=${A("calendar.js")}" defer></script>
 ${footer(L, lang)}`;
 }
+// 1.29.0 (SmartDNA V0.9.98) « Créer l'espace de votre famille »: sent by link (not in the menu, not indexed), the form is
+// read by assets/family-form.js and sent to SmartDNA (/api/public/family-request) after the « I am human » check
+function famille(lang) {
+  const L = T[lang], F = L.famf, req = ` <abbr class="ff-req" title="${esc(F.required)}">*</abbr>`;
+  const fld = (label, name, o = {}) => `<label class="ff${o.wide ? " ff-wide" : ""}"><span>${esc(label)}${o.req ? req : ""}</span>${o.area
+    ? `<textarea name="${name}" rows="${o.rows || 3}" maxlength="${o.max || 1000}" dir="auto"></textarea>`
+    : `<input name="${name}" type="${o.type || "text"}" maxlength="${o.max || 60}"${o.ph ? ` placeholder="${esc(o.ph)}"` : ""}${o.req ? " required" : ""}${o.auto ? ` autocomplete="${o.auto}"` : ""} dir="auto"${o.type === "number" ? ' min="1900" max="2012" inputmode="numeric"' : ""}>`}${o.help ? `<small>${esc(o.help)}</small>` : ""}</label>`;
+  const pf = (k, label, o = {}) => `<label class="ff"><span>${esc(label)}</span><input data-k="${k}" maxlength="${o.max || 60}"${o.ph ? ` placeholder="${esc(o.ph)}"` : ""} dir="auto"></label>`;
+  const life = `<label class="ff"><span>${esc(F.fLife)}</span><select data-k="life">${Object.entries(F.life).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select></label>`;
+  const sex = `<label class="ff"><span>${esc(F.fSex)}</span><select data-k="sex"><option value="M">${esc(F.sexM)}</option><option value="F">${esc(F.sexF)}</option></select></label>`;
+  const body = (o = {}) => `<div class="fp-grid">${o.rel ? pf("relText", F.fRel) : ""}${o.sex ? sex : ""}${pf("first", F.fFirst)}${pf("last", F.fLast)}${pf("born", F.fBorn, { max: 40, ph: F.fBornPh })}${pf("place", F.fPlace, { max: 80 })}${life}${pf("died", F.fDied, { max: 40, ph: F.fDiedPh })}${o.spouse ? pf("spouse", F.fSpouse, { max: 90 }) : ""}${pf("note", F.fNote, { max: 400 })}</div>`;
+  const card = (rel, title, o = {}) => `<fieldset class="fp" data-rel="${rel}"><legend>${esc(title)}</legend>${body(o)}</fieldset>`;
+  const group = (m, f, o = {}) => `<div class="fgrp" data-rel-m="${m}" data-rel-f="${f}"${o.rel ? ' data-other="1"' : ""}><div class="fgrp-list"></div><button type="button" class="btn-more fadd">${esc(F.add)}</button></div>`;
+  const sec = (title, inner, help, tree) => `<section class="fsec${tree ? " ftree" : ""}"><h2>${esc(title)}</h2>${help ? `<p class="fhelp">${esc(help)}</p>` : ""}${inner}</section>`;
+  return `${head(L, lang, "famille", F.title, F.desc).replace('content="index, follow, noai, noimageai"', 'content="noindex, nofollow, noai, noimageai"')}
+<body data-page="famille" data-social="none">
+${header(L, lang, "famille")}
+<main id="content">
+  <section class="hero hero-small">
+    <div class="wrap">
+      <p class="kicker">${esc(F.kicker)}</p>
+      <h1>${esc(F.h1)}</h1>
+      <p class="lead">${esc(F.brand)}</p>
+      <p class="lead">${esc(F.lead)}</p>
+    </div>
+  </section>
+  <div class="wrap narrow page fam">
+    <h2>${esc(F.howH)}</h2>
+    <ol class="fam-how">${F.how.map(([h, p]) => `<li><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join("")}</ol>
+    <div class="fam-info">
+      <section><h3>🔎 ${esc(F.sameH)}</h3><p>${esc(F.sameP)}</p></section>
+      <section><h3>🧬 ${esc(F.dnaH)}</h3><p>${esc(F.dnaP)}</p></section>
+    </div>
+    <nav class="fam-links" aria-label="${esc(F.linksH)}"><h3>${esc(F.linksH)}</h3><ul>${Object.entries(F.links).map(([k, v]) => `<li><a href="${dnaPage(k, lang)}" target="_blank" rel="noopener">${esc(v)} ↗</a></li>`).join("")}</ul></nav>
+    <aside class="fam-priv"><h2>🔒 ${esc(F.privH)}</h2><ul>${F.priv.map(p => `<li>${esc(p)}</li>`).join("")}</ul><p><a href="privacy.html#family">${esc(L.nav.privacy)} →</a></p></aside>
+    <form id="famf" class="famf" novalidate data-api-path="/api/public/family-request">
+      <fieldset class="fkind"><legend>${esc(F.kindL)}</legend>${Object.entries(F.kinds).map(([k, [h, p]]) => `<label class="fkind-o"><input type="radio" name="kind" value="${k}"${k === "tree" ? " checked" : ""}><span><b>${k === "tree" ? "🌳" : "👤"} ${esc(h)}</b><small>${esc(p)}</small></span></label>`).join("")}</fieldset>
+      ${sec(F.secMe, `<div class="fp-grid">${fld(F.first, "first", { req: 1, auto: "given-name" })}${fld(F.last, "last", { req: 1, auto: "family-name" })}${fld(F.email, "email", { req: 1, type: "email", max: 254, auto: "email", help: F.emailHelp, wide: 1 })}${fld(F.country, "country", { auto: "country-name" })}${fld(F.city, "city")}${fld(F.birth, "birth", { max: 40, ph: F.birthPh })}</div>`)}
+      ${sec(F.secOrigin, `<div class="fp-grid">${fld(F.originPlace, "o_place", { max: 120, ph: F.originPlacePh })}${fld(F.originNames, "o_names", { max: 160, ph: F.originNamesPh })}${fld(F.wilaya, "o_wilaya")}${fld(F.laqab, "o_laqab", { max: 160, ph: F.laqabPh })}${fld(F.originOther, "o_other", { area: 1, max: 400, rows: 2, wide: 1 })}</div>`)}
+      ${sec(F.secStory, `<label class="ff ff-wide"><span>${esc(F.story)}</span><textarea name="x_story" rows="6" maxlength="4000" dir="auto" placeholder="${esc(F.storyPh)}"></textarea></label>`)}
+      ${sec(F.secParents, card("father", F.father) + card("mother", F.mother), "", 1)}
+      ${sec(F.secSiblings, group("sibling", "sibling", { sex: 1 }), "", 1)}
+      ${sec(F.secGrand, card("pgf", F.pgf) + card("pgm", F.pgm) + card("mgf", F.mgf) + card("mgm", F.mgm) + card("pggf", F.pggf) + card("mggf", F.mggf), "", 1)}
+      ${sec(F.secUncP, group("uncle_p", "aunt_p"), "", 1)}
+      ${sec(F.secUncM, group("uncle_m", "aunt_m"), "", 1)}
+      ${sec(F.secFam, card("spouse", F.spouse) + group("child", "child"), "", 1)}
+      ${sec(F.secOther, group("other", "other", { rel: 1 }), F.otherHelp, 1)}
+      ${sec(F.secMore, `<fieldset class="fdocs"><legend>${esc(F.docsL)}</legend>${Object.entries(F.docs).map(([k, v]) => `<label><input type="checkbox" name="doc" value="${k}"> ${esc(v)}</label>`).join("")}</fieldset>
+        ${fld(F.known, "x_known", { area: 1, wide: 1 })}${fld(F.contact, "x_contact", { area: 1, max: 400, rows: 2, wide: 1 })}${fld(F.goal, "x_goal", { area: 1, rows: 2, wide: 1 })}`, "", 1)}
+      <section class="fsec fsend">
+        <label class="fchk"><input type="checkbox" name="wantsAdmin"> ${esc(F.wantsAdmin)}</label>
+        <label class="fchk"><input type="checkbox" name="age16"> ${esc(F.age16)}${req}</label>
+        <label class="fchk"><input type="checkbox" name="consent"> ${esc(F.consent)}${req}</label>
+        <label class="fchk ftree"><input type="checkbox" name="consentLiving"> ${esc(F.consentLiving)}</label>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="fhuman"><button type="button" class="btn-more fhuman-b" id="famf-human" aria-pressed="false"><span class="fhuman-box" aria-hidden="true"></span> <span class="fhuman-t">${esc(F.humanBtn)}</span></button><small>${esc(F.humanHelp)}</small></div>
+        <div class="fsend-row"><button type="submit" class="btn-more calg-main" id="famf-send">${esc(F.send)}</button> <button type="button" class="btn-more" id="famf-clear">${esc(F.draftClear)}</button> <small class="muted" id="famf-draft" hidden>${esc(F.draftSaved)}</small></div>
+        <p class="fmsg" id="famf-msg" role="status" aria-live="polite"></p>
+      </section>
+    </form>
+    <template id="famf-row"><fieldset class="fp fp-row"><legend><button type="button" class="fdel" aria-label="${esc(F.remove)}" title="${esc(F.remove)}">×</button></legend>${body({ sex: 1, spouse: 1 })}</fieldset></template>
+    <template id="famf-row-other"><fieldset class="fp fp-row"><legend><button type="button" class="fdel" aria-label="${esc(F.remove)}" title="${esc(F.remove)}">×</button></legend>${body({ sex: 1, rel: 1 })}</fieldset></template>
+    <script type="application/json" id="famf-t">${JSON.stringify({ errors: F.errors, ok: F.ok, sending: F.sending, send: F.send, humanBtn: F.humanBtn, humanWork: F.humanWork, humanOk: F.humanOk, humanFail: F.humanFail, draftAsk: F.draftAsk, closedMsg: F.closedMsg }).replace(/</g, "\\u003c")}</script>
+    <noscript><p class="widget-wait">${esc(L.cal.noscript)}</p></noscript>
+  </div>
+</main>
+<script src="../assets/family-form.js?v=${A("family-form.js")}" defer></script>
+${footer(L, lang)}`;
+}
 function privacy(lang) {
   const L = T[lang];
   return `${head(L, lang, "privacy", L.privacyTitle, L.privacyDesc)}
@@ -394,8 +465,9 @@ for (const lang of LANGS) {
   writeFileSync(new URL("recit-noms.html", dir), recit(lang));
   writeFileSync(new URL("calendrier.html", dir), calendrier(lang));
   writeFileSync(new URL("convertisseur.html", dir), convertisseur(lang));
+  writeFileSync(new URL("famille.html", dir), famille(lang));
 }
 writeFileSync(new URL("index.html", root), chooser);
 writeFileSync(new URL("404.html", root), notFound);
 writeFileSync(new URL("sitemap.xml", root), sitemap);
-console.log(`Pages écrites : ${LANGS.length * 6 + 2} (+ sitemap.xml)`);
+console.log(`Pages écrites : ${LANGS.length * 7 + 2} (+ sitemap.xml)`);

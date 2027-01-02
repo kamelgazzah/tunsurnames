@@ -3,6 +3,14 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.29.0 — 02/01/2027
+- Nouvelle page **« Bienvenue dans SmartFamily Tunisia » · créer votre compte TunSurnames** (`<langue>/famille.html`, 3 langues, envoyée par lien : hors menu, non indexée, hors sitemap ; `assets/family-form.js`, textes `FAMF` de `tools/texts.mjs`) : **deux types de compte**, sans arbre (prénom, nom, e-mail) ou **avec arbre généalogique** (vous, parents, frères et sœurs, grands-parents et arrière-grands-pères, oncles et tantes des deux côtés, conjoint, enfants, autres parents ; dates de naissance et de décès, lieu de naissance, en vie ou non ; tout facultatif sauf prénom et nom) ; ville d’origine, récit de la famille et de votre histoire, documents ; option « je souhaite être administrateur du groupe de ma famille » ; envoi à SmartDNA V0.9.98 (`/api/public/family-request`).
+- « Comment ça marche » en 4 étapes, « Même nom de famille ≠ même famille », « Pourquoi une analyse ADN-Y ? » et liens vers le site Msaken DNA (projet, article scientifique, sociétés de tests, prédicteur d’haplogroupe, noms de Msaken) dans la langue de la page.
+- **Bouton « Je suis humain »** : petite preuve de travail SHA-256 donnée par SmartDNA et résolue par le navigateur (moins d’une seconde, aucun service extérieur, aucun cookie) ; en plus limites par adresse côté SmartDNA et champ piège.
+- Brouillon gardé dans le navigateur jusqu’à l’envoi (bouton « Effacer le brouillon »).
+- `assets/social.js` : `<body data-social="none">` = ni barre de partage ni commentaires.
+- Confidentialité : section « Demande d’espace famille » (`#family`).
+
 ## 1.28.0 — 02/01/2027
 - Lien vers le site frère **Msaken DNA** (origines génétiques ADN-Y des familles de Msaken) : « 🧬 Msaken DNA ↗ » dans le menu et une ligne dans le pied de page de chaque page, vers la page d’accueil de la même langue (`index_fr.html`, `index_ar.html`, anglais = racine). Adresse réglable dans `site-config.json` (clé `dnaSite`), lue par `tools/build.mjs`.
 - En-tête : le menu passe sur une deuxième ligne jusqu’à 1 560 px et l’en-tête est plus large sur les grands écrans (le nom du site n’est plus recouvert par le menu).

@@ -7,7 +7,8 @@
 (function () {
     "use strict";
     const main = document.getElementById("content") || document.querySelector("main");
-    if (!main || window.__socialLoaded) return;
+    // 1.29.0 <body data-social="none">: no share bar nor comments (form of a family space request)
+    if (!main || window.__socialLoaded || (document.body && document.body.dataset.social === "none")) return;
     window.__socialLoaded = true;
 
     const L = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
