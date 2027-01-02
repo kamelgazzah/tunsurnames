@@ -11,6 +11,10 @@ const SPIN = `<span class="ts-spin" aria-hidden="true"><svg viewBox="0 0 100 100
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // the version of the site (version.json, written by tools/release.mjs): shown under the name, and the cache key of the assets
 const VERSION = JSON.parse(readFileSync(new URL("../version.json", import.meta.url), "utf8"));
+// 1.28.0 link to the sister site Msaken DNA: address in site-config.json (« dnaSite »), page of the same language
+const CONF = JSON.parse(readFileSync(new URL("../site-config.json", import.meta.url), "utf8"));
+const DNA = String(CONF.dnaSite || "https://kamelgazzah.github.io/dna/").replace(/\/*$/, "/");
+const dnaUrl = lang => DNA + ({ fr: "index_fr.html", ar: "index_ar.html" }[lang] || "");
 const V = VERSION.version;
 // 1.26.0 the address of a style sheet or script changes with its content (no old copy kept by the browser after a change)
 const A = f => `${V}-${createHash("sha1").update(readFileSync(new URL(`../assets/${f}`, import.meta.url))).digest("hex").slice(0, 8)}`;
@@ -57,7 +61,7 @@ function header(L, lang, page) {
   return `<header class="top">
   <div class="wrap top-in">
     <a class="brand" href="./">${logo}<span><b><span class="lat-brand">${nameHtml}</span><span class="brand-dot"> · </span><span class="ar-brand" lang="ar">ألقاب تونس</span></b><small><span class="brand-sub">${esc(L.brandSub)} · </span><span class="brand-ver" dir="ltr">${esc(verText(lang))}</span></small></span></a>
-    <nav class="nav" aria-label="Menu">${nav.map(([h, t]) => `<a href="${h}"${h === page + ".html" ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("")}</nav>
+    <nav class="nav" aria-label="Menu">${nav.map(([h, t]) => `<a href="${h}"${h === page + ".html" ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("")}<a class="nav-dna" href="${dnaUrl(lang)}" target="_blank" rel="noopener" title="${esc(L.nav.dnaTip)}" lang="en" dir="ltr">🧬 <span class="nd-long">Msaken </span>DNA<span class="nd-long"> ↗</span></a></nav>
     <button type="button" class="acct acct-login" id="ts-login" title="${esc(L.acct.login)}"><span class="acct-long">${esc(L.acct.login)}</span><span class="acct-short">${esc(L.acct.loginShort)}</span></button>
     <button type="button" class="acct" id="ts-account" data-signup="${esc(L.acct.signup)}" data-title="${esc(L.acct.title)}" data-close="${esc(L.acct.close)}" data-frame="${esc(L.acct.frame)}" data-left="${esc(L.acct.left)}" data-stats="${esc(L.acct.stats)}" data-points="${esc(L.acct.points)}" title="${esc(L.acct.hint)}"><span class="acct-ic" aria-hidden="true">👤</span> <span class="acct-tx">${esc(L.acct.signup)}</span></button>
     <div class="langs" role="group" aria-label="Langue / Language / اللغة">${LANGS.map(l => `<a href="../${l}/${page === "index" ? "" : page + ".html"}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ""} title="${esc(T[l].langName)}">${esc(T[l].short)}</a>`).join("")}</div>
@@ -69,6 +73,7 @@ function footer(L, lang) {
   <div class="wrap foot-in">
     <p>${logo} <b>${nameHtml} · ألقاب تونس</b></p>
     <p>${esc(L.footer)} © 2026 Kamel El Gazzah. ${esc(L.rights)} <a href="https://github.com/kamelgazzah/tunsurnames/blob/main/LICENSE">${esc(L.license)}</a> · <a href="privacy.html">${esc(L.nav.privacy)}</a></p>
+    <p class="foot-dna">🧬 <a href="${dnaUrl(lang)}" target="_blank" rel="noopener">${esc(L.nav.dnaFoot)}</a></p>
     <p class="small">${esc(L.method[2])}</p>
   </div>
 </footer>

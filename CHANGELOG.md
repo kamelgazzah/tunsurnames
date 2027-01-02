@@ -3,6 +3,10 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.28.0 — 02/01/2027
+- Lien vers le site frère **Msaken DNA** (origines génétiques ADN-Y des familles de Msaken) : « 🧬 Msaken DNA ↗ » dans le menu et une ligne dans le pied de page de chaque page, vers la page d’accueil de la même langue (`index_fr.html`, `index_ar.html`, anglais = racine). Adresse réglable dans `site-config.json` (clé `dnaSite`), lue par `tools/build.mjs`.
+- En-tête : le menu passe sur une deuxième ligne jusqu’à 1 560 px et l’en-tête est plus large sur les grands écrans (le nom du site n’est plus recouvert par le menu).
+
 ## 1.27.0 — 02/01/2027
 - Page « Calendrier » : **calendrier à télécharger, offrir et partager** (`assets/calendar-gift.js`, textes `GIFT` de `tools/texts.mjs`), bouton « 🎁 Télécharger · Offrir · Partager » : l’année entière dans le même dessin (Ramadan sur fond vert, fêtes religieuses, jours fériés, périodes ajmi, légende, liste des fêtes) en **PDF** (A4 portrait, A4 paysage, A3 affiche), **PNG** et **SVG** ; formats carré 1080, story 1080×1920 et bannière 1200×630 pour les réseaux sociaux ; 3 thèmes (crème et or, nuit bleue, jasmin) ; titre personnel et dédicace facultatifs ; partage par le menu du téléphone (Web Share), sinon téléchargement et lien copié.
 - **Photo** facultative choisie sur l’appareil (réduite à 1 600 px, jamais envoyée), dans un cadre : arche tunisienne, médaillon, rectangle ou polaroïd.

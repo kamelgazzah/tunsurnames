@@ -5,7 +5,7 @@ export const T = {
   fr: {
     locale: "fr_FR", dir: "ltr", langName: "Français", short: "FR",
     brandSub: "Noms de famille de Tunisie",
-    nav: { home: "Accueil", how: "Lire la carte", method: "Méthode", stories: "Récits", tribes: "Tribus", privacy: "Confidentialité", wilayas: "Wilayas", diversity: "Diversité", recit: "Récit 1959" },
+    nav: { home: "Accueil", how: "Lire la carte", method: "Méthode", stories: "Récits", tribes: "Tribus", privacy: "Confidentialité", wilayas: "Wilayas", diversity: "Diversité", recit: "Récit 1959", dna: "Msaken DNA", dnaTip: "Le site de Kamel El Gazzah sur les origines génétiques (ADN-Y) des familles de Msaken", dnaFoot: "Site frère : Msaken DNA, les origines génétiques (ADN-Y) des familles de Msaken et de leurs lignées J-SK1382 / J-L192" },
     title: "TunSurnames · ألقاب تونس — Où vivent les noms de famille de Tunisie",
     desc: "Tapez un nom de famille tunisien : une carte des 24 wilayas montre où il est le plus fréquent. Noms de famille, tribus et histoire de la Tunisie.",
     kicker: "Noms de famille · Tribus · Tunisie",
@@ -86,7 +86,7 @@ export const T = {
   en: {
     locale: "en_GB", dir: "ltr", langName: "English", short: "EN",
     brandSub: "Family names of Tunisia",
-    nav: { home: "Home", how: "Reading the map", method: "Method", stories: "Stories", tribes: "Tribes", privacy: "Privacy", wilayas: "Wilayas", diversity: "Diversity", recit: "1959 story" },
+    nav: { home: "Home", how: "Reading the map", method: "Method", stories: "Stories", tribes: "Tribes", privacy: "Privacy", wilayas: "Wilayas", diversity: "Diversity", recit: "1959 story", dna: "Msaken DNA", dnaTip: "Kamel El Gazzah’s site on the genetic (Y-DNA) origins of the families of Msaken", dnaFoot: "Sister site: Msaken DNA, the genetic (Y-DNA) origins of the families of Msaken and their J-SK1382 / J-L192 lineages" },
     title: "TunSurnames · ألقاب تونس — Where the family names of Tunisia live",
     desc: "Type a Tunisian family name: a map of the 24 wilayas shows where it is most frequent. Family names, tribes and history of Tunisia.",
     kicker: "Family names · Tribes · Tunisia",
@@ -167,7 +167,7 @@ export const T = {
   ar: {
     locale: "ar_TN", dir: "rtl", langName: "العربية", short: "ع",
     brandSub: "ألقاب العائلات التونسية",
-    nav: { home: "الرئيسية", how: "قراءة الخريطة", method: "المنهجية", stories: "حكايات", tribes: "العروش", privacy: "الخصوصية", wilayas: "الولايات", diversity: "التنوّع", recit: "حكاية 1959" },
+    nav: { home: "الرئيسية", how: "قراءة الخريطة", method: "المنهجية", stories: "حكايات", tribes: "العروش", privacy: "الخصوصية", wilayas: "الولايات", diversity: "التنوّع", recit: "حكاية 1959", dna: "Msaken DNA", dnaTip: "موقع كمال القزّاح عن الأصول الجينية (الحمض النووي Y) لعائلات مساكن", dnaFoot: "الموقع الشقيق: Msaken DNA، الأصول الجينية (الحمض النووي Y) لعائلات مساكن وسلالاتها J-SK1382 / J-L192" },
     title: "TunSurnames · ألقاب تونس — أين تعيش الألقاب التونسية",
     desc: "اكتب لقبًا عائليًا تونسيًا: تعرض خريطة الولايات الأربع والعشرين أين يكثر. ألقاب العائلات والعروش وتاريخ تونس.",
     kicker: "ألقاب · عروش · تونس",

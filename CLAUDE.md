@@ -8,7 +8,7 @@ Repères :
 - Ne pas modifier les pages à la main : textes dans `tools/texts.mjs`, gabarits dans `tools/build.mjs`, puis `node tools/build.mjs`.
 - Recherche « Noms par wilaya » = cadre vers SmartDNA `/p/noms` (`assets/site.js`) ; quota et journal réglés dans SmartDNA.
 - Commentaires/réactions : `assets/social.js` + `assets/social.css` (repris du site dna) ; clés de page `ts-<page>`.
-- `site-config.json` : adresse de l'API (`api`) et SmartDNA local (`localApi`).
+- `site-config.json` : adresse de l'API (`api`), SmartDNA local (`localApi`) et site frère Msaken DNA (`dnaSite`, lien du menu et du pied de page, 1.28.0).
 - Répondre en français ; commits avec `-c user.name="Kamel El Gazzah" -c user.email="kamelgazzah@gmail.com"` ; push uniquement sur demande.
 - Aucune donnée de population dans ce dépôt (public) : seulement des pages et la carte des wilayas (CC BY-IGO).
 - Versions : `version.json` (numéro + date, affichés sous le nom du site dans l'en-tête) ; nouvelle version = `node tools/release.mjs <x.y.z>` puis compléter `CHANGELOG.md` ; le numéro sert aussi à forcer le rechargement des fichiers `assets/` (`?v=`).

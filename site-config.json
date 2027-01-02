@@ -1,4 +1,5 @@
 {
   "api": "https://ydna.onrender.com",
-  "localApi": "http://localhost:3001"
+  "localApi": "http://localhost:3001",
+  "dnaSite": "https://kamelgazzah.github.io/dna/"
 }
