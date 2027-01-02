@@ -3,6 +3,9 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 2.2.1 — 02/01/2027
+- Page famille : « ⏱ lecture 2 min » sous le titre, en petit et discret.
+
 ## 2.2.0 — 02/01/2027
 - Page famille : **partage du formulaire** sous « Créer mon compte » (Facebook, WhatsApp, X, LinkedIn, Telegram, copier le lien, menu de partage du téléphone ; simples liens, aucun script des réseaux) ; image de partage propre à la page aux couleurs de SmartLink Tunisia (`assets/share_famille_<langue>.png`, faite par `tools/share.mjs`).
 - **« 👑 Je souhaite être l’administrateur du groupe de ma famille »** en haut du formulaire, à côté du choix « avec ou sans arbre », en gras dans un encadré : le rôle en une ligne et ses avantages (arbre préparé gratuitement, espace privé, accompagnement, transmission).

@@ -437,7 +437,7 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 /* 1.30.0 « Espace famille » (SmartLink Tunisia) in the menu */
 .nav a.nav-fam { color: #cf0a1d; font-weight: 600; white-space: nowrap; }
 /* 2.1.0 famille.html: reading time before the title, « Create my account » jumps to the form */
-.fam-read { display: inline-block; font-size: .45em; font-weight: 600; color: var(--muted); vertical-align: middle; margin-inline-end: .4em; white-space: nowrap; }
+.fam-read { margin: -.35rem 0 .9rem; font-size: .8rem; color: var(--muted); opacity: .8; letter-spacing: .02em; }   /* 2.2.1 under the title, discreet */
 .fam-cta { margin-top: 1.2rem; }
 .fam-cta-b { display: inline-block; font-weight: 700; color: #fff; background: #cf0a1d; border-radius: 999px; padding: .7rem 1.6rem; text-decoration: none; box-shadow: 0 4px 14px rgba(207,10,29,.22); }
 .fam-cta-b:hover, .fam-cta-b:focus-visible { background: #a8081a; color: #fff; }
