@@ -3,6 +3,11 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.22.0 — 02/01/2027
+- Accueil, « Le saviez-vous ? » : treizième récit « Même nom, même famille ? Pas toujours » (3 langues) : des foyers éloignés d’un même nom annoncent souvent des familles sans lien, seul l’ADN-Y tranche ; l’exemple des Gazzah de Msaken, de Kalâa Kebira et de Hammam Sousse (source : projet Msaken DNA).
+- Confidentialité : section « Propositions d’étymologie » (ce qui est enregistré, empreinte de l’adresse IP, effacement 12 mois après la décision), pour le formulaire de la fiche d’un nom (SmartDNA V0.9.93).
+- Recherche (cadre SmartDNA V0.9.93) : rappel « même nom ≠ même famille » sous chaque nom cherché, récit du nom Gazzah sur sa fiche.
+
 ## 1.21.0 — 02/01/2027
 - Nouvelle page **« Calendrier »** (`<langue>/calendrier.html`, 3 langues) : convertir une date grégorienne en date de l’hégire et l’inverse, avec le jour de la semaine et le nom du mois ; bouton « Aujourd’hui ». Deux résultats quand ils diffèrent : le calendrier Umm al-Qura (tables du navigateur, années 1300 à 1600 de l’hégire, soit 1882 à 2174) et le calcul arithmétique (tabulaire), seul en dehors de ces années. Mention : en Tunisie, le début du mois est annoncé par le Mufti après l’observation du croissant, écart possible d’un jour. Tout est calculé dans le navigateur (`assets/calendar.js`), rien n’est envoyé.
 - Menu : lien « Calendrier » ; sur les pages intérieures, le lien « Accueil » est retiré (le logo y mène), pour garder les liens sur une seule ligne.
