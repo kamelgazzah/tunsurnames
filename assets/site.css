@@ -461,3 +461,12 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 .fadmin-top .fchk.fadmin { border: 0; border-radius: 0; }
 .fadmin-adv { padding: .6rem 1.2rem 1rem; font-size: .93rem; } .fadmin-adv ul { margin: .3rem 0 .5rem; padding-inline-start: 1.2rem; } .fadmin-adv li { margin: .2rem 0; }
 .fadmin-adv li::marker { content: "✓  "; color: #1fa855; font-weight: 700; }
+/* 2.3.1 the header centred: the menu between the name and the account on wide screens; below 1720 px both rows centred;
+   the menu centred by two spacers rather than justify-content: center, so that a menu wider than the screen still scrolls from its first link */
+@media (min-width: 1721px) { .nav { margin-inline: auto; } }
+@media (max-width: 1720px) {
+  .top-in { justify-content: center; column-gap: 1.2rem; }   /* both rows centred: name, account, languages, then the menu */
+  .brand { margin-inline-end: 0; }
+  .nav::before, .nav::after { content: ""; flex: 1 1 0; min-width: 0; }   /* spacers: centred whatever the direction of a link */
+}
+@media (max-width: 480px) { .top-in { column-gap: .5rem; } }

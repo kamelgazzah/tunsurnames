@@ -3,6 +3,9 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 2.3.1 — 02/01/2027
+- En-tête centré : sur grand écran, le menu au milieu entre le nom et le compte ; sous 1720 px (tablettes et téléphones), les deux lignes centrées (nom, compte et langues, puis le menu) ; le menu est centré par deux espaceurs (`.nav::before`, `::after`), donc juste aussi en arabe, et défile toujours depuis son premier lien quand il est plus large que l’écran.
+
 ## 2.3.0 — 02/01/2027
 - Confidentialité (section « Demande d’espace famille ») : invitations à remplir le formulaire envoyées par l’administrateur (SmartDNA V0.9.101) : adresse, prénom, langue et date notés 12 mois, seulement pour ne pas inviter deux fois ; effacement sur simple réponse.
 
