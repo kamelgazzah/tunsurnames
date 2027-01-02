@@ -3,6 +3,10 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.23.0 — 02/01/2027
+- Confidentialité : section « Mes origines et mes favoris » (prénom, nom, lieu d’origine, nom du grand-père visible par l’utilisateur seul, 10 noms et 10 lieux favoris ; ni publiés ni croisés avec les données de population ; effacés avec le compte), pour SmartDNA V0.9.94.
+- Recherche (cadre SmartDNA V0.9.94) : barre « Accès rapide » (Mon nom, Mon lieu d’origine, favoris ouverts sans crédit), ☆ à côté d’un nom ou d’un lieu, fiche du nom affichée en premier ; « Mon compte » : « D’où vient votre famille ? ».
+
 ## 1.22.0 — 02/01/2027
 - Accueil, « Le saviez-vous ? » : treizième récit « Même nom, même famille ? Pas toujours » (3 langues) : des foyers éloignés d’un même nom annoncent souvent des familles sans lien, seul l’ADN-Y tranche ; l’exemple des Gazzah de Msaken, de Kalâa Kebira et de Hammam Sousse (source : projet Msaken DNA).
 - Confidentialité : section « Propositions d’étymologie » (ce qui est enregistré, empreinte de l’adresse IP, effacement 12 mois après la décision), pour le formulaire de la fiche d’un nom (SmartDNA V0.9.93).
