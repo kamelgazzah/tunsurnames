@@ -3,6 +3,10 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.25.0 — 02/01/2027
+- Confidentialité, section « Contributions aux fiches des noms » : votes sur les rubriques (jamais sur une personne), points de réputation, badges et notifications gardés et effacés avec le compte ; classement des contributeurs seulement par choix (SmartDNA V0.9.96).
+- Recherche (cadre SmartDNA V0.9.96) : votes « utile », « pas utile », « source vérifiée » sous les rubriques des fiches ; « Mon compte » : réputation, droits par palier, badges, notifications, classement par wilaya.
+
 ## 1.24.0 — 02/01/2027
 - Confidentialité : section « Contributions aux fiches des noms » (brouillon et contribution gardés avec le lien au compte, relecture avant publication, licence CC BY-SA 4.0, pseudonyme cité seulement avec accord, aucune personne vivante privée ni résultat ADN individuel ; compte supprimé : contributions non approuvées effacées, approuvées gardées sans nom), pour SmartDNA V0.9.95 ; section « Mes origines » : nom du père.
 - Recherche (cadre SmartDNA V0.9.95) : « ✍️ Contribuer à cette fiche » / « ✍️ Créer la fiche de ce nom » pour un compte connecté (éditeur guidé, brouillon automatique, envoi pour relecture) ; « Mon compte » : « ✍️ Mes contributions » et « Fiches recherchées » ; contributeurs cités sur la fiche.
