@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 // Writes the pages of the site TunSurnames from tools/texts.mjs: <lang>/index.html, <lang>/privacy.html, index.html (choice of
 // the language), 404.html, sitemap.xml. Run: node tools/build.mjs   (then commit the pages written)
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
@@ -11,6 +12,8 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 // the version of the site (version.json, written by tools/release.mjs): shown under the name, and the cache key of the assets
 const VERSION = JSON.parse(readFileSync(new URL("../version.json", import.meta.url), "utf8"));
 const V = VERSION.version;
+// 1.26.0 the address of a style sheet or script changes with its content (no old copy kept by the browser after a change)
+const A = f => `${V}-${createHash("sha1").update(readFileSync(new URL(`../assets/${f}`, import.meta.url))).digest("hex").slice(0, 8)}`;
 const verText = lang => `v${VERSION.version} · ${new Date(VERSION.date + "T12:00:00Z").toLocaleDateString({ ar: "ar-TN", fr: "fr-FR", en: "en-GB" }[lang], { day: "numeric", month: "short", year: "numeric" })}`;
 const today = new Date().toISOString().slice(0, 10);
 const href = u => esc(encodeURI(decodeURI(u)));
@@ -41,16 +44,16 @@ ${alt}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14213d">
 <link rel="icon" href="../assets/favicon.svg?v=${V}" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?v=${V}">
-<link rel="stylesheet" href="../assets/social.css?v=${V}">
-<script src="../assets/site.js?v=${V}" defer></script>
-<script src="../assets/social.js?v=${V}" defer></script>
+<link rel="stylesheet" href="../assets/site.css?v=${A("site.css")}">
+<link rel="stylesheet" href="../assets/social.css?v=${A("social.css")}">
+<script src="../assets/site.js?v=${A("site.js")}" defer></script>
+<script src="../assets/social.js?v=${A("social.js")}" defer></script>
 </head>`;
 }
 function header(L, lang, page) {
   const nav = page === "index"
-    ? [["wilayas.html", L.nav.wilayas], ["diversite.html", L.nav.diversity], ["#stories", L.nav.stories], ["recit-noms.html", L.nav.recit], ["calendrier.html", L.nav.calendar]]
-    : [["wilayas.html", L.nav.wilayas], ["diversite.html", L.nav.diversity], ["recit-noms.html", L.nav.recit], ["calendrier.html", L.nav.calendar]];
+    ? [["wilayas.html", L.nav.wilayas], ["diversite.html", L.nav.diversity], ["#stories", L.nav.stories], ["recit-noms.html", L.nav.recit], ["calendrier.html", L.nav.calendar], ["convertisseur.html", L.nav.convert]]
+    : [["wilayas.html", L.nav.wilayas], ["diversite.html", L.nav.diversity], ["recit-noms.html", L.nav.recit], ["calendrier.html", L.nav.calendar], ["convertisseur.html", L.nav.convert]];
   return `<header class="top">
   <div class="wrap top-in">
     <a class="brand" href="./">${logo}<span><b><span class="lat-brand">${nameHtml}</span><span class="brand-dot"> · </span><span class="ar-brand" lang="ar">ألقاب تونس</span></b><small><span class="brand-sub">${esc(L.brandSub)} · </span><span class="brand-ver" dir="ltr">${esc(verText(lang))}</span></small></span></a>
@@ -213,20 +216,67 @@ ${header(L, lang, "recit-noms")}
 ${footer(L, lang)}`;
 }
 // 1.21.0 Hijri <-> Gregorian converter, computed in the browser (assets/calendar.js); texts: key cal of tools/texts.mjs
-function calendrier(lang) {
-  const L = T[lang], C = L.cal;
+function calAttrs(C) {
   const data = { months: JSON.stringify(C.months), ah: C.ah, bad: C.bad, range: C.range, short30: C.short30, gLabel: C.gLabel, uq: C.uq, civil: C.civil };
-  const attrs = Object.entries(data).map(([k, v]) => `data-${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}="${esc(v)}"`).join(" ");
-  return `${head(L, lang, "calendrier", C.title, C.desc)}
+  return Object.entries(data).map(([k, v]) => `data-${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}="${esc(v)}"`).join(" ");
+}
+const calNotes = C => `<section class="band">
+    <div class="wrap narrow">
+      <h2>${esc(C.noteH)}</h2>
+      <ul class="method">${C.notes.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+    </div>
+  </section>`;
+// 1.26.0 the annual calendar (assets/calendar-year.js, texts in #caly-t; Hijri calculations of assets/calendar.js), the
+// periods of the agricultural calendar written in the page (with their sources); the converter has its own page
+function calendrier(lang) {
+  const L = T[lang], C = L.cal, Y = L.caly, yNow = new Date().getFullYear();
+  const yT = JSON.stringify(Y).replace(/</g, "\\u003c");
+  const dm = (m, d) => new Intl.DateTimeFormat({ ar: "ar-TN", fr: "fr-FR", en: "en-GB" }[lang], { timeZone: "UTC", day: "numeric", month: "long" }).format(new Date(Date.UTC(2001, m - 1, d, 12)));
+  const periodRows = Y.periodsDef.map(([k, a, b, src]) => `<tr><td>${esc(dm(a[0], a[1]))}${b ? ` → ${esc(dm(b[0], b[1]))}` : ""}</td><td><b>${esc(Y.periods[k][0])}</b><br><small>${esc(Y.periods[k][1])}</small></td><td><small>${src.map(i => `<a href="${esc(Y.sources[i][1])}" rel="noopener" target="_blank">${i + 1}</a>`).join(" · ")}</small></td></tr>`).join("");
+  return `${head(L, lang, "calendrier", Y.title.replace("{y}", yNow), Y.desc)}
 <body data-page="calendrier" data-social="bottom">
 ${header(L, lang, "calendrier")}
+<main id="content">
+  <section class="hero hero-small hero-caly">
+    <div class="wrap">
+      <p class="kicker">${esc(Y.kicker)}</p>
+      <h1>${esc(Y.h1)}</h1>
+      <p class="lead">${esc(Y.lead)} <a href="convertisseur.html">${esc(Y.convLink)} →</a></p>
+      <div class="caly" id="caly" ${calAttrs(C)}><noscript><p class="widget-wait">${esc(C.noscript)}</p></noscript></div>
+      <script type="application/json" id="caly-t">${yT}</script>
+      <p class="caly-note">${esc(Y.range)}</p>
+    </div>
+  </section>
+  ${frieze}
+  <section class="band">
+    <div class="wrap">
+      <div id="caly-list"></div>
+      <h2>${esc(Y.periodsH)}</h2>
+      <p>${esc(Y.periodsLead)}</p>
+      <div class="caly-scroll"><table class="caly-table caly-ptable"><thead><tr><th>${esc(Y.colDate)}</th><th>${esc(Y.colName)}</th><th>${esc(Y.srcs)}</th></tr></thead><tbody>${periodRows}</tbody></table></div>
+      <ol class="sources">${Y.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(t)}</a></li>`).join("")}</ol>
+    </div>
+  </section>
+  ${calNotes(C)}
+  <div class="wrap narrow social-host"></div>
+</main>
+<script src="../assets/calendar.js?v=${A("calendar.js")}" defer></script>
+<script src="../assets/calendar-year.js?v=${A("calendar-year.js")}" defer></script>
+${footer(L, lang)}`;
+}
+// 1.21.0 Hijri <-> Gregorian converter, computed in the browser (assets/calendar.js); 1.26.0 its own page and menu entry
+function convertisseur(lang) {
+  const L = T[lang], C = L.cal;
+  return `${head(L, lang, "convertisseur", C.title, C.desc)}
+<body data-page="convertisseur" data-social="bottom">
+${header(L, lang, "convertisseur")}
 <main id="content">
   <section class="hero hero-small">
     <div class="wrap">
       <p class="kicker">${esc(C.kicker)}</p>
       <h1>${esc(C.h1)}</h1>
-      <p class="lead">${esc(C.lead)}</p>
-      <div class="cal" id="cal" ${attrs}>
+      <p class="lead">${esc(C.lead)} <a href="calendrier.html">${esc(L.caly.calLink)} →</a></p>
+      <div class="cal" id="cal" ${calAttrs(C)}>
         <p class="cal-today"><span class="cal-k">${esc(C.todayIs)}</span> <b id="cal-today"></b> <button type="button" class="btn-more cal-nowb" id="cal-now">${esc(C.now)} ↻</button></p>
         <div class="cal-grid">
           <form class="cal-box" id="cal-form-g">
@@ -252,15 +302,10 @@ ${header(L, lang, "calendrier")}
     </div>
   </section>
   ${frieze}
-  <section class="band">
-    <div class="wrap narrow">
-      <h2>${esc(C.noteH)}</h2>
-      <ul class="method">${C.notes.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
-    </div>
-  </section>
+  ${calNotes(C)}
   <div class="wrap narrow social-host"></div>
 </main>
-<script src="../assets/calendar.js?v=${V}" defer></script>
+<script src="../assets/calendar.js?v=${A("calendar.js")}" defer></script>
 ${footer(L, lang)}`;
 }
 function privacy(lang) {
@@ -290,7 +335,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${l}/">`).j
 <meta property="og:image" content="${SITE}assets/share_en.png?v=${V}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg?v=${V}" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=${V}">
+<link rel="stylesheet" href="assets/site.css?v=${A("site.css")}">
 <script>
 (function () {
   var ls = (navigator.languages || [navigator.language || "en"]).map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
@@ -315,7 +360,7 @@ const notFound = `<!DOCTYPE html>
 <meta name="robots" content="noindex">
 <title>404 — TunSurnames</title>
 <link rel="icon" href="/tunsurnames/assets/favicon.svg?v=${V}" type="image/svg+xml">
-<link rel="stylesheet" href="/tunsurnames/assets/site.css?v=${V}">
+<link rel="stylesheet" href="/tunsurnames/assets/site.css?v=${A("site.css")}">
 </head>
 <body class="chooser">
 <main class="wrap narrow page">
@@ -327,7 +372,7 @@ const notFound = `<!DOCTYPE html>
 `;
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${LANGS.flatMap(lang => ["", "wilayas.html", "diversite.html", "recit-noms.html", "calendrier.html", "privacy.html"].map(p => `  <url><loc>${SITE}${lang}/${p}</loc><lastmod>${today}</lastmod>
+${LANGS.flatMap(lang => ["", "wilayas.html", "diversite.html", "recit-noms.html", "calendrier.html", "convertisseur.html", "privacy.html"].map(p => `  <url><loc>${SITE}${lang}/${p}</loc><lastmod>${today}</lastmod>
 ${LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${l}/${p}"/>`).join("\n")}
   </url>`)).join("\n")}
 </urlset>
@@ -342,6 +387,7 @@ for (const lang of LANGS) {
   writeFileSync(new URL("diversite.html", dir), diversite(lang));
   writeFileSync(new URL("recit-noms.html", dir), recit(lang));
   writeFileSync(new URL("calendrier.html", dir), calendrier(lang));
+  writeFileSync(new URL("convertisseur.html", dir), convertisseur(lang));
 }
 writeFileSync(new URL("index.html", root), chooser);
 writeFileSync(new URL("404.html", root), notFound);

@@ -6,7 +6,9 @@
    differ by one day. Texts: data-* attributes of #cal (tools/texts.mjs, key cal). */
 (function () {
   "use strict";
-  var box = document.getElementById("cal");
+  // 1.26.0 the converter has its own page (convertisseur.html); the annual calendar (calendrier.html, #caly) uses the same
+  // calculations (window.TSCal) and gives the names of the Hijri months in data-months
+  var box = document.getElementById("cal") || document.getElementById("caly");
   if (!box) return;
   var D = box.dataset, lang = document.documentElement.lang || "en";
   var LOC = { ar: "ar-TN", fr: "fr-FR", en: "en-GB" }[lang] || "en-GB";
@@ -67,6 +69,12 @@
     return null;
   }
 
+  // 1.26.0 the annual view (assets/calendar-year.js) uses the same calculations
+  window.TSCal = { gToJdn: gToJdn, jdnToG: jdnToG, jdnToH: jdnToH, hToJdn: hToJdn, jdnToUq: jdnToUq, uqToJdn: uqToJdn, dateOf: dateOf, months: MONTHS, uq: !!UQ,
+    hijriOf: function (j) { return jdnToUq(j) || jdnToH(j); },
+    jdnOfHijri: function (y, m, d) { var j = UQ && y >= UQ_MIN && y <= UQ_MAX ? uqToJdn(y, m, d) : null; return j != null ? j : hToJdn(y, m, d); } };
+
+  if (box.id !== "cal") return;
   // ---- display ----
   var fmtG = new Intl.DateTimeFormat(LOC, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" });
   function hText(h) { return h.d + " " + MONTHS[h.m - 1] + " " + h.y + " " + D.ah; }

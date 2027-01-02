@@ -3,6 +3,12 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.26.0 — 02/01/2027
+- Page « Calendrier » refaite en **calendrier tunisien de l’année** (`assets/calendar-year.js`, textes `CALY` de `tools/texts.mjs`) : 12 mois, dates grégorienne, de l’hégire (Umm al-Qura) et **ajmi** (calendrier julien), **Ramadan sur fond vert**, fêtes religieuses (« ≈ estimées » jusqu’à la date officielle saisie dans SmartDNA V0.9.97), jours fériés (17 décembre depuis le décret 2021-223), périodes du **calendrier agricole** (Lyali blanches et noires, Azzaza, Guerret el-Anz, jamrat, Hsoum, Awussu…) avec leurs sources ; clic sur un jour = fiche du jour avec les **événements en Tunisie** publiés depuis SmartDNA (`/api/public/calendar`) ; année et jour dans l’adresse (`?an=2027&j=2027-03-10`) ; liste des fêtes et jours fériés de l’année ; tableau des périodes écrit dans la page.
+- **Convertisseur hégire ↔ grégorien** dans sa propre page `convertisseur.html` et son entrée de menu « Convertir une date » (les calculs de `assets/calendar.js` servent aux deux pages).
+- Adresse des feuilles de style et scripts avec une empreinte de leur contenu (`?v=<version>-<empreinte>`) : le navigateur ne garde plus une ancienne copie après un changement.
+- Confidentialité : section « Calendrier » (calcul dans le navigateur, seule la liste publique de l’année est demandée à SmartDNA).
+
 ## 1.25.0 — 02/01/2027
 - Confidentialité, section « Contributions aux fiches des noms » : votes sur les rubriques (jamais sur une personne), points de réputation, badges et notifications gardés et effacés avec le compte ; classement des contributeurs seulement par choix (SmartDNA V0.9.96).
 - Recherche (cadre SmartDNA V0.9.96) : votes « utile », « pas utile », « source vérifiée » sous les rubriques des fiches ; « Mon compte » : réputation, droits par palier, badges, notifications, classement par wilaya.
