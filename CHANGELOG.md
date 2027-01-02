@@ -3,6 +3,9 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 2.1.0 — 02/01/2027
+- Page famille (`<langue>/famille.html`) : « (lecture 2 min) » devant le titre et bouton **« ✍️ Créer mon compte »** en haut, qui descend au formulaire de la même page (`#famf`).
+
 ## 2.0.0 — 02/01/2027
 - **Nouvelle identité : « SmartLink Tunisia · روابط تونس »** (anciennement TunSurnames · ألقاب تونس). **TunSurnames** (ألقاب تونس en arabe) reste le nom de la partie « noms de famille », affiché sous le logo. L’adresse du site ne change pas.
 - Logo : « **Smart** » rouge drapeau, « **Link** » bleu Sidi Bou Saïd, « Tunisia » plus petit, même drapeau (`tools/brand.mjs` : `NAME`, `AR_NAME`, `nameHtml`, classe `.ts-tn`) ; images de partage refaites (`node tools/share.mjs`).

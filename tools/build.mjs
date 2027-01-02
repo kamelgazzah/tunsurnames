@@ -338,9 +338,10 @@ ${header(L, lang, "famille")}
   <section class="hero hero-small">
     <div class="wrap">
       <p class="kicker">${esc(F.kicker)}</p>
-      <h1>${esc(F.h1)}</h1>
+      <h1><small class="fam-read">(${esc(F.read)})</small> ${esc(F.h1)}</h1>
       <p class="lead">${esc(F.brand)}</p>
       <p class="lead">${esc(F.lead)}</p>
+      <p class="fam-cta"><a class="fam-cta-b" href="#famf">✍️ ${esc(F.cta)}</a></p>
     </div>
   </section>
   <div class="wrap narrow page fam">
