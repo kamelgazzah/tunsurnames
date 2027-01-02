@@ -63,7 +63,7 @@ function header(L, lang, page) {
   return `<header class="top">
   <div class="wrap top-in">
     <a class="brand" href="./">${logo}<span><b><span class="lat-brand">${nameHtml}</span><span class="brand-dot"> · </span><span class="ar-brand" lang="ar">ألقاب تونس</span></b><small><span class="brand-sub">${esc(L.brandSub)} · </span><span class="brand-ver" dir="ltr">${esc(verText(lang))}</span></small></span></a>
-    <nav class="nav" aria-label="Menu">${nav.map(([h, t]) => `<a href="${h}"${h === page + ".html" ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("")}<a class="nav-dna" href="${dnaUrl(lang)}" target="_blank" rel="noopener" title="${esc(L.nav.dnaTip)}" lang="en" dir="ltr">🧬 <span class="nd-long">Msaken </span>DNA<span class="nd-long"> ↗</span></a></nav>
+    <nav class="nav" aria-label="Menu">${nav.map(([h, t]) => `<a href="${h}"${h === page + ".html" ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("")}<a class="nav-fam" href="famille.html"${page === "famille" ? ' aria-current="page"' : ""}>👪 ${esc(L.nav.family)}</a><a class="nav-dna" href="${dnaUrl(lang)}" target="_blank" rel="noopener" title="${esc(L.nav.dnaTip)}" lang="en" dir="ltr">🧬 <span class="nd-long">Msaken </span>DNA<span class="nd-long"> ↗</span></a></nav>
     <button type="button" class="acct acct-login" id="ts-login" title="${esc(L.acct.login)}"><span class="acct-long">${esc(L.acct.login)}</span><span class="acct-short">${esc(L.acct.loginShort)}</span></button>
     <button type="button" class="acct" id="ts-account" data-signup="${esc(L.acct.signup)}" data-title="${esc(L.acct.title)}" data-close="${esc(L.acct.close)}" data-frame="${esc(L.acct.frame)}" data-left="${esc(L.acct.left)}" data-stats="${esc(L.acct.stats)}" data-points="${esc(L.acct.points)}" title="${esc(L.acct.hint)}"><span class="acct-ic" aria-hidden="true">👤</span> <span class="acct-tx">${esc(L.acct.signup)}</span></button>
     <div class="langs" role="group" aria-label="Langue / Language / اللغة">${LANGS.map(l => `<a href="../${l}/${page === "index" ? "" : page + ".html"}" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ""} title="${esc(T[l].langName)}">${esc(T[l].short)}</a>`).join("")}</div>
@@ -75,7 +75,7 @@ function footer(L, lang) {
   <div class="wrap foot-in">
     <p>${logo} <b>${nameHtml} · ألقاب تونس</b></p>
     <p>${esc(L.footer)} © 2026 Kamel El Gazzah. ${esc(L.rights)} <a href="https://github.com/kamelgazzah/tunsurnames/blob/main/LICENSE">${esc(L.license)}</a> · <a href="privacy.html">${esc(L.nav.privacy)}</a></p>
-    <p class="foot-dna">🧬 <a href="${dnaUrl(lang)}" target="_blank" rel="noopener">${esc(L.nav.dnaFoot)}</a></p>
+    <p class="foot-dna">👪 <a href="famille.html">${esc(L.famf.h1.replace(/[«»]/g, "").replace(/\s+/g, " ").trim())}</a> · 🧬 <a href="${dnaUrl(lang)}" target="_blank" rel="noopener">${esc(L.nav.dnaFoot)}</a></p>
     <p class="small">${esc(L.method[2])}</p>
   </div>
 </footer>
@@ -316,7 +316,8 @@ ${header(L, lang, "convertisseur")}
 <script src="../assets/calendar.js?v=${A("calendar.js")}" defer></script>
 ${footer(L, lang)}`;
 }
-// 1.29.0 (SmartDNA V0.9.98) « Créer l'espace de votre famille »: sent by link (not in the menu, not indexed), the form is
+// 1.29.0 (SmartDNA V0.9.98) « Créer l'espace de votre famille » (1.30.0: « SmartLink Tunisia », in the menu « Espace famille »,
+// indexed, in the sitemap), the form is
 // read by assets/family-form.js and sent to SmartDNA (/api/public/family-request) after the « I am human » check
 function famille(lang) {
   const L = T[lang], F = L.famf, req = ` <abbr class="ff-req" title="${esc(F.required)}">*</abbr>`;
@@ -330,7 +331,7 @@ function famille(lang) {
   const card = (rel, title, o = {}) => `<fieldset class="fp" data-rel="${rel}"><legend>${esc(title)}</legend>${body(o)}</fieldset>`;
   const group = (m, f, o = {}) => `<div class="fgrp" data-rel-m="${m}" data-rel-f="${f}"${o.rel ? ' data-other="1"' : ""}><div class="fgrp-list"></div><button type="button" class="btn-more fadd">${esc(F.add)}</button></div>`;
   const sec = (title, inner, help, tree) => `<section class="fsec${tree ? " ftree" : ""}"><h2>${esc(title)}</h2>${help ? `<p class="fhelp">${esc(help)}</p>` : ""}${inner}</section>`;
-  return `${head(L, lang, "famille", F.title, F.desc).replace('content="index, follow, noai, noimageai"', 'content="noindex, nofollow, noai, noimageai"')}
+  return `${head(L, lang, "famille", F.title, F.desc)}
 <body data-page="famille" data-social="none">
 ${header(L, lang, "famille")}
 <main id="content">
@@ -449,7 +450,7 @@ const notFound = `<!DOCTYPE html>
 `;
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${LANGS.flatMap(lang => ["", "wilayas.html", "diversite.html", "recit-noms.html", "calendrier.html", "convertisseur.html", "privacy.html"].map(p => `  <url><loc>${SITE}${lang}/${p}</loc><lastmod>${today}</lastmod>
+${LANGS.flatMap(lang => ["", "wilayas.html", "diversite.html", "recit-noms.html", "calendrier.html", "convertisseur.html", "famille.html", "privacy.html"].map(p => `  <url><loc>${SITE}${lang}/${p}</loc><lastmod>${today}</lastmod>
 ${LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${l}/${p}"/>`).join("\n")}
   </url>`)).join("\n")}
 </urlset>

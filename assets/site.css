@@ -160,7 +160,7 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 .hero-small h1 { font-size: clamp(1.7rem, 4.4vw, 2.6rem); max-width: 30ch; }
 /* 1.7.1 the menu on small screens: a second row under the name, its links side by side (swiped when they do not fit);
    1.10 up to 1080 px (the menu has more links) */
-@media (max-width: 1560px) {
+@media (max-width: 1640px) {
   .top-in { flex-wrap: wrap; row-gap: 0; padding-bottom: .35rem; }
   .nav { order: 3; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; gap: .35rem; padding: .1rem 0 .2rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .nav::-webkit-scrollbar { display: none; }
@@ -363,9 +363,9 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 .nav a.nav-dna { color: #1d5a9e; font-weight: 600; white-space: nowrap; }
 .foot-dna { margin: .4rem 0; }
 @media (max-width: 480px) { .nav a.nav-dna .nd-long { display: none; } }
-/* 1.28.0 wide screens: the name keeps its width (the menu goes to a second row up to 1560 px) */
-@media (min-width: 1561px) { .brand { flex-shrink: 0; } }
-.top > .wrap { max-width: 1480px; }
+/* 1.28.0 wide screens: the name keeps its width (the menu goes to a second row up to 1640 px since 1.30.0) */
+@media (min-width: 1641px) { .brand { flex-shrink: 0; } }
+.top > .wrap { max-width: 1600px; }
 /* 1.29.0 « Créer l'espace de votre famille » (famille.html) */
 .fam h2 { margin-top: 1.6rem; }
 .fam-how { counter-reset: st; list-style: none; padding: 0; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
@@ -433,3 +433,5 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 .fam-links ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .fam-links a { display: inline-block; padding: .35rem .8rem; border-radius: 999px; border: 1px solid rgba(29, 90, 158, .35); color: #1d5a9e; text-decoration: none; font-size: .9rem; background: #fff; }
 .fam-links a:hover { background: rgba(29, 90, 158, .06); }
+/* 1.30.0 « Espace famille » (SmartLink Tunisia) in the menu */
+.nav a.nav-fam { color: #cf0a1d; font-weight: 600; white-space: nowrap; }

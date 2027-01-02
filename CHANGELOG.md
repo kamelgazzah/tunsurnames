@@ -3,6 +3,12 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.30.0 — 02/01/2027
+- La plateforme s’appelle **« SmartLink Tunisia »** : la page `<langue>/famille.html` s’ouvre sur « Bienvenue dans « SmartLink Tunisia » » (TunSurnames reste le site des noms de famille).
+- **Lien vers le formulaire dans la plateforme** : « 👪 Espace famille » dans le menu de toutes les pages et dans le pied de page ; la page est maintenant indexée et dans `sitemap.xml`.
+- En-tête : le menu passe sur une seconde ligne sous 1640 px (conteneur de l’en-tête élargi à 1600 px) pour ne jamais chevaucher le nom du site.
+- Confidentialité : la section « Demande d’espace famille » renvoie au menu « Espace famille » (et non plus à une page envoyée par lien).
+
 ## 1.29.0 — 02/01/2027
 - Nouvelle page **« Bienvenue dans SmartFamily Tunisia » · créer votre compte TunSurnames** (`<langue>/famille.html`, 3 langues, envoyée par lien : hors menu, non indexée, hors sitemap ; `assets/family-form.js`, textes `FAMF` de `tools/texts.mjs`) : **deux types de compte**, sans arbre (prénom, nom, e-mail) ou **avec arbre généalogique** (vous, parents, frères et sœurs, grands-parents et arrière-grands-pères, oncles et tantes des deux côtés, conjoint, enfants, autres parents ; dates de naissance et de décès, lieu de naissance, en vie ou non ; tout facultatif sauf prénom et nom) ; ville d’origine, récit de la famille et de votre histoire, documents ; option « je souhaite être administrateur du groupe de ma famille » ; envoi à SmartDNA V0.9.98 (`/api/public/family-request`).
 - « Comment ça marche » en 4 étapes, « Même nom de famille ≠ même famille », « Pourquoi une analyse ADN-Y ? » et liens vers le site Msaken DNA (projet, article scientifique, sociétés de tests, prédicteur d’haplogroupe, noms de Msaken) dans la langue de la page.
