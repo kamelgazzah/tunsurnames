@@ -14,3 +14,4 @@ Repères :
 - Versions : `version.json` (numéro + date, affichés sous le nom du site dans l'en-tête) ; nouvelle version = `node tools/release.mjs <x.y.z>` puis compléter `CHANGELOG.md` ; le numéro sert aussi à forcer le rechargement des fichiers `assets/` (`?v=`).
 - Changement de langue : `assets/site.js` garde le dernier résultat du cadre dans `sessionStorage` (clé `tunsurnames-noms`, 30 min, pourcentages seulement) et le rend au cadre de la nouvelle page (messages `smartdna-noms-state` / `-ready` / `-restore`) : pas de nouvelle recherche.
 - Commits : ni ligne `Co-Authored-By` ni mention de Claude.
+- 1.21.0 : page « Calendrier » `<langue>/calendrier.html` (convertisseur hégire ↔ grégorien, `assets/calendar.js`, textes clé `cal` en fin de `tools/texts.mjs`) ; Umm al-Qura par `Intl` limité à 1300–1600 H, calcul tabulaire sinon ; rien n’est envoyé.

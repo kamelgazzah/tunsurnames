@@ -49,8 +49,8 @@ ${alt}
 }
 function header(L, lang, page) {
   const nav = page === "index"
-    ? [["wilayas.html", L.nav.wilayas], ["diversite.html", L.nav.diversity], ["#stories", L.nav.stories], ["recit-noms.html", L.nav.recit]]
-    : [["./", L.nav.home], ["wilayas.html", L.nav.wilayas], ["diversite.html", L.nav.diversity], ["recit-noms.html", L.nav.recit]];
+    ? [["wilayas.html", L.nav.wilayas], ["diversite.html", L.nav.diversity], ["#stories", L.nav.stories], ["recit-noms.html", L.nav.recit], ["calendrier.html", L.nav.calendar]]
+    : [["wilayas.html", L.nav.wilayas], ["diversite.html", L.nav.diversity], ["recit-noms.html", L.nav.recit], ["calendrier.html", L.nav.calendar]];
   return `<header class="top">
   <div class="wrap top-in">
     <a class="brand" href="./">${logo}<span><b><span class="lat-brand">${nameHtml}</span><span class="brand-dot"> · </span><span class="ar-brand" lang="ar">ألقاب تونس</span></b><small><span class="brand-sub">${esc(L.brandSub)} · </span><span class="brand-ver" dir="ltr">${esc(verText(lang))}</span></small></span></a>
@@ -212,6 +212,57 @@ ${header(L, lang, "recit-noms")}
 </main>
 ${footer(L, lang)}`;
 }
+// 1.21.0 Hijri <-> Gregorian converter, computed in the browser (assets/calendar.js); texts: key cal of tools/texts.mjs
+function calendrier(lang) {
+  const L = T[lang], C = L.cal;
+  const data = { months: JSON.stringify(C.months), ah: C.ah, bad: C.bad, range: C.range, short30: C.short30, gLabel: C.gLabel, uq: C.uq, civil: C.civil };
+  const attrs = Object.entries(data).map(([k, v]) => `data-${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}="${esc(v)}"`).join(" ");
+  return `${head(L, lang, "calendrier", C.title, C.desc)}
+<body data-page="calendrier" data-social="bottom">
+${header(L, lang, "calendrier")}
+<main id="content">
+  <section class="hero hero-small">
+    <div class="wrap">
+      <p class="kicker">${esc(C.kicker)}</p>
+      <h1>${esc(C.h1)}</h1>
+      <p class="lead">${esc(C.lead)}</p>
+      <div class="cal" id="cal" ${attrs}>
+        <p class="cal-today"><span class="cal-k">${esc(C.todayIs)}</span> <b id="cal-today"></b> <button type="button" class="btn-more cal-nowb" id="cal-now">${esc(C.now)} ↻</button></p>
+        <div class="cal-grid">
+          <form class="cal-box" id="cal-form-g">
+            <h2>${esc(C.g2h)}</h2>
+            <label>${esc(C.date)} <input type="date" id="cal-g" min="0622-07-19" max="2500-12-31" required></label>
+            <button type="submit" class="btn-more">${esc(C.convert)}</button>
+            <div class="cal-out" id="cal-out-g" aria-live="polite" hidden></div>
+          </form>
+          <form class="cal-box" id="cal-form-h">
+            <h2>${esc(C.h2g)}</h2>
+            <div class="cal-h">
+              <label>${esc(C.day)} <input type="number" id="cal-hd" min="1" max="30" inputmode="numeric" required></label>
+              <label>${esc(C.month)} <select id="cal-hm">${C.months.map((m, i) => `<option value="${i + 1}">${i + 1} · ${esc(m)}</option>`).join("")}</select></label>
+              <label>${esc(C.year)} <input type="number" id="cal-hy" min="1" max="1900" inputmode="numeric" required></label>
+            </div>
+            <button type="submit" class="btn-more">${esc(C.convert)}</button>
+            <div class="cal-out" id="cal-out-h" aria-live="polite" hidden></div>
+          </form>
+        </div>
+        <p class="cal-note" id="cal-nouq" hidden>${esc(C.noUq)}</p>
+        <noscript><p class="widget-wait">${esc(C.noscript)}</p></noscript>
+      </div>
+    </div>
+  </section>
+  ${frieze}
+  <section class="band">
+    <div class="wrap narrow">
+      <h2>${esc(C.noteH)}</h2>
+      <ul class="method">${C.notes.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+    </div>
+  </section>
+  <div class="wrap narrow social-host"></div>
+</main>
+<script src="../assets/calendar.js?v=${V}" defer></script>
+${footer(L, lang)}`;
+}
 function privacy(lang) {
   const L = T[lang];
   return `${head(L, lang, "privacy", L.privacyTitle, L.privacyDesc)}
@@ -276,7 +327,7 @@ const notFound = `<!DOCTYPE html>
 `;
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${LANGS.flatMap(lang => ["", "wilayas.html", "diversite.html", "recit-noms.html", "privacy.html"].map(p => `  <url><loc>${SITE}${lang}/${p}</loc><lastmod>${today}</lastmod>
+${LANGS.flatMap(lang => ["", "wilayas.html", "diversite.html", "recit-noms.html", "calendrier.html", "privacy.html"].map(p => `  <url><loc>${SITE}${lang}/${p}</loc><lastmod>${today}</lastmod>
 ${LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${l}/${p}"/>`).join("\n")}
   </url>`)).join("\n")}
 </urlset>
@@ -290,8 +341,9 @@ for (const lang of LANGS) {
   writeFileSync(new URL("wilayas.html", dir), wilayas(lang));
   writeFileSync(new URL("diversite.html", dir), diversite(lang));
   writeFileSync(new URL("recit-noms.html", dir), recit(lang));
+  writeFileSync(new URL("calendrier.html", dir), calendrier(lang));
 }
 writeFileSync(new URL("index.html", root), chooser);
 writeFileSync(new URL("404.html", root), notFound);
 writeFileSync(new URL("sitemap.xml", root), sitemap);
-console.log(`Pages écrites : ${LANGS.length * 5 + 2} (+ sitemap.xml)`);
+console.log(`Pages écrites : ${LANGS.length * 6 + 2} (+ sitemap.xml)`);

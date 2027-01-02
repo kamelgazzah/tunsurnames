@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow, noai, noimageai">
+<title>Convert a date Hijri ↔ Gregorian · TunSurnames</title>
+<meta name="description" content="Convert a Gregorian date into a Hijri date, or the other way round: day of the week, Hijri month, computed in your browser. May differ by one day.">
+<link rel="canonical" href="https://kamelgazzah.github.io/tunsurnames/en/calendrier.html">
+<link rel="alternate" hreflang="ar" href="https://kamelgazzah.github.io/tunsurnames/ar/calendrier.html">
+<link rel="alternate" hreflang="fr" href="https://kamelgazzah.github.io/tunsurnames/fr/calendrier.html">
+<link rel="alternate" hreflang="en" href="https://kamelgazzah.github.io/tunsurnames/en/calendrier.html">
+<link rel="alternate" hreflang="x-default" href="https://kamelgazzah.github.io/tunsurnames/en/calendrier.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TunSurnames · ألقاب تونس">
+<meta property="og:title" content="Convert a date Hijri ↔ Gregorian · TunSurnames">
+<meta property="og:description" content="Convert a Gregorian date into a Hijri date, or the other way round: day of the week, Hijri month, computed in your browser. May differ by one day.">
+<meta property="og:url" content="https://kamelgazzah.github.io/tunsurnames/en/calendrier.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://kamelgazzah.github.io/tunsurnames/assets/share_en.png?v=1.21.0">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="../assets/favicon.svg?v=1.21.0" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css?v=1.21.0">
+<link rel="stylesheet" href="../assets/social.css?v=1.21.0">
+<script src="../assets/site.js?v=1.21.0" defer></script>
+<script src="../assets/social.js?v=1.21.0" defer></script>
+</head>
+<body data-page="calendrier" data-social="bottom">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./"><svg class="logo" viewBox="-60 -40 120 80" role="img" aria-label="Tunisie · تونس"><rect x="-60" y="-40" width="120" height="80" rx="6" fill="#e70013"/><circle r="20" fill="#fff"/><circle r="15" fill="#e70013"/><circle cx="4" r="12" fill="#fff"/><path d="M-5 0l16.281-5.29L1.22 8.56V-8.56l10.06 13.85z" fill="#e70013"/></svg><span><b><span class="lat-brand"><span class="ts-name" translate="no"><span class="ts-tun">Tun</span><span class="ts-sur">Surnames</span></span></span><span class="brand-dot"> · </span><span class="ar-brand" lang="ar">ألقاب تونس</span></b><small><span class="brand-sub">Family names of Tunisia · </span><span class="brand-ver" dir="ltr">v1.21.0 · 2 Jan 2027</span></small></span></a>
+    <nav class="nav" aria-label="Menu"><a href="wilayas.html">Wilayas</a><a href="diversite.html">Diversity</a><a href="recit-noms.html">1959 story</a><a href="calendrier.html" aria-current="page">Calendar</a></nav>
+    <button type="button" class="acct acct-login" id="ts-login" title="Sign in"><span class="acct-long">Sign in</span><span class="acct-short">Sign in</span></button>
+    <button type="button" class="acct" id="ts-account" data-signup="Sign up" data-title="My account" data-close="Close" data-frame="TunSurnames sign-up and account" data-left="{n} name searches left (24 h)" data-stats="{n} place statistics left (24 h)" data-points="{p} points" title="Free sign-up: more search credits"><span class="acct-ic" aria-hidden="true">👤</span> <span class="acct-tx">Sign up</span></button>
+    <div class="langs" role="group" aria-label="Langue / Language / اللغة"><a href="../ar/calendrier.html" lang="ar" hreflang="ar" title="العربية">ع</a><a href="../fr/calendrier.html" lang="fr" hreflang="fr" title="Français">FR</a><a href="../en/calendrier.html" lang="en" hreflang="en" aria-current="true" title="English">EN</a></div>
+  </div>
+</header>
+<main id="content">
+  <section class="hero hero-small">
+    <div class="wrap">
+      <p class="kicker">Everyday life · Calendar</p>
+      <h1>Convert a date: Hijri ↔ Gregorian</h1>
+      <p class="lead">A date of birth, an old deed, a feast: find its equivalent in the other calendar. Everything is computed in your browser, nothing is sent.</p>
+      <div class="cal" id="cal" data-months="[&quot;Muharram&quot;,&quot;Safar&quot;,&quot;Rabi‘ al-awwal&quot;,&quot;Rabi‘ al-thani&quot;,&quot;Jumada al-ula&quot;,&quot;Jumada al-akhira&quot;,&quot;Rajab&quot;,&quot;Sha‘ban&quot;,&quot;Ramadan&quot;,&quot;Shawwal&quot;,&quot;Dhu al-Qi‘dah&quot;,&quot;Dhu al-Hijjah&quot;]" data-ah="AH" data-bad="Invalid date." data-range="Date outside the limits of the calculation (years 1 to 1900 AH, 622 to 2500 AD)." data-short30="This month has only 29 days that year." data-g-label="Gregorian date" data-uq="Umm al-Qura calendar" data-civil="Arithmetic calculation">
+        <p class="cal-today"><span class="cal-k">Today</span> <b id="cal-today"></b> <button type="button" class="btn-more cal-nowb" id="cal-now">Today ↻</button></p>
+        <div class="cal-grid">
+          <form class="cal-box" id="cal-form-g">
+            <h2>Gregorian → Hijri</h2>
+            <label>Gregorian date <input type="date" id="cal-g" min="0622-07-19" max="2500-12-31" required></label>
+            <button type="submit" class="btn-more">Convert</button>
+            <div class="cal-out" id="cal-out-g" aria-live="polite" hidden></div>
+          </form>
+          <form class="cal-box" id="cal-form-h">
+            <h2>Hijri → Gregorian</h2>
+            <div class="cal-h">
+              <label>Day <input type="number" id="cal-hd" min="1" max="30" inputmode="numeric" required></label>
+              <label>Month <select id="cal-hm"><option value="1">1 · Muharram</option><option value="2">2 · Safar</option><option value="3">3 · Rabi‘ al-awwal</option><option value="4">4 · Rabi‘ al-thani</option><option value="5">5 · Jumada al-ula</option><option value="6">6 · Jumada al-akhira</option><option value="7">7 · Rajab</option><option value="8">8 · Sha‘ban</option><option value="9">9 · Ramadan</option><option value="10">10 · Shawwal</option><option value="11">11 · Dhu al-Qi‘dah</option><option value="12">12 · Dhu al-Hijjah</option></select></label>
+              <label>Year (Hijri) <input type="number" id="cal-hy" min="1" max="1900" inputmode="numeric" required></label>
+            </div>
+            <button type="submit" class="btn-more">Convert</button>
+            <div class="cal-out" id="cal-out-h" aria-live="polite" hidden></div>
+          </form>
+        </div>
+        <p class="cal-note" id="cal-nouq" hidden>Your browser does not know the Umm al-Qura calendar: only the arithmetic calculation is shown.</p>
+        <noscript><p class="widget-wait">The converter needs JavaScript.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <div class="sep" aria-hidden="true"></div>
+  <section class="band">
+    <div class="wrap narrow">
+      <h2>Good to know</h2>
+      <ul class="method"><li>In Tunisia, the first day of each Hijri month (Ramadan, Eid al-Fitr, Eid al-Adha…) is announced by the Mufti of the Republic after the sighting of the crescent moon: the real date may differ by one day from the calculation.</li><li>Umm al-Qura is the computed calendar of Saudi Arabia, the one most software uses (tables for 1300–1600 AH, i.e. 1882–2174; outside them only the arithmetic calculation is given); the arithmetic (“tabular”) calendar alternates months of 30 and 29 days, with 11 years of 355 days in every 30.</li><li>A Hijri day begins at sunset: an event in the evening already belongs to the next Hijri day.</li></ul>
+    </div>
+  </section>
+  <div class="wrap narrow social-host"></div>
+</main>
+<script src="../assets/calendar.js?v=1.21.0" defer></script>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><svg class="logo" viewBox="-60 -40 120 80" role="img" aria-label="Tunisie · تونس"><rect x="-60" y="-40" width="120" height="80" rx="6" fill="#e70013"/><circle r="20" fill="#fff"/><circle r="15" fill="#e70013"/><circle cx="4" r="12" fill="#fff"/><path d="M-5 0l16.281-5.29L1.22 8.56V-8.56l10.06 13.85z" fill="#e70013"/></svg> <b><span class="ts-name" translate="no"><span class="ts-tun">Tun</span><span class="ts-sur">Surnames</span></span> · ألقاب تونس</b></p>
+    <p>Personal, non-commercial site of Kamel El Gazzah. © 2026 Kamel El Gazzah. All rights reserved: any copy or reuse of the content, including by robots or to train an AI, is forbidden without written permission. <a href="https://github.com/kamelgazzah/tunsurnames/blob/main/LICENSE">Licence</a> · <a href="privacy.html">Privacy</a></p>
+    <p class="small">The share of a delegation = bearers of the name in the delegation ÷ bearers of the name in the wilaya. A delegation is detailed only from 50 bearers; when our data group several delegations, they are shown together.</p>
+  </div>
+</footer>
+</body>
+</html>

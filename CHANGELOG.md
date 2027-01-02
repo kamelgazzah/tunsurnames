@@ -3,6 +3,11 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.21.0 — 02/01/2027
+- Nouvelle page **« Calendrier »** (`<langue>/calendrier.html`, 3 langues) : convertir une date grégorienne en date de l’hégire et l’inverse, avec le jour de la semaine et le nom du mois ; bouton « Aujourd’hui ». Deux résultats quand ils diffèrent : le calendrier Umm al-Qura (tables du navigateur, années 1300 à 1600 de l’hégire, soit 1882 à 2174) et le calcul arithmétique (tabulaire), seul en dehors de ces années. Mention : en Tunisie, le début du mois est annoncé par le Mufti après l’observation du croissant, écart possible d’un jour. Tout est calculé dans le navigateur (`assets/calendar.js`), rien n’est envoyé.
+- Menu : lien « Calendrier » ; sur les pages intérieures, le lien « Accueil » est retiré (le logo y mène), pour garder les liens sur une seule ligne.
+- Plan du site : la page Calendrier ajoutée.
+
 ## 1.20.0 — 01/01/2027
 - Haut de l’accueil : la carte de la Tunisie remplace la porte de Sidi Bou Saïd. Les 24 wilayas sont séparées par un filet blanc, avec un dégradé du bleu du nord au sable et à l’ocre du sud ; Tunis est marquée d’une étoile rouge à huit branches. Les wilayas apparaissent du nord au sud à l’ouverture (sans animation si le visiteur l’a demandé) ; la carte est masquée sur les écrans étroits.
 - La porte reste dessinée sur les images de partage.
