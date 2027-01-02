@@ -1,4 +1,4 @@
-# CLAUDE.md — tunsurnames (site statique TunSurnames · ألقاب تونس)
+# CLAUDE.md — tunsurnames (site statique SmartLink Tunisia · روابط تونس, anciennement TunSurnames)
 
 Site HTML/CSS/JS pur publié sur GitHub Pages : https://kamelgazzah.github.io/tunsurnames/ (branche `main`, racine).
 Contexte complet du projet : dépôt privé de l'application SmartDNA (ydna) → `CLAUDE.md` et `docs/claude/`.
@@ -16,3 +16,4 @@ Repères :
 - Commits : ni ligne `Co-Authored-By` ni mention de Claude.
 - 1.21.0 : page « Calendrier » `<langue>/calendrier.html` (convertisseur hégire ↔ grégorien, `assets/calendar.js`, textes clé `cal` en fin de `tools/texts.mjs`) ; Umm al-Qura par `Intl` limité à 1300–1600 H, calcul tabulaire sinon ; rien n’est envoyé.
 - 1.29.0 : page « Bienvenue dans SmartLink Tunisia » `<langue>/famille.html` (compte sans arbre ou avec arbre généalogique, indexée depuis 1.30.0, lien « 👪 Espace famille » dans le menu et le pied de page ; `assets/family-form.js`, textes `FAMF` de `tools/texts.mjs`) → SmartDNA `/api/public/family-request` (V0.9.98), bouton « Je suis humain » (preuve de travail `/challenge`) ; `<body data-social="none">` coupe partage et commentaires.
+- 2.0.0 : identité « SmartLink Tunisia · روابط تونس » (`tools/brand.mjs` : `NAME`, `AR_NAME`, `nameHtml` Smart rouge / Link bleu / Tunisia) ; « TunSurnames » (ألقاب تونس) = nom de la partie noms de famille (`brandSub`) ; adresse, dépôt, fichiers, classes `ts-*` et clés de stockage inchangés ; en-tête : menu sur 2 lignes sous 1720 px.

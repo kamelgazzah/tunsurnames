@@ -1,9 +1,10 @@
-// The identity of TunSurnames, shared by the pages (tools/build.mjs) and the share images (tools/share.mjs):
+// The identity of SmartLink Tunisia (2.0.0, formerly TunSurnames, which stays the name of the family-names section), shared by the pages (tools/build.mjs) and the share images (tools/share.mjs):
 // the name in two colours (« Tun » flag red, « Surnames » Sidi Bou Said blue), the flag logo, the map of Tunisia at the top of the home page (1.20) and the door of Sidi Bou Said (share images).
 import { MAP } from "./share-map.mjs";   // 1.20 the 24 wilayas (the map at the top of the pages)
-export const NAME = "TunSurnames";
+export const NAME = "SmartLink Tunisia";
+export const AR_NAME = "روابط تونس";   // 2.0.0 the Arabic name of the platform (« ألقاب تونس » stays the family-names section)
 export const COLORS = { tun: "#cf0a1d", sur: "#1d5a9e", tunOnDark: "#ff7a7f", surOnDark: "#8cc0f0" };
-export const nameHtml = `<span class="ts-name" translate="no"><span class="ts-tun">Tun</span><span class="ts-sur">Surnames</span></span>`;
+export const nameHtml = `<span class="ts-name" translate="no"><span class="ts-tun">Smart</span><span class="ts-sur">Link</span> <span class="ts-tn">Tunisia</span></span>`;
 // the door of Sidi Bou Said: blue, its studs drawn as a frame, an eight-pointed star and rows (hand-made, no image taken)
 /** 1.20 the map of Tunisia at the top of the pages, in place of the door: the 24 wilayas (INS Tunisie via OCHA/HDX, CC BY-IGO,
  *  simplified) as tiles parted by thin white joints, a gradient from the blue of Sidi Bou Said in the north to the ochres of

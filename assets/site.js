@@ -1,4 +1,4 @@
-/* TunSurnames — address of SmartDNA (site-config.json; the site opened locally uses the local SmartDNA), key of the page for
+/* SmartLink Tunisia (formerly TunSurnames) — address of SmartDNA (site-config.json; the site opened locally uses the local SmartDNA), key of the page for
    the comments and reactions (assets/social.js), and the search shown in a frame of SmartDNA (/p/noms). */
 (function () {
   "use strict";
@@ -112,7 +112,7 @@
     else {
       h.textContent = p && d.titleP ? d.titleP.replace("{p}", p) : d.title;
       l.textContent = d.lead;
-      document.title = h.textContent + " · TunSurnames";
+      document.title = h.textContent + " · SmartLink Tunisia";
     }
     document.querySelectorAll(".qbar a[data-q]").forEach(function (a) {
       if (d && a.getAttribute("data-q") === q) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
@@ -307,10 +307,10 @@
   "use strict";
   var lang = (document.documentElement.lang || "en").slice(0, 2);
   var SIGN = {
-    fr: "Source : TunSurnames · ألقاب تونس — © Kamel El Gazzah, tous droits réservés —",
-    en: "Source: TunSurnames · ألقاب تونس — © Kamel El Gazzah, all rights reserved —",
-    ar: "المصدر: ألقاب تونس · TunSurnames — © كمال القزّاح، جميع الحقوق محفوظة —"
-  }[lang] || "Source: TunSurnames —";
+    fr: "Source : SmartLink Tunisia · TunSurnames — © Kamel El Gazzah, tous droits réservés —",
+    en: "Source: SmartLink Tunisia · TunSurnames — © Kamel El Gazzah, all rights reserved —",
+    ar: "المصدر: روابط تونس · ألقاب تونس — © كمال القزّاح، جميع الحقوق محفوظة —"
+  }[lang] || "Source: SmartLink Tunisia —";
   document.addEventListener("copy", function (e) {
     if (e.target && e.target.closest && e.target.closest("input, textarea")) return;
     var sel = String(window.getSelection ? getSelection() : "");

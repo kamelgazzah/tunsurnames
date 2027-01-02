@@ -3,6 +3,14 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 2.0.0 — 02/01/2027
+- **Nouvelle identité : « SmartLink Tunisia · روابط تونس »** (anciennement TunSurnames · ألقاب تونس). **TunSurnames** (ألقاب تونس en arabe) reste le nom de la partie « noms de famille », affiché sous le logo. L’adresse du site ne change pas.
+- Logo : « **Smart** » rouge drapeau, « **Link** » bleu Sidi Bou Saïd, « Tunisia » plus petit, même drapeau (`tools/brand.mjs` : `NAME`, `AR_NAME`, `nameHtml`, classe `.ts-tn`) ; images de partage refaites (`node tools/share.mjs`).
+- Titres des pages, `og:site_name`, page de choix de langue, 404, titre des fiches, mention « Source » des cartes exportées, PDF du calendrier (`/Producer`) et ligne du site au pied du calendrier offert : SmartLink Tunisia.
+- Confidentialité : « SmartLink Tunisia (anciennement TunSurnames) » ; comptes, formulaire famille et option « Ne pas mentionner SmartLink Tunisia » du calendrier.
+- En-tête : menu sur une seconde ligne sous 1720 px (conteneur de l’en-tête 1680 px).
+- Inchangés : adresse, noms de fichiers, classes CSS, clés de stockage du navigateur (brouillon, dernier résultat).
+
 ## 1.30.0 — 02/01/2027
 - La plateforme s’appelle **« SmartLink Tunisia »** : la page `<langue>/famille.html` s’ouvre sur « Bienvenue dans « SmartLink Tunisia » » (TunSurnames reste le site des noms de famille).
 - **Lien vers le formulaire dans la plateforme** : « 👪 Espace famille » dans le menu de toutes les pages et dans le pied de page ; la page est maintenant indexée et dans `sitemap.xml`.

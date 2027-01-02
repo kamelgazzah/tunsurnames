@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
-// Writes the pages of the site TunSurnames from tools/texts.mjs: <lang>/index.html, <lang>/privacy.html, index.html (choice of
+// Writes the pages of the site SmartLink Tunisia (formerly TunSurnames) from tools/texts.mjs: <lang>/index.html, <lang>/privacy.html, index.html (choice of
 // the language), 404.html, sitemap.xml. Run: node tools/build.mjs   (then commit the pages written)
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { SITE, LANGS, T } from "./texts.mjs";
-import { tunisiaMap, logo, nameHtml } from "./brand.mjs";
+import { tunisiaMap, logo, nameHtml, NAME, AR_NAME } from "./brand.mjs";
 import { QB } from "./queries.mjs";
 
 const root = new URL("../", import.meta.url);
@@ -39,7 +39,7 @@ function head(L, lang, page, title, desc) {
 ${alt}
 <link rel="alternate" hreflang="x-default" href="${SITE}${page === "index" ? "" : "en/" + page + ".html"}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="TunSurnames · ألقاب تونس">
+<meta property="og:site_name" content="${NAME} · ${AR_NAME}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
@@ -62,7 +62,7 @@ function header(L, lang, page) {
     : [["wilayas.html", L.nav.wilayas], ["diversite.html", L.nav.diversity], ["recit-noms.html", L.nav.recit], ["calendrier.html", L.nav.calendar], ["convertisseur.html", L.nav.convert]];
   return `<header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="./">${logo}<span><b><span class="lat-brand">${nameHtml}</span><span class="brand-dot"> · </span><span class="ar-brand" lang="ar">ألقاب تونس</span></b><small><span class="brand-sub">${esc(L.brandSub)} · </span><span class="brand-ver" dir="ltr">${esc(verText(lang))}</span></small></span></a>
+    <a class="brand" href="./">${logo}<span><b><span class="lat-brand">${nameHtml}</span><span class="brand-dot"> · </span><span class="ar-brand" lang="ar">${AR_NAME}</span></b><small><span class="brand-sub">${esc(L.brandSub)} · </span><span class="brand-ver" dir="ltr">${esc(verText(lang))}</span></small></span></a>
     <nav class="nav" aria-label="Menu">${nav.map(([h, t]) => `<a href="${h}"${h === page + ".html" ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("")}<a class="nav-fam" href="famille.html"${page === "famille" ? ' aria-current="page"' : ""}>👪 ${esc(L.nav.family)}</a><a class="nav-dna" href="${dnaUrl(lang)}" target="_blank" rel="noopener" title="${esc(L.nav.dnaTip)}" lang="en" dir="ltr">🧬 <span class="nd-long">Msaken </span>DNA<span class="nd-long"> ↗</span></a></nav>
     <button type="button" class="acct acct-login" id="ts-login" title="${esc(L.acct.login)}"><span class="acct-long">${esc(L.acct.login)}</span><span class="acct-short">${esc(L.acct.loginShort)}</span></button>
     <button type="button" class="acct" id="ts-account" data-signup="${esc(L.acct.signup)}" data-title="${esc(L.acct.title)}" data-close="${esc(L.acct.close)}" data-frame="${esc(L.acct.frame)}" data-left="${esc(L.acct.left)}" data-stats="${esc(L.acct.stats)}" data-points="${esc(L.acct.points)}" title="${esc(L.acct.hint)}"><span class="acct-ic" aria-hidden="true">👤</span> <span class="acct-tx">${esc(L.acct.signup)}</span></button>
@@ -73,7 +73,7 @@ function header(L, lang, page) {
 function footer(L, lang) {
   return `<footer class="foot">
   <div class="wrap foot-in">
-    <p>${logo} <b>${nameHtml} · ألقاب تونس</b></p>
+    <p>${logo} <b>${nameHtml} · ${AR_NAME}</b></p>
     <p>${esc(L.footer)} © 2026 Kamel El Gazzah. ${esc(L.rights)} <a href="https://github.com/kamelgazzah/tunsurnames/blob/main/LICENSE">${esc(L.license)}</a> · <a href="privacy.html">${esc(L.nav.privacy)}</a></p>
     <p class="foot-dna">👪 <a href="famille.html">${esc(L.famf.h1.replace(/[«»]/g, "").replace(/\s+/g, " ").trim())}</a> · 🧬 <a href="${dnaUrl(lang)}" target="_blank" rel="noopener">${esc(L.nav.dnaFoot)}</a></p>
     <p class="small">${esc(L.method[2])}</p>
@@ -403,12 +403,12 @@ const chooser = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TunSurnames · ألقاب تونس</title>
+<title>${NAME} · ${AR_NAME}</title>
 <meta name="description" content="${esc(T.en.desc)}">
 <link rel="canonical" href="${SITE}">
 ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${l}/">`).join("\n")}
 <link rel="alternate" hreflang="x-default" href="${SITE}">
-<meta property="og:title" content="TunSurnames · ألقاب تونس">
+<meta property="og:title" content="${NAME} · ${AR_NAME}">
 <meta property="og:description" content="${esc(T.en.desc)}">
 <meta property="og:image" content="${SITE}assets/share_en.png?v=${V}">
 <meta name="twitter:card" content="summary_large_image">
@@ -424,7 +424,7 @@ ${LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${SITE}${l}/">`).j
 </head>
 <body class="chooser">
 <main class="wrap narrow page">
-  <h1>${nameHtml} · <span lang="ar">ألقاب تونس</span></h1>
+  <h1>${nameHtml} · <span lang="ar">${AR_NAME}</span></h1>
   <ul class="more">${LANGS.map(l => `<li><a href="${l}/" lang="${l}" hreflang="${l}">${esc(T[l].langName)}</a><span lang="${l}" dir="${T[l].dir}">${esc(T[l].h1)}</span></li>`).join("")}</ul>
 </main>
 </body>
@@ -436,7 +436,7 @@ const notFound = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>404 — TunSurnames</title>
+<title>404 — ${NAME}</title>
 <link rel="icon" href="/tunsurnames/assets/favicon.svg?v=${V}" type="image/svg+xml">
 <link rel="stylesheet" href="/tunsurnames/assets/site.css?v=${A("site.css")}">
 </head>

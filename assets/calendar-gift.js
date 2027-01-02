@@ -226,7 +226,7 @@
     obj(3, function () { put("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pw + " " + ph + "] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>"); });
     obj(4, function () { put("<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream"); });
     obj(5, function () { put("<< /Type /XObject /Subtype /Image /Width " + w + " /Height " + h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpeg.length + " >>\nstream\n"); put(jpeg); put("\nendstream"); });
-    obj(6, function () { put("<< /Title (" + ascii(title) + ") /Producer (TunSurnames) >>"); });
+    obj(6, function () { put("<< /Title (" + ascii(title) + ") /Producer (SmartLink Tunisia) >>"); });
     var xref = n;
     put("xref\n0 7\n0000000000 65535 f \n");
     for (var i = 1; i <= 6; i++) put(String(offs[i]).padStart(10, "0") + " 00000 n \n");
@@ -289,7 +289,7 @@
   });
   var frameBox = opt(G.frameL, G.frames, st.frame, function (k) { st.frame = k; keep(); draw(); });
   frameBox.hidden = true;
-  // 1.27.0 reserved to the subscribers (a TunSurnames account signed in, told by assets/site.js): « offered by » and no mention
+  // 1.27.0 reserved to the subscribers (a SmartLink Tunisia account signed in, told by assets/site.js): « offered by » and no mention
   // of the site; checked in the browser only (the file is made here)
   var fromIn = el("input", { type: "text", maxlength: "60", placeholder: G.fromPh, "aria-label": G.fromL, dir: "auto" });
   var brandIn = el("input", { type: "checkbox" });

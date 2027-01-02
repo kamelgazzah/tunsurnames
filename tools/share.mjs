@@ -3,7 +3,7 @@
 import { pathToFileURL } from "node:url";
 import { T, LANGS } from "./texts.mjs";
 import { MAP } from "./share-map.mjs";
-import { door, logo, nameHtml, COLORS, friezeUrl, FRIEZES } from "./brand.mjs";
+import { door, logo, nameHtml, AR_NAME, COLORS, friezeUrl, FRIEZES } from "./brand.mjs";
 
 const [pp, chrome = "C:/Program Files/Google/Chrome/Application/chrome.exe"] = process.argv.slice(2);
 if (!pp) { console.error("Usage : node tools/share.mjs <puppeteer-core.js> [chrome.exe]"); process.exit(1); }
@@ -28,14 +28,14 @@ const page = lang => {
   .brand { display: flex; align-items: center; gap: 18px; font: 700 40px "Segoe UI", system-ui, sans-serif; white-space: nowrap; }
   .brand .ar { font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; color: #14213d; font-size: 36px; }
   .brand .dot { color: #8a93a3; }
-  .ts-tun { color: ${COLORS.tun}; } .ts-sur { color: ${COLORS.sur}; }
+  .ts-tun { color: ${COLORS.tun}; } .ts-sur, .ts-tn { color: ${COLORS.sur}; } .ts-tn { font-size: .86em; font-weight: 600; }
   .logo { width: 78px; height: 52px; filter: drop-shadow(0 3px 6px rgba(20,33,61,.18)); }
   h1 { font-size: ${rtl ? 60 : 54}px; line-height: 1.16; }
   .kick { display: inline-block; align-self: flex-start; padding: 8px 22px; border-radius: 999px; background: rgba(29,90,158,.12); color: #1d5a9e; font: 700 24px "Segoe UI", system-ui, sans-serif; }
   </style></head><body><div class="glow"></div><div class="frieze top"></div>
   <svg class="map" viewBox="${MAP.viewBox}">${MAP.shapes.map(s => `<path d="${s.d}" fill="${FILL[s.code] || "#e4e0d8"}" stroke="#fff" stroke-width="1"/>`).join("")}</svg>
   ${door()}
-  <div class="txt"><div class="brand">${logo}<div dir="ltr">${nameHtml}<span class="dot"> · </span><span class="ar" lang="ar">ألقاب تونس</span></div></div>
+  <div class="txt"><div class="brand">${logo}<div dir="ltr">${nameHtml}<span class="dot"> · </span><span class="ar" lang="ar">${AR_NAME}</span></div></div>
   <h1>${esc(L.h1)}</h1><p class="kick">${esc(L.kicker)}</p></div><div class="frieze bot"></div></body></html>`;
 };
 const b = await puppeteer.launch({ executablePath: chrome, headless: true });

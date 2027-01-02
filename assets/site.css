@@ -1,4 +1,4 @@
-/* TunSurnames · ألقاب تونس — sand, ink and terracotta; the map in one teal hue (the widget, served by SmartDNA) */
+/* SmartLink Tunisia · روابط تونس (formerly TunSurnames) — sand, ink and terracotta; the map in one teal hue (the widget, served by SmartDNA) */
 :root {
   --sand: #f7f3ec; --paper: #fffdf9; --ink: #14213d; --ink-2: #1e2f52; --ink-3: #2b3f66; --text: #1f2a3d; --muted: #5b6577;
   --line: rgba(20, 33, 61, .12); --terra: #c0603a; --terra-2: #a54e2c; --teal: #1a9e8f; --teal-2: #4cc9b5; --gold: #c99a3e; --gold-2: #e9c77e;
@@ -154,13 +154,14 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
   background: linear-gradient(90deg, var(--line) calc(50% - 16px), transparent calc(50% - 16px) calc(50% + 16px), var(--line) calc(50% + 16px)) center / 100% 1px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1l2.6 3.7 4.4-.7-.7 4.4L20 10l-3.7 2.6.7 4.4-4.4-.7L10 20l-2.6-3.7-4.4.7.7-4.4L0 10l3.7-2.6-.7-4.4 4.4.7z' fill='%23c0603a' fill-opacity='.75'/%3E%3Ccircle cx='10' cy='10' r='3' fill='%23fbf9f4'/%3E%3C/svg%3E") center / 12px 12px no-repeat; }
 /* ---- 1.3 the name in two colours: « Tun » flag red, « Surnames » Sidi Bou Said blue (lighter on the dark footer) */
 .ts-name { white-space: nowrap; letter-spacing: .005em; } .ts-tun { color: #cf0a1d; } .ts-sur { color: #1d5a9e; }
-.foot .ts-tun { color: #ff7a7f; } .foot .ts-sur { color: #8cc0f0; }
+.ts-tn { color: #1d5a9e; font-weight: 600; font-size: .86em; letter-spacing: .02em; }   /* 2.0.0 « Tunisia » of SmartLink Tunisia */
+.foot .ts-tun { color: #ff7a7f; } .foot .ts-sur, .foot .ts-tn { color: #8cc0f0; }
 /* 1.7 the page of the wilayas: a shorter hero, the frame of the map */
 .hero-small { padding-bottom: 1.6rem; }
 .hero-small h1 { font-size: clamp(1.7rem, 4.4vw, 2.6rem); max-width: 30ch; }
 /* 1.7.1 the menu on small screens: a second row under the name, its links side by side (swiped when they do not fit);
    1.10 up to 1080 px (the menu has more links) */
-@media (max-width: 1640px) {
+@media (max-width: 1720px) {
   .top-in { flex-wrap: wrap; row-gap: 0; padding-bottom: .35rem; }
   .nav { order: 3; flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; gap: .35rem; padding: .1rem 0 .2rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .nav::-webkit-scrollbar { display: none; }
@@ -364,8 +365,8 @@ html:not([dir="rtl"]) h1, html:not([dir="rtl"]) h2 { font-family: var(--font-tit
 .foot-dna { margin: .4rem 0; }
 @media (max-width: 480px) { .nav a.nav-dna .nd-long { display: none; } }
 /* 1.28.0 wide screens: the name keeps its width (the menu goes to a second row up to 1640 px since 1.30.0) */
-@media (min-width: 1641px) { .brand { flex-shrink: 0; } }
-.top > .wrap { max-width: 1600px; }
+@media (min-width: 1721px) { .brand { flex-shrink: 0; } }
+.top > .wrap { max-width: 1680px; }
 /* 1.29.0 « Créer l'espace de votre famille » (famille.html) */
 .fam h2 { margin-top: 1.6rem; }
 .fam-how { counter-reset: st; list-style: none; padding: 0; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
