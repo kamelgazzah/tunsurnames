@@ -3,6 +3,10 @@
 Numérotation : majeure.mineure.correctif. Le numéro et la date sont dans `version.json` ; ils s'affichent sous le nom du site, dans l'en-tête de chaque page.
 Nouvelle version : `node tools/release.mjs <version>` (écrit `version.json` avec la date du jour et refait les pages), puis compléter ce fichier et faire le commit.
 
+## 1.24.0 — 02/01/2027
+- Confidentialité : section « Contributions aux fiches des noms » (brouillon et contribution gardés avec le lien au compte, relecture avant publication, licence CC BY-SA 4.0, pseudonyme cité seulement avec accord, aucune personne vivante privée ni résultat ADN individuel ; compte supprimé : contributions non approuvées effacées, approuvées gardées sans nom), pour SmartDNA V0.9.95 ; section « Mes origines » : nom du père.
+- Recherche (cadre SmartDNA V0.9.95) : « ✍️ Contribuer à cette fiche » / « ✍️ Créer la fiche de ce nom » pour un compte connecté (éditeur guidé, brouillon automatique, envoi pour relecture) ; « Mon compte » : « ✍️ Mes contributions » et « Fiches recherchées » ; contributeurs cités sur la fiche.
+
 ## 1.23.0 — 02/01/2027
 - Confidentialité : section « Mes origines et mes favoris » (prénom, nom, lieu d’origine, nom du grand-père visible par l’utilisateur seul, 10 noms et 10 lieux favoris ; ni publiés ni croisés avec les données de population ; effacés avec le compte), pour SmartDNA V0.9.94.
 - Recherche (cadre SmartDNA V0.9.94) : barre « Accès rapide » (Mon nom, Mon lieu d’origine, favoris ouverts sans crédit), ☆ à côté d’un nom ou d’un lieu, fiche du nom affichée en premier ; « Mon compte » : « D’où vient votre famille ? ».
